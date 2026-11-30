@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Print Care</title>
-<meta name="description" content="Print Care — Job Register, Order Booking, प्रोडक्शन, Billing">
+<meta name="description" content="Print Care">
 <meta name="theme-color" content="#1e3a8a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -18,18 +18,8 @@
   #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
   #ld { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
         font: 16px "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; color: #1e3a8a; background: #eef2f9; z-index: 2; transition: opacity .3s; }
-  #ld img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 20px rgba(30, 58, 138, .25); }
   #ld.hide { opacity: 0; pointer-events: none; }
-  #inst { position: fixed; right: 12px; bottom: 76px; z-index: 3; display: none; border: 0; border-radius: 22px; padding: 10px 16px;
-          background: linear-gradient(135deg, #4f7bff, #1e3a8a); color: #fff; font: 600 14px "Segoe UI", Roboto, sans-serif;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: pointer; }
-  #inst span { margin-left: 8px; opacity: .8; }
-  #dsk { position: fixed; right: 12px; bottom: 16px; z-index: 3; display: none; border-radius: 22px; padding: 10px 16px; background: #1f3a93; color: #fff; text-decoration: none;
-    font: 600 14px system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
-  #dsk small { opacity: .8; font-weight: 400; }
-  #ntf { position: fixed; left: 12px; bottom: 76px; z-index: 3; display: none; border: 0; border-radius: 22px; padding: 10px 16px; background: #fff; color: #1e3a8a; font: 600 14px "Segoe UI", Roboto, sans-serif; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); cursor: pointer; }
-  #ntf span { margin-left: 8px; color: #888; }
-  /* 🟦 इंस्टॉल ऐप की ऊपर वाली नीली पट्टी (window-controls-overlay): नाम · 🔔 · हिंदी/English · लॉगआउट (मालिक 19-Nov) */
+  /* 🟦 इंस्टॉल ऐप की ऊपर वाली नीली पट्टी (window-controls-overlay): नाम · हिंदी/English · लॉगआउट */
   #tbar { display: none; position: fixed; left: env(titlebar-area-x, 0); top: env(titlebar-area-y, 0); width: env(titlebar-area-width, 100%); height: env(titlebar-area-height, 32px); background: #13265a; color: #fff; -webkit-app-region: drag; app-region: drag; align-items: center; justify-content: space-between; padding: 0 8px; box-sizing: border-box; z-index: 5; font: 600 13px "Segoe UI", Roboto, sans-serif; }
   #tbar .tb-l { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
   #tbar .tb-l img { width: 18px; height: 18px; }
@@ -37,22 +27,18 @@
   #tbar .tb-r > * { -webkit-app-region: no-drag; app-region: no-drag; }
   #tbar button, #tbar select { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; padding: 2px 8px; font: inherit; cursor: pointer; height: 24px; }
   #tbar select option { color: #000; }
-  #tbN { font-style: normal; background: #e53935; border-radius: 8px; padding: 0 5px; margin-left: 3px; font-size: 11px; }
-  #tbN:empty { display: none; }
   body.wco #tbar { display: flex; }
   body.wco #app { top: env(titlebar-area-height, 32px); height: calc(100% - env(titlebar-area-height, 32px)); }
 </style>
 </head>
 <body>
-<div id="ld"><img src="logo.webp" alt="Print Care" style="width:260px;height:auto;box-shadow:none;border-radius:0"><div>ऑर्डर से डिलीवरी तक, हर काम का हिसाब</div></div>
-<div id="tbar"><span class="tb-l"><img src="favicon-32.png" alt="">Print Care <b id="tbU"></b></span><span class="tb-r"><button type="button" id="tbBell" title="सूचनाएँ">🔔<i id="tbN"></i></button><select id="tbLang" title="भाषा"><option value="hi">हिंदी</option><option value="en">English</option></select><button type="button" id="tbOut">लॉगआउट</button></span></div>
+<div id="ld"><img src="logo.webp" alt="Print Care" style="width:260px;height:auto"><div>ऑर्डर से डिलीवरी तक, हर काम का हिसाब</div></div>
+<div id="tbar"><span class="tb-l"><img src="favicon-32.png" alt="">Print Care <b id="tbU"></b></span><span class="tb-r"><select id="tbLang" title="भाषा"><option value="hi">हिंदी</option><option value="en">English</option></select><button type="button" id="tbOut">लॉगआउट</button></span></div>
 <iframe id="app" title="Print Care" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation"></iframe>
-<button id="ntf" type="button">🔔 सूचना चालू करें <span id="ntfX">✕</span></button>
-<button id="inst" type="button">📲 Print Care इंस्टॉल करें <span id="instX">✕</span></button>
-<a id="dsk" href="download.html" title="Windows कंप्यूटर के लिए Print Care सॉफ़्टवेयर">🖥 कंप्यूटर सॉफ़्टवेयर डाउनलोड करें <small>(Windows)</small></a>
 <script>
   /* Print Care ऐप-पेज: असली ऐप (Google Apps Script) इसी पेज के अंदर खुलता है — इससे Google वाली पट्टी नहीं आती,
-     और ये पेज फ़ोन / कंप्यूटर पर "Install" होकर अपना ऐप बन जाता है। पासवर्ड वाला लिंक (?i=कोड) अंदर तक जाता है। */
+     और ये पेज फ़ोन / कंप्यूटर पर "Install" होकर अपना ऐप बन जाता है। पासवर्ड वाला लिंक (?i=कोड) अंदर तक जाता है।
+     30-Nov-2026: इंस्टॉल / सॉफ़्टवेयर डाउनलोड / सूचना के चिप और फ़ाइल-फ़ोल्डर बटन हटाए (मालिक का आदेश) — नया ऐप खाली है। */
   var EXEC = 'https://script.google.com/macros/s/AKfycbyapK5gRciZ_YeirqLfGo6qR9cRKwTNhxOu08vNgyQn1824TbsJtqxwSey_tkDBvn_66A/exec';
   var p = new URLSearchParams(location.search), code = (p.get('i') || p.get('invite') || '').replace(/[^A-Za-z0-9]/g, '');
   var src = EXEC + '?app=1' + (code ? '&i=' + encodeURIComponent(code) : '');
@@ -62,129 +48,8 @@
   f.src = src;
   if (code && history.replaceState) history.replaceState(null, '', location.pathname);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-  /* 📲 Install: Chrome / Edge का अपना "Install" — बटन दबाते ही */
-  var deferred = null, btn = document.getElementById('inst');
-  var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone), (display-mode: window-controls-overlay)').matches;
-  var hidden = false; try { hidden = localStorage.getItem('pc_inst_hide') === '1'; } catch (e) {}
-  /* मालिक 19-Nov: पहले लॉगिन, फिर इंस्टॉल — चिप तभी दिखे जब ऐप ने लॉगिन बताया (pc:loggedIn); दबाने पर पहले डाटा उतरे (ऐप का appInstall), फिर Install */
-  var loginOk = false;
-  /* 🖥 मालिक 20-Nov: app.priniva.in खोलो → यहीं से सॉफ़्टवेयर सीधा डाउनलोड → उसमें अपना लॉगिन → अपना डाटा। लॉगिन पेज पर ही दिखे (कंप्यूटर पर) */
-  var dsk = document.getElementById('dsk'), isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  function dskShow(on) { dsk.style.display = on && !isPhone ? 'block' : 'none'; }
-  dskShow(true);
-  function showChip() { if (loginOk && deferred && !standalone && !hidden) btn.style.display = 'block'; }
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e; showChip();
-  });
-  btn.addEventListener('click', function (e) {
-    if (e.target.id === 'instX') { btn.style.display = 'none'; try { localStorage.setItem('pc_inst_hide', '1'); } catch (x) {} return; }
-    try { f.contentWindow.postMessage({ pc: 'instGo' }, '*'); } catch (x) {}
-  });
-  window.addEventListener('appinstalled', function () { btn.style.display = 'none'; });
-  /* 🔔 ऐप के अंदर से: आइकन पर गिनती (1 2 3) और फ़ोन की सूचना */
-  window.addEventListener('message', function (e) {
-    var o = String(e.origin || ''), m = e.data || {};
-    if (!/\.googleusercontent\.com$/.test(o) && o !== 'https://script.google.com') return;
-    if (m.pc === 'badge') {
-      var n = Math.max(0, parseInt(m.n, 10) || 0);
-      document.title = (n ? '(' + n + ') ' : '') + 'Print Care';
-      try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (x) {}
-    } else if (m.pc === 'loggedIn') {
-      loginOk = true; showChip(); dskShow(false);
-    } else if (m.pc === 'loggedOut') {
-      loginOk = false; btn.style.display = 'none'; dskShow(true);
-    } else if (m.pc === 'instQ') {   /* 📲 लॉगिन पेज: ऐप पहले से इंस्टॉल है? */
-      try { e.source.postMessage({ pc: 'instState', on: standalone || (navigator.windowControlsOverlay && navigator.windowControlsOverlay.visible) || false }, o); } catch (x) {}
-    } else if (m.pc === 'install') {
-      var src2 = e.source;
-      if (standalone) { try { src2.postMessage({ pc: 'instRes', ok: false, why: 'standalone' }, o); } catch (x) {} return; }
-      if (!deferred) { try { src2.postMessage({ pc: 'instRes', ok: false, why: 'none' }, o); } catch (x) {} return; }
-      try {
-        deferred.prompt();
-        deferred.userChoice.then(function (c) { try { src2.postMessage({ pc: 'instRes', ok: !!(c && c.outcome === 'accepted'), why: c && c.outcome === 'accepted' ? '' : 'cancel' }, o); } catch (x) {} deferred = null; btn.style.display = 'none'; });
-      } catch (x) { try { src2.postMessage({ pc: 'instRes', ok: false, why: 'none' }, o); } catch (y) {} }
-    } else if (m.pc === 'notify' && window.Notification && Notification.permission === 'granted') {
-      navigator.serviceWorker.ready.then(function (r) { r.showNotification(String(m.title || 'Print Care'), { body: String(m.body || ''), tag: String(m.tag || ''), icon: 'icon-192.png', badge: 'icon-192.png', renotify: false }); }).catch(function () {});
-    }
-  });
-  /* 🔔 Push (Firebase): ऐप बंद हो तब भी सूचना — टोकन अंदर वाले ऐप को देते हैं, वो सर्वर पर सेव करता है */
-  var FB = { apiKey: 'AIzaSyCOhCpg4FQIW3ErQ8Puw5v7SCaP8Ni-MWM', authDomain: 'print-care.firebaseapp.com', projectId: 'print-care', storageBucket: 'print-care.firebasestorage.app', messagingSenderId: '590771225829', appId: '1:590771225829:web:c384eaa557db8c3a45c00c' };
-  var VAPID = 'BK3uWjt9b_g2UWm7WmgAgAzMnvsGx-EQ0dDvk_PPPdF_tlg2R7vnlYBRBXj1siAy2oilbKyqAoRcYyBqvtRxORs';
-  var fbP = null, askSrc = null, askOrg = '';
-  function loadJs(u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); }
-  function fbLoad() { if (!fbP) fbP = loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js').then(function () { return loadJs('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js'); }).then(function () { if (!firebase.apps.length) firebase.initializeApp(FB); }); return fbP; }
-  function sendTok() {
-    if (!askSrc || !window.Notification || Notification.permission !== 'granted' || !('serviceWorker' in navigator)) return;
-    fbLoad().then(function () { return navigator.serviceWorker.ready; })
-      .then(function (reg) { return firebase.messaging().getToken({ vapidKey: VAPID, serviceWorkerRegistration: reg }); })
-      .then(function (t) { if (t && askSrc) askSrc.postMessage({ pc: 'fcm', token: t }, askOrg); })
-      .catch(function (x) { console.log('fcm', x); });
-  }
-  window.addEventListener('message', function (e) {
-    var o = String(e.origin || ''), m = e.data || {};
-    if (m.pc === 'getFcm' && /\.googleusercontent\.com$/.test(o)) { askSrc = e.source; askOrg = o; sendTok(); }
-  });
-  /* 💾 डिज़ाइनर का कंप्यूटर (मालिक 15-Nov): बुक हुए आइटम की फाइलें Drive से इस कंप्यूटर के चुने फ़ोल्डर में — पार्टी / ITAM CODE
-     (Chrome / Edge का File System Access; एक बार फ़ोल्डर चुनना, ब्राउज़र दोबारा खुलने पर शायद एक क्लिक "अनुमति") */
-  var FS = { root: null, ok: false, q: [], list: null, src: null, org: '', n: 0, dirs: 0, t: 0 };
-  function idb() { return new Promise(function (ok, no) { var r = indexedDB.open('pcfs', 1); r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = no; }); }
-  function kvGet(k) { return idb().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv').objectStore('kv').get(k); t.onsuccess = function () { ok(t.result); }; t.onerror = function () { ok(null); }; }); }); }
-  function kvSet(k, v) { return idb().then(function (db) { return new Promise(function (ok) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = function () { ok(); }; t.onerror = function () { ok(); }; }); }); }
-  var fsb = document.createElement('button'); fsb.type = 'button'; fsb.id = 'fsb'; fsb.style.cssText = 'position:fixed;left:12px;bottom:126px;z-index:3;display:none;border:0;border-radius:22px;padding:10px 16px;background:#047857;color:#fff;font:600 14px Segoe UI,Roboto,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer';
-  document.body.appendChild(fsb);
-  function fsCheck() {
-    if (!window.showDirectoryPicker) return Promise.resolve(false);
-    return (FS.root ? Promise.resolve(FS.root) : kvGet('root')).then(function (h) {
-      FS.root = h || null;
-      if (!h) { fsb.textContent = '📁 फाइलों का फ़ोल्डर चुनें (जैसे O ड्राइव)'; fsb.style.display = 'block'; return false; }
-      return h.queryPermission({ mode: 'readwrite' }).then(function (p) { FS.ok = p === 'granted'; if (!FS.ok) { fsb.textContent = '📁 फ़ोल्डर में सेव की अनुमति दें — ' + h.name; fsb.style.display = 'block'; } else fsb.style.display = 'none'; return FS.ok; });
-    }).catch(function () { return false; });
-  }
-  fsb.addEventListener('click', function () {
-    var p = FS.root ? FS.root.requestPermission({ mode: 'readwrite' }) : window.showDirectoryPicker({ id: 'printcare', mode: 'readwrite' }).then(function (h) { FS.root = h; return kvSet('root', h).then(function () { return 'granted'; }); });
-    p.then(function (r) { FS.ok = r === 'granted'; if (FS.ok) { fsb.style.display = 'none'; fsFlush(); } }).catch(function () {});
-  });
-  function fsDir(path) { var d = FS.root, parts = (path || []).map(function (x) { return String(x || '').replace(/[\\/:*?"<>|]/g, ' ').trim() || 'बिना नाम'; }); var p = Promise.resolve(d); parts.forEach(function (x) { p = p.then(function (h) { return h.getDirectoryHandle(x, { create: true }); }); }); return p; }
-  function fsWrite(op) {
-    return fsDir(op.path).then(function (dir) {
-      if (!op.data) { FS.dirs++; return; }
-      var nm = String(op.name || 'फाइल').replace(/[\\/:*?"<>|]/g, ' ');
-      return dir.getFileHandle(nm, { create: true }).then(function (fh) { return fh.createWritable(); }).then(function (w) { return w.write(op.data).then(function () { return w.close(); }); })
-        .then(function () { FS.n++; if (op.id) return kvGet('saved').then(function (m) { m = m || {}; m[op.id] = op.at || '1'; return kvSet('saved', m); }); });
-    });
-  }
-  function fsDone() { clearTimeout(FS.t); FS.t = setTimeout(function () { if ((FS.n || FS.dirs) && FS.src) FS.src.postMessage({ pc: 'fsDone', n: FS.n, dirs: FS.dirs }, FS.org); FS.n = 0; FS.dirs = 0; }, 1500); }
-  function fsFlush() {
-    if (!FS.ok) return;
-    if (FS.list) fsListGo();
-    var q = FS.q; FS.q = []; var p = Promise.resolve();
-    q.forEach(function (op) { p = p.then(function () { return fsWrite(op); }).catch(function (x) { console.log('fs', x); }); });
-    p.then(fsDone);
-  }
-  function fsListGo() {
-    var L = FS.list; FS.list = null;
-    kvGet('saved').then(function (m) {
-      m = m || {}; var want = [], p = Promise.resolve();
-      L.forEach(function (it) { p = p.then(function () { return fsWrite({ path: it.path }); }).catch(function () {}); (it.files || []).forEach(function (f) { if (f.id && m[f.id] !== (f.at || '1')) want.push(f.id); }); });
-      p.then(function () { fsDone(); if (want.length && FS.src) FS.src.postMessage({ pc: 'fsWant', ids: want }, FS.org); });
-    });
-  }
-  window.addEventListener('message', function (e) {
-    var o = String(e.origin || ''), m = e.data || {};
-    if (!/\.googleusercontent\.com$/.test(o) || (m.pc !== 'fsList' && m.pc !== 'fsSave')) return;
-    FS.src = e.source; FS.org = o;
-    if (m.pc === 'fsList') FS.list = m.items || [];
-    else FS.q.push({ path: m.path, name: m.name, data: m.data, id: m.id, at: m.at });
-    fsCheck().then(function (ok) { if (ok) fsFlush(); });
-  });
-  var nb = document.getElementById('ntf'), nHide = false; try { nHide = localStorage.getItem('pc_ntf_hide') === '1'; } catch (e) {}
-  if (window.Notification && Notification.permission === 'default' && !nHide) setTimeout(function () { nb.style.display = 'block'; }, 8000);
-  nb.addEventListener('click', function (e) {
-    nb.style.display = 'none';
-    if (e.target.id === 'ntfX') { try { localStorage.setItem('pc_ntf_hide', '1'); } catch (x) {} return; }
-    Notification.requestPermission().then(function (p) { if (p === 'granted') { sendTok(); navigator.serviceWorker.ready.then(function (r) { r.showNotification('Print Care', { body: '🔔 सूचनाएँ चालू हो गईं — ऐप बंद हो तब भी आएँगी', icon: 'icon-192.png' }); }); } });
-  });
-  /* 🟦 ऊपर की पट्टी: अंदर वाला ऐप नाम / गिनती भेजता है, बटन दबाने पर उसे बताते हैं */
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  /* 🟦 ऊपर की पट्टी: अंदर वाला ऐप नाम / भाषा भेजता है, बटन दबाने पर उसे बताते हैं */
   (function () {
     var BAR = { src: null, org: '' }, $ = function (id) { return document.getElementById(id); };
     function on() { var w = navigator.windowControlsOverlay; return !!(w && w.visible); }
@@ -197,18 +62,14 @@
       if (!/\.googleusercontent\.com$/.test(o) || m.pc !== 'bar') return;
       BAR.src = e.source; BAR.org = o;
       $('tbU').textContent = m.user ? '· ' + m.user : '';
-      $('tbN').textContent = m.bell ? String(m.bell > 99 ? '99+' : m.bell) : '';
-      $('tbBell').style.display = m.bellOn ? '' : 'none';
       $('tbOut').style.display = m.user ? '' : 'none';
       $('tbLang').value = m.lang === 'en' ? 'en' : 'hi';
       tell({ pc: 'barOn', on: on() });
     });
-    $('tbBell').onclick = function () { tell({ pc: 'barCmd', cmd: 'bell' }); };
     $('tbLang').onchange = function () { tell({ pc: 'barCmd', cmd: 'lang', v: $('tbLang').value }); };
     $('tbOut').onclick = function () { tell({ pc: 'barCmd', cmd: 'logout' }); };
   })();
-  /* ◁ फ़ोन का Back (मालिक 27-Nov): पेज पर एक इतिहास-कदम हमेशा रखा रहता है। Back दबने पर ऐप को "back" भेजते हैं — ऐप खुद एक कदम पीछे जाती है
-     (खिड़की → पिछला पेज → होम), और होम पर "बाहर जाना है?" पूछती है। बाहर जाना तय हो तो ऐप "exitOk" भेजती है, तभी पेज पीछे जाता है। सिर्फ़ फ़ोन पर। */
+  /* ◁ फ़ोन का Back: पेज पर एक इतिहास-कदम हमेशा रखा रहता है। Back दबने पर ऐप को "back" भेजते हैं; ऐप "exitOk" भेजे तभी पेज पीछे जाता है। सिर्फ़ फ़ोन पर। */
   (function () {
     if (!isPhone) return;
     var exiting = false;
