@@ -690,6 +690,12 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .tara-stats { margin: 0 0 6px; }
 .tara-log table { min-width: 560px; }
 
+/* रफ़्तार रिपोर्ट (एडमिन, Ctrl+Alt+P) */
+.perf-box { position: fixed; right: 12px; bottom: 12px; z-index: 9999; background: #fff; color: #111; border: 1px solid #888; border-radius: 8px; padding: 10px 12px; max-width: 94vw; max-height: 70vh; overflow: auto; box-shadow: 0 6px 24px rgba(0,0,0,.25); font-size: 12px; cursor: pointer; }
+.perf-box table { border-collapse: collapse; margin-top: 6px; }
+.perf-box th, .perf-box td { padding: 2px 8px; text-align: right; border-bottom: 1px solid #ddd; }
+.perf-box th:first-child, .perf-box td:first-child { text-align: left; }
+
 
 .pc-boot-hide { visibility: hidden; }
 </style>
@@ -757,7 +763,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
   }
   var PRE = {};
   function pkey(fn, args) { return fn + '|' + JSON.stringify(args); }
-  window.api = function (fn) {
+  var apiPlain = function (fn) {
     var args = Array.prototype.slice.call(arguments, 1), k = pkey(fn, args), h = PRE[k];
     if (h) { delete PRE[k]; if (Date.now() - h.t < 30000) return h.p; }
     return rawCall(fn, args);
@@ -766,6 +772,98 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
     var tok = window.localStorage.getItem('up_token');
     if (tok) { var pa = [tok], pp = rawCall('apiLedger', pa); pp.catch(function () {}); PRE[pkey('apiLedger', pa)] = { p: pp, t: Date.now() }; }
   } catch (e) { PRE = {}; }
+  var MEM = {}, INFL = {}, PERF = [];
+  var READS = { apiLedger: 1, apiReadyList: 1, apiTaraPanel: 1, apiMoney: 1, apiLocations: 1, apiAdminOverview: 1, apiFileLabels: 1 };
+  var KEEP = { apiStatus: 1, apiInviteInfo: 1, apiMyTabs: 1, apiItemFiles: 1, apiBillPreview: 1, apiOrderIdOptions: 1, apiExportXlsx: 1, apiResetPlan: 1 };
+  function rec(fn, ms, mode) { PERF.push([fn, Math.round(ms), mode]); if (PERF.length > 400) PERF.shift(); }
+  window.pcPerfRaw = function () { return PERF.slice(); };
+  window.pcPerf = function () {
+    var by = {};
+    PERF.forEach(function (r) {
+      var x = by[r[0]] || (by[r[0]] = { fn: r[0], calls: 0, fromCache: 0, network: 0, total: 0, maxMs: 0 });
+      x.calls++;
+      if (r[2] === 'cache') x.fromCache++; else { x.network++; x.total += r[1]; if (r[1] > x.maxMs) x.maxMs = r[1]; }
+    });
+    return Object.keys(by).map(function (k) { var x = by[k]; return { fn: x.fn, calls: x.calls, fromCache: x.fromCache, network: x.network, avgMs: x.network ? Math.round(x.total / x.network) : 0, maxMs: x.maxMs }; }).sort(function (a, b) { return b.avgMs - a.avgMs; });
+  };
+  function ckey(fn, args) { return 'pcc_' + fn + '|' + JSON.stringify(args); }
+  function cget(k) {
+    if (MEM[k]) return MEM[k];
+    try { var v = window.localStorage.getItem(k); if (v) { MEM[k] = JSON.parse(v); return MEM[k]; } } catch (e) {}
+    return null;
+  }
+  function cprune() {
+    try {
+      var ks = Object.keys(window.localStorage).filter(function (k) { return k.indexOf('pcc_') === 0; });
+      if (ks.length > 14) ks.forEach(function (k) { var o = null; try { o = JSON.parse(window.localStorage.getItem(k)); } catch (e) {} if (!o || Date.now() - o.t > 86400000) window.localStorage.removeItem(k); });
+    } catch (e) {}
+  }
+  function cput(k, s) { var o = { s: s, t: Date.now(), u: Date.now() }; MEM[k] = o; try { window.localStorage.setItem(k, JSON.stringify(o)); } catch (e) { cclear(); } cprune(); }
+  function cdel(k) { delete MEM[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
+  function cclear() {
+    MEM = {};
+    try { Object.keys(window.localStorage).forEach(function (k) { if (k.indexOf('pcc_') === 0) window.localStorage.removeItem(k); }); } catch (e) {}
+  }
+  function fire(fn) { try { window.dispatchEvent(new CustomEvent('pc-fresh', { detail: { fn: fn } })); } catch (e) {} }
+  var BATCH_OK = true;
+  function refreshKeys(token) {
+    var out = [], seen = {}, all = Object.keys(MEM);
+    if (typeof token !== 'string' || !BATCH_OK) return out;
+    try { Object.keys(window.localStorage).forEach(function (k) { if (!MEM[k]) all.push(k); }); } catch (e) {}
+    all.forEach(function (k) {
+      if (k.indexOf('pcc_') !== 0 || seen[k]) return;
+      seen[k] = 1;
+      var i = k.indexOf('|'), fn = k.slice(4, i), args = null, c = MEM[k];
+      try { args = JSON.parse(k.slice(i + 1)); } catch (e) {}
+      if (!READS[fn] || !args || args[0] !== token) return;
+      if (fn === 'apiLedger' || (c && c.u && Date.now() - c.u < 120000)) out.push({ fn: fn, args: args, ck: k });
+    });
+    out.sort(function (a, b) { return (a.fn === 'apiLedger' ? 0 : 1) - (b.fn === 'apiLedger' ? 0 : 1); });
+    return out.slice(0, 3);
+  }
+  function batchWrite(fn, args, keys, t0, orig) {
+    var calls = [{ fn: fn, args: args }].concat(keys.map(function (k) { return { fn: k.fn, args: k.args }; }));
+    return apiPlain('apiBatch', calls).then(function (res) {
+      rec(fn, Date.now() - t0, 'net');
+      var first = res && res[0];
+      if (!first) throw new Error('error');
+      if (!first.ok) throw new Error(first.e);
+      keys.forEach(function (k, i) { var r = res[i + 1]; if (r && r.ok && r.r && r.r.ok) cput(k.ck, JSON.stringify(r.r)); });
+      return first.r;
+    }, function (e) {
+      if (/apiBatch/.test(String(e && e.message))) { BATCH_OK = false; return timed(fn, apiPlain.apply(null, orig), t0, cclear); }
+      rec(fn, Date.now() - t0, 'err');
+      throw e;
+    });
+  }
+  function timed(fn, p, t0, done) {
+    return p.then(function (r) { rec(fn, Date.now() - t0, 'net'); if (done) done(r); return r; }, function (e) { rec(fn, Date.now() - t0, 'err'); if (done) done(null); throw e; });
+  }
+  window.api = function (fn) {
+    var args = Array.prototype.slice.call(arguments, 1), t0 = Date.now();
+    if (!READS[fn]) {
+      var keys = KEEP[fn] ? [] : refreshKeys(args[0]);
+      if (!KEEP[fn]) cclear();
+      if (keys.length) return batchWrite(fn, args, keys, t0, arguments);
+      return timed(fn, apiPlain.apply(null, arguments), t0, KEEP[fn] ? null : cclear);
+    }
+    var ck = ckey(fn, args), pk = pkey(fn, args), c = cget(ck);
+    if (c) {
+      if (Date.now() - c.t > 3000 && !INFL[ck]) {
+        var t1 = Date.now(), pre = PRE[pk], pp = null;
+        if (pre) { delete PRE[pk]; pp = pre.p; }
+        INFL[ck] = (pp || rawCall(fn, args)).then(function (r) {
+          delete INFL[ck]; rec(fn, Date.now() - t1, 'bg');
+          if (r && r.ok) { var s = JSON.stringify(r), changed = s !== c.s; cput(ck, s); if (changed) fire(fn); }
+          else { cdel(ck); fire(fn); }
+        }, function () { delete INFL[ck]; cdel(ck); fire(fn); });
+      }
+      c.u = Date.now();
+      rec(fn, 0, 'cache');
+      return Promise.resolve(JSON.parse(c.s));
+    }
+    return timed(fn, apiPlain.apply(null, arguments), t0, function (r) { if (r && r.ok) cput(ck, JSON.stringify(r)); });
+  };
 })();
 </script>
 <script>
@@ -860,6 +958,7 @@ window.printCareWords = {
   deliveryOpenHistory: ['{order} का डिलीवरी इतिहास', 'Delivery history for {order}'],
   invalidDeliveryDate: ['आज या उससे पहले की तारीख चुनें।', 'Choose today or an earlier date.'],
   sessionEnded: ['सेशन खत्म हो गया। फिर से लॉगिन करें।', 'Session expired. Sign in again.'],
+  perfTitle: ['रफ़्तार रिपोर्ट: हर कॉल में कितने ms (बंद करने के लिए छुएँ)', 'Speed report: ms per call (tap to close)'],
   genericError: ['काम पूरा नहीं हुआ। फिर कोशिश करें।', 'The action could not be completed. Try again.'],
   home: ['होम', 'Home'], jobRegister: ['जॉब रजिस्टर', 'Job Register'], orderBooking: ['ऑर्डर बुकिंग', 'Order Booking'], billing: ['बिलिंग', 'Billing'],
   settings: ['सेटिंग्स', 'Settings'], welcomeGreeting: ['नमस्ते।', 'Namaste.'],
@@ -1191,6 +1290,8 @@ window.printCareWords = {
   rulePayments: ['पार्टी से पेमेंट आने पर पार्टी, रकम, तरीका (कैश, UPI या बैंक), किसके पास आई और तारीख दर्ज होती है। \"किसके पास\" कोई भी नाम हो सकता है, बैंक का या इंसान का; नया नाम लिखते ही होल्डर बन जाता है। पेमेंट लेजर बैलेंस से घटती है। पेमेंट हटती नहीं, कारण के साथ रद्द होती है और उसका नंबर दोबारा नहीं मिलता।', 'When a client pays, the client, amount, mode (cash, UPI or bank), who holds it and the date are recorded. The holder can be any name, a bank or a person; typing a new name creates the holder. A payment reduces the ledger balance. Payments are never deleted; they are cancelled with a reason and the number is never reused.'],
   ruleExpensesTitle: ['ख़र्च, ट्रांसफ़र और होल्डर', 'Expenses, Transfers and Holders'],
   ruleExpenses: ['जिसके पास पैसा है वही होल्डर ख़र्च दर्ज करता है: रकम, किसे दिया, श्रेणी और तारीख। होल्डर का बैलेंस = आई पेमेंट − ख़र्च − आगे दी + मिली, और माइनस भी दिख सकता है। ट्रांसफ़र एक होल्डर से दूसरे को पैसा देता है और दोनों का बैलेंस बदलता है। ख़र्च और ट्रांसफ़र हटते नहीं, कारण के साथ रद्द होते हैं और उनके नंबर दोबारा नहीं मिलते। श्रेणियाँ एडमिन बदल सकता है। वेतन अलग रहता है।', 'The holder who has the money records expenses: amount, paid to, category and date. A holder’s balance = payments received − expenses − sent + received in, and it can show negative. A transfer moves money from one holder to another and changes both balances. Expenses and transfers are never deleted; they are cancelled with a reason and their numbers are never reused. Admins can change the categories. Salaries stay separate.'],
+  ruleSpeedTitle: ['ऐप की रफ़्तार', 'App speed'],
+  ruleSpeed: ['पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है।', 'Pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. Numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call.'],
   ruleResetTitle: ['ऐप रीसेट', 'App Reset'],
   ruleReset: ['सेटिंग्स में एडमिन डेमो के बाद ऐप रीसेट करके सारा काम का डेटा, पेमेंट, ख़र्च, ट्रांसफ़र और होल्डर समेत, हटा सकता है और नंबर फिर 1 से शुरू होते हैं। इसके लिए RESET टाइप करना पड़ता है और हटाने से पहले Excel कॉपी बैकअप में रखी जाती है। यूज़र, अनुमतियाँ और फ़ाइल-लेबल बने रहते हैं। ऐप के बनाए ख़ाली NAS फ़ोल्डर हटते हैं, फाइलों वाले बचे रहते हैं। हटाने का बटन हमेशा के लिए हटाया जा सकता है, और हटाने के बाद रीसेट बटन ऐप में नहीं रहता।', 'In Settings an admin can reset the app after a demo to remove all work data, including payments, expenses, transfers and holders, and restart numbering at 1. This needs typing RESET, and an Excel copy is saved to the backup folder first. Users, permissions and file labels are kept. Empty NAS folders created by the app are removed; folders with files remain. The button can be removed permanently, after which reset no longer exists in the app.'],
 };
@@ -1241,7 +1342,7 @@ window.printCareWords = {
   const sectionImages = { jobRegister: 'job-register', orderBooking: 'order-booking', billing: 'billing', ledger: 'ledger' };
   const ruleKeys = ['ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
     'ruleBooking', 'ruleBack', 'ruleStaffPages', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleTaraFiles',
-    'rulePayments', 'ruleExpenses', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
+    'rulePayments', 'ruleExpenses', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
   const pageIcons = {
     home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
     jobRegister: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h4"/>',
@@ -1529,7 +1630,7 @@ window.printCareWords = {
     const order = state.ledger.orders.find(entry => entry.job === job);
     const minimum = Math.max(0.001, order.qty >= (order.ready || 0) ? order.ready || 0 : 0, order.billedQty || 0, order.delivered || 0);
     const locked = order.status === 'completed';
-    editDialog(nameText(order.bookingNumber) + ' · ' + nameText(order.job), '<form class="stack" data-form="edit-order" data-job="' + h(job) + '">' +
+    editDialog(nameText(order.bookingNumber) + ' · ' + nameText(order.job), '<form class="stack" data-form="edit-order" data-job="' + h(job) + '" data-base="' + h(JSON.stringify({ jobName: order.jobName || '', qty: order.qty, rate: order.rate, amount: order.amount })) + '">' +
       '<div class="grid-form" data-order-amounts>' + inputValue('orderJobName', 'jobName', order.jobName || order.itemName, 'required data-title-case') +
       inputValue('qty', 'qty', order.qty, 'required type="number" step="0.001" min="' + minimum + '"' + (locked ? ' disabled' : '')) +
       inputValue('rate', 'rate', order.rate, 'required ' + decimal(4)) + inputValue('amount', 'total', order.amount, 'required ' + decimal(2)) + '</div>' +
@@ -1560,7 +1661,9 @@ window.printCareWords = {
       details.name = name;
     }
     try {
-      const result = await api('apiItemEdit', state.token, item.code, details);
+      const base = {};
+      ['name', 'hsn', 'gst', 'category', 'categoryName', 'categoryPreset', 'printingMethod', 'notes'].forEach(key => { if (Object.prototype.hasOwnProperty.call(item, key)) base[key] = item[key]; });
+      const result = await api('apiItemEdit', state.token, item.code, details, base);
       if (!result.ok) throw new Error(result.error || t('genericError'));
     } catch (error) {
       if (rollback) {
@@ -1570,7 +1673,7 @@ window.printCareWords = {
       throw error;
     }
     if (next !== item.rate) {
-      try { await api('apiItemRateChange', state.token, item.code, next, scope, reason); }
+      try { await api('apiItemRateChange', state.token, item.code, next, scope, reason, { rate: item.rate }); }
       catch (error) {
         itemDialog.close();
         await syncAfterSave();
@@ -3085,6 +3188,45 @@ window.printCareWords = {
     }
   }
 
+  let freshPending = false;
+  function fieldsDirty() {
+    return [...document.querySelectorAll('input, textarea, select')].some(el => {
+      if (el.tagName === 'SELECT') return [...el.options].some(option => option.selected !== option.defaultSelected);
+      if (['hidden', 'submit', 'button', 'file', 'reset'].includes(el.type)) return false;
+      if (el.type === 'checkbox' || el.type === 'radio') return el.checked !== el.defaultChecked;
+      return el.value !== el.defaultValue;
+    });
+  }
+  async function softFresh() {
+    if (!state.token) return;
+    if (state.busy || state.loading || document.querySelector('dialog[open]') || fieldsDirty()) { freshPending = true; return; }
+    freshPending = false;
+    const soft = async job => { try { await job(); } catch (error) { if (message(error).includes('SESSION_EXPIRED')) throw error; } };
+    await act(null, async () => {
+      await soft(refreshLedgerSoft);
+      if (state.page === 'readyStock') await soft(refreshReady);
+      if (state.page === 'taraFiles' && taraAccess()) await soft(refreshTaraFiles);
+      if (['payments', 'expenses'].includes(state.page)) await soft(refreshMoney);
+      render();
+    });
+  }
+  window.addEventListener('pc-fresh', () => { void softFresh(); });
+  setInterval(() => { if (freshPending) void softFresh(); }, 2000);
+
+  document.addEventListener('keydown', event => {
+    if (!(event.ctrlKey && event.altKey && event.code === 'KeyP') || !state.token || !isAdmin() || !window.pcPerf) return;
+    event.preventDefault();
+    const old = document.getElementById('perf-box');
+    if (old) { old.remove(); return; }
+    const box = document.createElement('div');
+    box.id = 'perf-box';
+    box.className = 'perf-box';
+    box.innerHTML = '<strong>' + h(t('perfTitle')) + '</strong><table><tr><th>call</th><th>n</th><th>cache</th><th>net</th><th>avg ms</th><th>max ms</th></tr>' +
+      window.pcPerf().map(r => '<tr><td>' + h(r.fn) + '</td><td>' + r.calls + '</td><td>' + r.fromCache + '</td><td>' + r.network + '</td><td>' + r.avgMs + '</td><td>' + r.maxMs + '</td></tr>').join('') + '</table>';
+    box.addEventListener('click', () => box.remove());
+    document.body.appendChild(box);
+  });
+
   async function entered(announce = true) {
     if (announce) post({ pc: 'loggedIn' });
     postBar();
@@ -4265,7 +4407,7 @@ window.printCareWords = {
           if (fixing) {
             const qty = Number(dialog.querySelector('[name="newqty"]')?.value);
             if (!Number.isFinite(qty) || qty <= 0) throw new Error(t('qtyError'));
-            await api('apiReadyFix', state.token, entry.id, qty, reason.trim());
+            await api('apiReadyFix', state.token, entry.id, qty, reason.trim(), { qty: entry.qty });
           } else {
             await api('apiReadyCancel', state.token, entry.id, reason.trim());
           }
@@ -4413,7 +4555,7 @@ window.printCareWords = {
     void act(event.submitter, async () => {
       const { jobName, qty, rate, total, reason, scope } = form.elements;
       await api('apiOrderEdit', state.token, form.dataset.job, { jobName: titleCase(jobName.value.trim()), qty: Number(qty.value),
-        rate: Number(rate.value), total: Number(total.value), reason: reason.value, scope: scope.value || 'forward' });
+        rate: Number(rate.value), total: Number(total.value), reason: reason.value, scope: scope.value || 'forward' }, JSON.parse(form.dataset.base || '{}'));
       closeSavedDialog();
       if (await syncAfterSave()) notify(t('saved'));
     });
