@@ -686,6 +686,10 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .file-label-list label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; white-space: nowrap; font-weight: 500; }
 .file-label-list input[type="checkbox"] { width: auto; min-width: 0; min-height: 0; margin: 0; }
 
+.tara-work { margin-top: 10px; }
+.tara-stats { margin: 0 0 6px; }
+.tara-log table { min-width: 560px; }
+
 
 .pc-boot-hide { visibility: hidden; }
 </style>
@@ -917,7 +921,7 @@ window.printCareWords = {
   ruleFilesTitle: ['फ़ाइलें और लेबल', 'Files and Labels'],
   ruleFiles: ['आइटम की NAS फ़ाइलें उसी आइटम कोड के नीचे दिखती हैं। डेस्कटॉप खुले पैनल को सिंक करता है और वेब आखिरी सिंक दिखाता है। एडमिन अंग्रेज़ी लेबल जोड़, हटा और लगा सकता है। हटाया हुआ लेबल पहले से लगी फ़ाइल पर दिखता रहता है।', 'NAS files appear under their item code. The desktop app syncs open panels and the web app shows the last sync. Admins can add, remove and assign English labels. Removed labels remain visible on files already using them.'],
   ruleTaraFilesTitle: ['तारा की फाइलें', 'Tara’s Files'],
-  ruleTaraFiles: ['तारा के पन्ने में सिर्फ़ वही फ़ाइलें दिखती हैं जिन्हें एडमिन ने जॉब रजिस्टर में आइटम की फ़ाइलों की सूची में "तारा को दिखे: हाँ" चुना है। आइटम की कैटेगरी या लेबल से यह तय नहीं होता; नई फ़ाइल अपने-आप नहीं दिखती। तारा फ़ाइलों में कुछ बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है। Staff को इस पेज के लिए taraFiles की अनुमति चाहिए। फ़ाइलें तारा को Google Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।', 'The Tara page shows only files the admin set to "Show to Tara: Yes" in the item file list in Job Register. Neither the item category nor the label decides this, and a new file does not appear by itself. Tara does not change files; she only views and prints them. Staff need the taraFiles permission for this page. Tara receives the files through a view-only Google Drive share of the PRINT CARE APP folder.'],
+  ruleTaraFiles: ['तारा रोज़ आइटम के आगे भरती है कि कितनी फ़ाइलें निकालीं और कितने प्रिंट किए (तारीख और नाम अपने-आप), और आइटम का काम पूरा चिह्नित करती है। पूरा चिह्नित आइटम में और भराई नहीं होती। गलत भराई को कारण लिखकर रद्द किया जाता है: तारा अपनी उसी दिन की भराई रद्द कर सकती है; एडमिन और भावना किसी की भी रद्द कर सकते हैं या "काम पूरा" वापस खोल सकते हैं। एडमिन और भावना को सबकी भराई की सूची दिखती है, तारा को सिर्फ़ अपनी। यह हिसाब फ़ाइलों और रेडी स्टॉक से अलग है। तारा के पन्ने में सिर्फ़ वही फ़ाइलें दिखती हैं जिन्हें एडमिन, भावना या अंजलि ने जॉब रजिस्टर में आइटम की फ़ाइलों की सूची में "तारा को दिखे: हाँ" चुना है। आइटम की कैटेगरी या लेबल से यह तय नहीं होता; नई फ़ाइल अपने-आप नहीं दिखती। तारा फ़ाइलों में कुछ बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है। Staff को इस पेज के लिए taraFiles की अनुमति चाहिए। फ़ाइलें तारा को Google Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।', 'Tara enters daily, against an item, how many files she took out and how many prints she made (date and name are automatic) and marks the item complete. A completed item takes no more entries. A wrong entry is cancelled with a reason: Tara can cancel her own entry on the same day; Admin and Bhavna can cancel any entry or reopen a completed item. Admin and Bhavna see everyone’s log, Tara only her own. This is separate from the files and from Ready Stock. The Tara page shows only files the admin, Bhavna or Anjali set to "Show to Tara: Yes" in the item file list in Job Register. Neither the item category nor the label decides this, and a new file does not appear by itself. Tara does not change files; she only views and prints them. Staff need the taraFiles permission for this page. Tara receives the files through a view-only Google Drive share of the PRINT CARE APP folder.'],
   ruleDeliveryTitle: ['डिलीवरी', 'Delivery'],
   ruleNavigationTitle: ['ऐप के टैब', 'App Tabs'],
   ruleMaintenanceTitle: ['नियमों की देखभाल', 'Keeping Rules Current'],
@@ -1126,6 +1130,16 @@ window.printCareWords = {
   cancelRecord: ['रद्द करें', 'Cancel'],
   showToTara: ['तारा को दिखे', 'Show to Tara'],
   taraYes: ['हाँ', 'Yes'], taraNo: ['नहीं', 'No'],
+  twFiles: ['आज निकाली फ़ाइलें', 'Files taken today'], twPrints: ['आज के प्रिंट', 'Prints today'], twNote: ['नोट', 'Note'], twFill: ['भरो', 'Save'], twDone: ['काम पूरा', 'Work complete'],
+  twFileUnit: ['फ़ाइल', 'files'], twPrintUnit: ['प्रिंट', 'prints'], twToday: ['आज', 'Today'], twTotal: ['कुल', 'Total'], twDoneTag: ['पूरा', 'Complete'],
+  twLog: ['भराई की सूची', 'Work log'], twNoLog: ['अभी कोई भराई नहीं है।', 'No entries yet.'], twItem: ['आइटम', 'Item'], twWhat: ['क्या', 'What'], twBy: ['किसने', 'By'],
+  twNeedNumber: ['फ़ाइलें या प्रिंट की संख्या भरें।', 'Enter the files or prints count.'],
+  twDoneTitle: ['काम पूरा चिह्नित करें', 'Mark work complete'], twDoneText: ['{item} का काम पूरा चिह्नित करें? इसके बाद इसमें और भराई नहीं होगी। भूल से दब जाए तो एडमिन या भावना वापस खोल सकती हैं।', 'Mark {item} complete? No more entries can be added. Admin or Bhavna can reopen it.'],
+  twDoneSaved: ['काम पूरा चिह्नित हो गया।', 'Marked complete.'],
+  twCancelTitle: ['भराई रद्द करें', 'Cancel entry'], twCancelText: ['{item}: {what} की भराई रद्द होगी और गिनती से हट जाएगी। रिकॉर्ड में कारण के साथ दिखेगी।', 'The entry {what} for {item} will be cancelled and removed from the totals. It stays visible with the reason.'],
+  twCancel: ['रद्द करें', 'Cancel'], twCancelDo: ['भराई रद्द करें', 'Cancel entry'], twCancelled: ['भराई रद्द हो गई।', 'Entry cancelled.'],
+  twReopenTitle: ['काम वापस खोलें', 'Reopen work'], twReopenText: ['{item} का "काम पूरा" हटेगा और इसमें फिर भराई हो सकेगी।', 'The "complete" mark on {item} will be removed so entries can be added again.'],
+  twReopen: ['वापस खोलें', 'Reopen'], twReopenDo: ['काम वापस खोलें', 'Reopen work'], twReopened: ['काम वापस खुल गया।', 'Work reopened.'],
   readyFix: ['सुधारें', 'Correct'],
   readyCancel: ['रद्द करें', 'Cancel'],
   readyCancelDo: ['एंट्री रद्द करें', 'Cancel entry'],
@@ -1207,7 +1221,7 @@ window.printCareWords = {
     remember: storage.get('up_rem'), user: null, auth: 'welcome', invite: null, ledger: null,
     page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '', permissionUser: '',
     adminOverview: null, adminOverviewError: '',
-    tabs: [], taraItems: null, taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
+    tabs: [], taraItems: null, taraLog: [], taraManager: false, taraToday: '', taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
     deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
@@ -1584,19 +1598,21 @@ window.printCareWords = {
     return size < 1024 ** 2 ? quantity(Math.round(size / 102.4) / 10) + ' KB' : quantity(Math.round(size / (1024 ** 2 / 10)) / 10) + ' MB';
   }
 
+  const canChooseTara = () => isAdmin() || hasPage('jobRegister');
+
   function filePanel(code, error = '') {
     if (!state.openFiles.has(code)) return '';
     const files = state.fileLists.get(code);
     const web = !window.pcDesk ? '<p class="muted">' + w('filesDesktopNote') + '</p>' : '';
     const warning = error ? '<p role="status">' + h(error) + '</p>' : '';
     if (!files?.length) return web + warning + '<p class="muted">' + w(files ? 'noItemFiles' : 'loading') + '</p>';
-    return web + warning + '<div class="scroll"><table class="item-file-table">' + tableHead(['fileName', 'fileSize', 'fileModified', 'fileLabel'].concat(isAdmin() ? ['showToTara'] : [], window.pcDesk ? ['userActions'] : [])) + '<tbody>' + files.map(file => {
+    return web + warning + '<div class="scroll"><table class="item-file-table">' + tableHead(['fileName', 'fileSize', 'fileModified', 'fileLabel'].concat(canChooseTara() ? ['showToTara'] : [], window.pcDesk ? ['userActions'] : [])) + '<tbody>' + files.map(file => {
       const current = file.label || '';
       const choices = [...new Set([...(state.fileLabels || []), ...(current ? [current] : [])])];
       const attrs = 'data-code="' + h(code) + '" data-file="' + h(file.name) + '"';
       const label = '<select data-item-file-label ' + attrs + ' aria-label="' + w('fileLabel') + '"' + (isAdmin() && state.fileLabels ? '' : ' disabled') + '><option value="">' + w('choose') + '</option>' +
         choices.map(value => '<option value="' + h(value) + '"' + (value === current ? ' selected' : '') + '>' + h(value) + '</option>').join('') + '</select>';
-      const taraCell = isAdmin() ? '<td><select data-item-file-tara ' + attrs + ' aria-label="' + w('showToTara') + '"><option value="no"' + (file.tara ? '' : ' selected') + '>' + w('taraNo') + '</option><option value="yes"' + (file.tara ? ' selected' : '') + '>' + w('taraYes') + '</option></select></td>' : '';
+      const taraCell = canChooseTara() ? '<td><select data-item-file-tara ' + attrs + ' aria-label="' + w('showToTara') + '"><option value="no"' + (file.tara ? '' : ' selected') + '>' + w('taraNo') + '</option><option value="yes"' + (file.tara ? ' selected' : '') + '>' + w('taraYes') + '</option></select></td>' : '';
       const missing = file.present === false;
       const actions = window.pcDesk ? '<td>' + (!missing && safeFileName(file.name) ? '<div class="row">' + button('openNasFile', 'open-nas-file', 'outline compact', attrs) +
         button('showNasFile', 'show-nas-file', 'outline compact', attrs) + '</div>' : dash) + '</td>' : '';
@@ -2147,8 +2163,34 @@ window.printCareWords = {
       const categoryText = Object.hasOwn(words, category) ? w(category) : h(item.categoryName || category);
       return '<div class="tara-item"><div class="row spread"><div><strong>' + nameText(item.code) + '</strong> · ' + nameText(item.name) + ' <span class="tag">' + categoryText + '</span></div><div class="row">' +
         fileButton(item.code) + (window.pcDesk ? button('openFolder', 'tara-folder', 'outline compact', 'data-code="' + h(item.code) + '"') : '') + '</div></div>' +
-        '<div data-file-section="' + h(item.code) + '"' + (state.openFiles.has(item.code) ? '' : ' hidden') + '>' + filePanel(item.code) + '</div></div>';
-    }).join('') + '</section>').join('');
+        '<div data-file-section="' + h(item.code) + '"' + (state.openFiles.has(item.code) ? '' : ' hidden') + '>' + filePanel(item.code) + '</div>' + taraWork(item) + '</div>';
+    }).join('') + '</section>').join('') + taraLogSection();
+  }
+
+  const taraUnits = (files, prints) => quantity(files) + ' ' + w('twFileUnit') + ' · ' + quantity(prints) + ' ' + w('twPrintUnit');
+
+  function taraWork(item) {
+    const work = item.work || { files: 0, prints: 0, todayFiles: 0, todayPrints: 0, done: false };
+    const stats = '<p class="muted tara-stats">' + w('twToday') + ': ' + taraUnits(work.todayFiles, work.todayPrints) + ' · ' + w('twTotal') + ': ' + taraUnits(work.files, work.prints) + '</p>';
+    if (work.done) return '<div class="tara-work">' + stats + '<p><span class="tag done">' + w('twDoneTag') + '</span></p></div>';
+    return '<div class="tara-work">' + stats + '<form class="grid-form" data-form="tara-work" data-code="' + h(item.code) + '">' +
+      field('twFiles', 'files', 'type="number" step="1" min="0" max="9999999" inputmode="numeric"') + field('twPrints', 'prints', 'type="number" step="1" min="0" max="9999999" inputmode="numeric"') +
+      field('twNote', 'note', 'maxlength="200"') + '<div class="row">' + submit('twFill') + button('twDone', 'tara-done', 'outline', 'data-code="' + h(item.code) + '"') + '</div></form></div>';
+  }
+
+  function taraLogSection() {
+    if (!state.taraItems) return '';
+    const total = state.taraItems.reduce((sum, item) => ({ files: sum.files + (item.work?.todayFiles || 0), prints: sum.prints + (item.work?.todayPrints || 0) }), { files: 0, prints: 0 });
+    const rows = (state.taraLog || []).map(entry => {
+      const own = state.taraManager || entry.date === state.taraToday;
+      const what = entry.type === 'DONE' ? '<span class="tag done">' + w('twDoneTag') + '</span>' : h(taraUnits(entry.files, entry.prints));
+      const status = entry.cancelled ? '<span class="tag cancelled">' + w('cancelled') + '</span> <small class="muted">' + h(entry.cancelReason || '') + '</small>' :
+        (own ? button(entry.type === 'DONE' ? 'twReopen' : 'twCancel', 'tara-cancel', 'outline compact danger', 'data-id="' + h(entry.id) + '"') : '');
+      return '<tr' + (entry.cancelled ? ' class="ready-gone"' : '') + '><td>' + h(dateText(entry.date)) + '</td><td>' + nameText(entry.code) + ' · ' + nameText(entry.itemName) + '</td><td>' + what + '</td><td>' +
+        h(entry.note || '') + '</td><td>' + nameText(entry.by) + '</td><td>' + status + '</td></tr>';
+    }).join('');
+    return '<section class="subpanel tara-log"><h2>' + w('twLog') + '</h2><p class="muted">' + w('twToday') + ': ' + taraUnits(total.files, total.prints) + '</p>' +
+      (rows ? '<div class="scroll"><table>' + tableHead(['payDate', 'twItem', 'twWhat', 'twNote', 'twBy', 'userActions']) + '<tbody>' + rows + '</tbody></table></div>' : '<p class="muted">' + w('twNoLog') + '</p>') + '</section>';
   }
 
   async function refreshTaraFiles() {
@@ -2159,6 +2201,9 @@ window.printCareWords = {
       if (!result.ok) throw new Error(t('genericError'));
       if (token !== state.token) return;
       state.taraItems = result.items;
+      state.taraLog = result.log || [];
+      state.taraManager = !!result.manager;
+      state.taraToday = result.today || '';
       state.taraError = '';
       for (const item of result.items) state.fileLists.set(item.code, item.files);
     } catch (error) {
@@ -3408,6 +3453,14 @@ window.printCareWords = {
     void act(event.submitter, async () => {
       const row = state.ledger?.rows[form.dataset.row];
       switch (form.dataset.form) {
+        case 'tara-work': {
+          const filesValue = form.elements.files.value.trim(), printsValue = form.elements.prints.value.trim();
+          if (!filesValue && !printsValue) throw new Error(t('twNeedNumber'));
+          await api('apiTaraWorkAdd', state.token, form.dataset.code, filesValue === '' ? 0 : Number(filesValue), printsValue === '' ? 0 : Number(printsValue), form.elements.note.value.trim());
+          await refreshTaraFiles();
+          notify(t('saved'));
+          return;
+        }
         case 'ready-add': {
           const readyQty = Number(form.elements.qty.value);
           const target = (state.readyData?.orders || []).find(entry => entry.job === form.dataset.job);
@@ -3846,7 +3899,7 @@ window.printCareWords = {
 
   document.addEventListener('change', event => {
     const taraSelect = event.target;
-    if (taraSelect.matches?.('[data-item-file-tara]') && isAdmin()) {
+    if (taraSelect.matches?.('[data-item-file-tara]') && canChooseTara()) {
       const { code, file } = taraSelect.dataset;
       const previous = (state.fileLists.get(code) || []).find(entry => entry.name === file);
       if (!previous) return;
@@ -4176,6 +4229,27 @@ window.printCareWords = {
           const result = await api('apiOrderComplete', state.token, order.job);
           if (!result.ok) throw new Error(t('genericError'));
           if (await syncAfterSave()) notify(t('orderCompleted'));
+          break;
+        }
+        case 'tara-done': {
+          const item = (state.taraItems || []).find(entry => entry.code === control.dataset.code);
+          if (!item || item.work?.done) return;
+          if (!await ask(t('twDoneTitle'), t('twDoneText', { item: item.code + ' · ' + item.name }), false, ['cancel', 'twDone'])) return;
+          await api('apiTaraWorkDone', state.token, item.code, '');
+          await refreshTaraFiles();
+          notify(t('twDoneSaved'));
+          break;
+        }
+        case 'tara-cancel': {
+          const entry = (state.taraLog || []).find(row => row.id === control.dataset.id && !row.cancelled);
+          if (!entry) return;
+          const reopening = entry.type === 'DONE';
+          const reason = await askInput(t(reopening ? 'twReopenTitle' : 'twCancelTitle'), t(reopening ? 'twReopenText' : 'twCancelText', { item: entry.code + ' · ' + entry.itemName, what: taraUnits(entry.files, entry.prints) }),
+            { label: t('readyReasonLabel'), multiline: true, confirmKey: reopening ? 'twReopenDo' : 'twCancelDo', danger: !reopening });
+          if (reason === null) return;
+          await api('apiTaraWorkCancel', state.token, entry.id, reason.trim());
+          await refreshTaraFiles();
+          notify(t(reopening ? 'twReopened' : 'twCancelled'));
           break;
         }
         case 'fix-ready':
