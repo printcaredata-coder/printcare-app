@@ -701,6 +701,16 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .sync-chip.busy { background: #fff6dd; color: #6b4b00; border-color: #ecd48a; }
 .sync-chip.offline, .sync-chip.out { background: #fde9e7; color: #8a1c14; border-color: #f0b6b0; }
 .sync-chip.loading { background: #eaf1fb; color: #1f3f73; border-color: #b8cbe8; }
+.sync-chip.stuck { bottom: 44px; background: #fff0d6; color: #7a3d00; border-color: #efc27a; pointer-events: auto; cursor: pointer; font-family: inherit; }
+.sync-chip.stuck:hover { background: #ffe5b8; }
+.sync-chip[hidden] { display: none; }
+.stuck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.stuck-item { padding: 12px 14px; border: 1px solid #f0b6b0; border-radius: 12px; background: #fff8f7; }
+.stuck-error { margin: 0; color: var(--danger, #a31f16); }
+.first-sync { display: grid; align-items: center; justify-items: center; }
+.first-sync-box { width: min(100%, 520px); text-align: center; justify-items: center; }
+.first-sync-bar { width: 100%; height: 14px; accent-color: #1f6f4a; }
+.first-sync-count { margin: 0; }
 @media print { .sync-chip, .perf-box { display: none !important; } }
 
 /* काम चलते समय ऊपर की पतली पट्टी (0.25 सेकंड से ज़्यादा लगे तभी दिखती है) */
@@ -787,6 +797,11 @@ body.is-busy { cursor: progress; }
       catch (e) { reject(clean(e)); }
     });
   }
+  if (window.pcDesk && window.pcDesk.engine === true) {
+    window.pcEngineMode = true;
+    window.api = function (fn) { return rawCall(fn, Array.prototype.slice.call(arguments, 1)); };
+    return;
+  }
   var PRE = {};
   function pkey(fn, args) { return fn + '|' + JSON.stringify(args); }
   var apiPlain = function (fn) {
@@ -800,7 +815,8 @@ body.is-busy { cursor: progress; }
   } catch (e) { PRE = {}; }
   var MEM = {}, INFL = {}, PERF = [];
   var READS = { apiLedger: 1, apiReadyList: 1, apiTaraPanel: 1, apiMoney: 1, apiLocations: 1, apiAdminOverview: 1, apiFileLabels: 1 };
-  var KEEP = { apiStatus: 1, apiInviteInfo: 1, apiMyTabs: 1, apiItemFiles: 1, apiBillPreview: 1, apiOrderIdOptions: 1, apiExportXlsx: 1, apiResetPlan: 1 };
+  var KEEP = { apiStatus: 1, apiInviteInfo: 1, apiMyTabs: 1, apiItemFiles: 1, apiBillPreview: 1, apiOrderIdOptions: 1, apiExportXlsx: 1, apiResetPlan: 1, apiLogout: 1, apiForgotRequest: 1, apiChangePassword: 1 };
+  var SESS = { apiLogin: 1, apiResume: 1, apiMyTabs: 1, apiAcceptInvite: 1, apiSetupAdmin: 1 };
   function rec(fn, ms, mode) { PERF.push([fn, Math.round(ms), mode]); if (PERF.length > 400) PERF.shift(); }
   window.pcPerfRaw = function () { return PERF.slice(); };
   window.pcPerf = function () {
@@ -812,7 +828,21 @@ body.is-busy { cursor: progress; }
     });
     return Object.keys(by).map(function (k) { var x = by[k]; return { fn: x.fn, calls: x.calls, fromCache: x.fromCache, network: x.network, avgMs: x.network ? Math.round(x.total / x.network) : 0, maxMs: x.maxMs }; }).sort(function (a, b) { return b.avgMs - a.avgMs; });
   };
-  function ckey(fn, args) { return 'pcc_' + fn + '|' + JSON.stringify(args); }
+  var PCU = '';
+  try { PCU = window.localStorage.getItem('pc_user') || ''; } catch (e) {}
+  function setUser(r) {
+    var u = r && r.user && r.user.username;
+    if (u && String(u) !== PCU) { PCU = String(u); try { window.localStorage.setItem('pc_user', PCU); } catch (e) {} }
+  }
+  function ckey(fn, args) {
+    if (PCU && typeof args[0] === 'string') return 'pcc_u_' + PCU + '|' + fn + '|' + JSON.stringify(args.slice(1));
+    return 'pcc_' + fn + '|' + JSON.stringify(args);
+  }
+  var LONG = [];
+  try {
+    new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { LONG.push(Math.round(e.duration)); if (LONG.length > 60) LONG.shift(); }); }).observe({ entryTypes: ['longtask'] });
+  } catch (e) {}
+  window.pcLong = function () { return LONG.slice(); };
   function cget(k) {
     if (MEM[k]) return MEM[k];
     try { var v = window.localStorage.getItem(k); if (v) { MEM[k] = JSON.parse(v); return MEM[k]; } } catch (e) {}
@@ -821,11 +851,12 @@ body.is-busy { cursor: progress; }
   function cprune() {
     try {
       var ks = Object.keys(window.localStorage).filter(function (k) { return k.indexOf('pcc_') === 0; });
-      if (ks.length > 14) ks.forEach(function (k) { var o = null; try { o = JSON.parse(window.localStorage.getItem(k)); } catch (e) {} if (!o || Date.now() - o.t > 86400000) window.localStorage.removeItem(k); });
+      if (ks.length > 24) ks.forEach(function (k) { var o = null; try { o = JSON.parse(window.localStorage.getItem(k)); } catch (e) {} if (!o || k.indexOf('pcc_u_') !== 0 || Date.now() - o.t > 2592000000) window.localStorage.removeItem(k); });
     } catch (e) {}
   }
   function cput(k, s) { var o = { s: s, t: Date.now(), u: Date.now() }; MEM[k] = o; try { window.localStorage.setItem(k, JSON.stringify(o)); } catch (e) { cclear(); } cprune(); }
   function cdel(k) { delete MEM[k]; try { window.localStorage.removeItem(k); } catch (e) {} }
+  function cdirty() { Object.keys(MEM).forEach(function (k) { if (MEM[k]) MEM[k].t = 0; }); }
   function cclear() {
     MEM = {};
     try { Object.keys(window.localStorage).forEach(function (k) { if (k.indexOf('pcc_') === 0) window.localStorage.removeItem(k); }); } catch (e) {}
@@ -837,11 +868,19 @@ body.is-busy { cursor: progress; }
     if (typeof token !== 'string' || !BATCH_OK) return out;
     try { Object.keys(window.localStorage).forEach(function (k) { if (!MEM[k]) all.push(k); }); } catch (e) {}
     all.forEach(function (k) {
-      if (k.indexOf('pcc_') !== 0 || seen[k]) return;
+      if (seen[k]) return;
       seen[k] = 1;
-      var i = k.indexOf('|'), fn = k.slice(4, i), args = null, c = MEM[k];
-      try { args = JSON.parse(k.slice(i + 1)); } catch (e) {}
-      if (!READS[fn] || !args || args[0] !== token) return;
+      var fn = '', args = null, c = MEM[k], i = 0, pre = 'pcc_u_' + PCU + '|';
+      if (PCU && k.indexOf(pre) === 0) {
+        var rest = k.slice(pre.length);
+        i = rest.indexOf('|'); fn = rest.slice(0, i);
+        try { args = [token].concat(JSON.parse(rest.slice(i + 1))); } catch (e) {}
+      } else if (k.indexOf('pcc_') === 0 && k.indexOf('pcc_u_') !== 0) {
+        i = k.indexOf('|'); fn = k.slice(4, i);
+        try { args = JSON.parse(k.slice(i + 1)); } catch (e) {}
+        if (!args || args[0] !== token) return;
+      } else return;
+      if (!READS[fn] || !args) return;
       if (fn === 'apiLedger' || (c && c.u && Date.now() - c.u < 120000)) out.push({ fn: fn, args: args, ck: k });
     });
     out.sort(function (a, b) { return (a.fn === 'apiLedger' ? 0 : 1) - (b.fn === 'apiLedger' ? 0 : 1); });
@@ -857,7 +896,7 @@ body.is-busy { cursor: progress; }
       keys.forEach(function (k, i) { var r = res[i + 1]; if (r && r.ok && r.r && r.r.ok) cput(k.ck, JSON.stringify(r.r)); });
       return first.r;
     }, function (e) {
-      if (/apiBatch/.test(String(e && e.message))) { BATCH_OK = false; return timed(fn, apiPlain.apply(null, orig), t0, cclear); }
+      if (/apiBatch/.test(String(e && e.message))) { BATCH_OK = false; return timed(fn, apiPlain.apply(null, orig), t0, cdirty); }
       rec(fn, Date.now() - t0, 'err');
       throw e;
     });
@@ -870,7 +909,7 @@ body.is-busy { cursor: progress; }
   function note() { try { window.dispatchEvent(new CustomEvent('pc-status', { detail: { pending: PENDING, state: SYNC.state } })); } catch (e) {} }
   function status(s) { if (SYNC.state !== s) { SYNC.state = s; note(); } }
   function track(p) { PENDING++; note(); var done = function () { PENDING--; note(); if (PENDING === 0) { SYNC.stamp = ''; setTimeout(poll, 1500); } }; p.then(done, done); return p; }
-  window.pcSync = { get: function () { return { stamp: SYNC.stamp, at: SYNC.at, state: SYNC.state, pending: PENDING }; }, now: function () { SYNC.stamp = ''; poll(); } };
+  window.pcSync = { get: function () { return { stamp: SYNC.stamp, at: SYNC.at, state: SYNC.state, pending: PENDING, timing: SYNC.timing || null, took: SYNC.took || 0 }; }, now: function () { SYNC.stamp = ''; poll(); } };
   function syncTok() { try { return window.localStorage.getItem('up_token') || ''; } catch (e) { return ''; } }
   function snapshotNow(tok) {
     var t0 = Date.now();
@@ -885,7 +924,7 @@ body.is-busy { cursor: progress; }
         if (!c || c.s !== s) changed = true;
         cput(ck, s);
       });
-      SYNC.stamp = r.stamp; SYNC.at = Date.now(); SYNC.state = 'ok'; note();
+      SYNC.stamp = r.stamp; SYNC.at = Date.now(); SYNC.state = 'ok'; SYNC.timing = r.timing || null; SYNC.took = Date.now() - t0; note();
       if (changed) fire('apiSnapshot');
     }, function (e) {
       SYNC.busy = false;
@@ -915,13 +954,14 @@ body.is-busy { cursor: progress; }
   } catch (e) {}
   window.api = function (fn) {
     var args = Array.prototype.slice.call(arguments, 1), t0 = Date.now();
+    if (SESS[fn]) return timed(fn, apiPlain.apply(null, arguments), t0, setUser);
     if (!READS[fn]) {
       if (!KEEP[fn] && navigator.onLine === false) return Promise.reject(new Error(OFFLINE_MSG));
       var tr = KEEP[fn] ? function (p) { return p; } : track;
       var keys = KEEP[fn] ? [] : refreshKeys(args[0]);
-      if (!KEEP[fn]) cclear();
+      if (!KEEP[fn]) cdirty();
       if (keys.length) return tr(batchWrite(fn, args, keys, t0, arguments));
-      return tr(timed(fn, apiPlain.apply(null, arguments), t0, KEEP[fn] ? null : cclear));
+      return tr(timed(fn, apiPlain.apply(null, arguments), t0, KEEP[fn] ? null : cdirty));
     }
     var ck = ckey(fn, args), pk = pkey(fn, args), c = cget(ck);
     if (c) {
@@ -1048,6 +1088,34 @@ window.printCareWords = {
   syncSaving: ['⏳ सेव हो रहा है…', '⏳ Saving…'],
   syncOk: ['✓ डेटा ताज़ा {time}', '✓ Data fresh {time}'],
   syncOffline: ['📴 नेट नहीं — नया सेव नहीं होगा', '📴 No internet: new saves will not go through'],
+  syncPending: ['⏳ {n} भेजने बाकी', '⏳ {n} waiting to send'],
+  syncOfflineWork: ['📴 नेट नहीं — काम चलता रहेगा, {n} भेजने बाकी', '📴 No internet: work continues, {n} waiting to send'],
+  syncOfflineWork0: ['📴 नेट नहीं — काम चलता रहेगा', '📴 No internet: work continues'],
+  syncStuck: ['⚠ {n} अटके हैं', '⚠ {n} stuck'],
+  syncOut: ['🔒 फिर से साइन इन करें', '🔒 Sign in again'],
+  syncIssues: ['अटके हुए बदलाव', 'Stuck Changes'],
+  stuckIntro: ['ये बदलाव आपकी कॉपी में लगे हैं पर Google ने इन्हें नहीं माना। हर एक के लिए "फिर कोशिश" या "छोड़ दो" चुनिए।', 'These changes are in your copy but Google did not accept them. For each one choose Try Again or Discard.'],
+  stuckNone: ['कुछ भी अटका नहीं है।', 'Nothing is stuck.'],
+  stuckRetry: ['फिर कोशिश', 'Try Again'],
+  stuckDiscard: ['छोड़ दो', 'Discard'],
+  stuckKeep: ['रहने दो', 'Keep'],
+  stuckDiscardTitle: ['यह बदलाव छोड़ दें?', 'Discard this change?'],
+  stuckDiscardAsk: ['यह बदलाव Google पर नहीं जाएगा और आपकी कॉपी में से हट जाएगा।', 'This change will not go to Google and will be removed from your copy.'],
+  stuckRetried: ['फिर कोशिश में लगा दिया।', 'Sent to try again.'],
+  stuckDiscarded: ['बदलाव छोड़ दिया।', 'Change discarded.'],
+  stuckConflictHelp: ['दो में से एक चुनिए: "छोड़ दो" से दूसरे का बदलाव रहेगा और आपका हट जाएगा; "फिर कोशिश" से आपका बदलाव दोबारा भेजा जाएगा।', 'Choose one: Discard keeps their change and removes yours; Try Again sends your change once more.'],
+  stuckNoError: ['कारण नहीं मिला।', 'No reason was given.'],
+  firstTitle: ['डेटा उतर रहा है', 'Downloading Your Data'],
+  firstNote: ['पहली बार में थोड़ा समय लगता है। इसके बाद ऐप नेट के बिना भी चलेगी। पूरा होते ही ऐप अपने-आप खुल जाएगी।', 'The first time takes a little while. After this the app also works without internet. It opens by itself as soon as it finishes.'],
+  firstNeedNet: ['पहली बार डेटा उतारने के लिए नेट चाहिए। नेट चालू करके "फिर कोशिश" दबाएँ।', 'Internet is needed to download the data for the first time. Turn it on and press Try Again.'],
+  firstCount: ['{done} / {total}', '{done} / {total}'],
+  dataNever: ['अभी तक नहीं', 'Not yet'],
+  dataPendingLine: ['भेजने बाकी: {n}', 'Waiting to send: {n}'],
+  dataStuckLine: ['अटके हुए: {n}', 'Stuck: {n}'],
+  dataStuckOpen: ['अटके हुए देखो', 'View Stuck Changes'],
+  syncStarted: ['ताज़ा करना शुरू हुआ।', 'Refresh started.'],
+  perfLong: ['स्क्रीन अटकी (0.2 सेकंड से ज़्यादा): {n} बार, सबसे लंबी {max} ms', 'Screen froze (over 0.2 s): {n} times, longest {max} ms'],
+  perfServer: ['पिछली पूरी डाउनलोड {took} ms; सर्वर पर हर हिस्सा:', 'Last full download {took} ms; per part on the server:'],
   perfTitle: ['रफ़्तार रिपोर्ट: हर कॉल में कितने ms (बंद करने के लिए छुएँ)', 'Speed report: ms per call (tap to close)'],
   genericError: ['काम पूरा नहीं हुआ। फिर कोशिश करें।', 'The action could not be completed. Try again.'],
   home: ['होम', 'Home'], jobRegister: ['जॉब रजिस्टर', 'Job Register'], orderBooking: ['ऑर्डर बुकिंग', 'Order Booking'], billing: ['बिलिंग', 'Billing'],
@@ -1385,7 +1453,7 @@ window.printCareWords = {
   ruleExpensesTitle: ['ख़र्च, ट्रांसफ़र और होल्डर', 'Expenses, Transfers and Holders'],
   ruleExpenses: ['जिसके पास पैसा है वही होल्डर ख़र्च दर्ज करता है: रकम, किसे दिया, श्रेणी और तारीख। होल्डर का बैलेंस = आई पेमेंट − ख़र्च − आगे दी + मिली, और माइनस भी दिख सकता है। ट्रांसफ़र एक होल्डर से दूसरे को पैसा देता है और दोनों का बैलेंस बदलता है। ख़र्च और ट्रांसफ़र हटते नहीं, कारण के साथ रद्द होते हैं और उनके नंबर दोबारा नहीं मिलते। श्रेणियाँ एडमिन बदल सकता है। वेतन अलग रहता है।', 'The holder who has the money records expenses: amount, paid to, category and date. A holder’s balance = payments received − expenses − sent + received in, and it can show negative. A transfer moves money from one holder to another and changes both balances. Expenses and transfers are never deleted; they are cancelled with a reason and their numbers are never reused. Admins can change the categories. Salaries stay separate.'],
   ruleSpeedTitle: ['ऐप की रफ़्तार', 'App speed'],
-  ruleSpeed: ['पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। लॉगिन के बाद ऐप पीछे से पूरा डेटा एक बार उतार लेती है और हर आधे मिनट में देखती है कि कुछ बदला या नहीं, बदला हो तो अपने-आप ताज़ा हो जाता है। नीचे बाएँ पट्टी में डेटा की हालत दिखती है (उतर रहा है, सेव हो रहा है, ताज़ा, या नेट नहीं)। नेट न हो तो नया सेव नहीं होता और साफ़ संदेश आता है। डेस्कटॉप सॉफ़्टवेयर में डेटा कंप्यूटर के "Print Care Data" फ़ोल्डर में रहता है (फ़ाइलों की जगह पन्ने पर पता और खोलने का बटन), उसे हटाना नहीं। नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है।', 'Pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. After sign-in the app downloads all your data once in the background and checks every half minute whether anything changed, refreshing by itself. A strip at the bottom left shows the data state (downloading, saving, fresh, or no internet). With no internet new saves are refused with a clear message. In the desktop app the data lives in the Print Care Data folder on the computer (address and an open button on the Files Locations page); do not delete it. Numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call.'],
+  ruleSpeed: ['Chrome (ब्राउज़र या फ़ोन): पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। लॉगिन के बाद ऐप पीछे से पूरा डेटा एक बार उतार लेती है और हर आधे मिनट में देखती है कि कुछ बदला या नहीं, बदला हो तो अपने-आप ताज़ा हो जाता है। डेटा की याद हर यूज़र की अलग रहती है और लॉगआउट या दोबारा लॉगिन पर नहीं मिटती, इसलिए लॉगिन के तुरंत बाद पन्ने कॉपी से खुलते हैं; सेव के बाद बाकी पन्नों की याद मिटती नहीं, पुरानी दिखकर पीछे से ताज़ा हो जाती है। नीचे बाएँ पट्टी में डेटा की हालत दिखती है (उतर रहा है, सेव हो रहा है, ताज़ा, या नेट नहीं)। Chrome में नेट न हो तो नया सेव नहीं होता और साफ़ संदेश आता है। Chrome में नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है। डेस्कटॉप सॉफ़्टवेयर (ऑफ़लाइन-पहले): पूरा डेटा इसी कंप्यूटर के फ़ोल्डर में रहता है और हर पन्ना, हर सेव और बिल बनाना भी वहीं की कॉपी से होता है, इसलिए नेट कटने पर भी काम चलता रहता है; ऊपर की याद, साथ वाला सेव और आधे मिनट की जाँच डेस्कटॉप में नहीं चलतीं। हर सेव पहले कॉपी में लगता है और भेजने की कतार में जाता है; नेट होने पर ऐप पीछे से अपने-आप Google को भेजती है और Google का ताज़ा डेटा उतारती है। पहली बार (या कॉपी ख़ाली हो तो) पूरी स्क्रीन पर "डेटा उतर रहा है" दिखती है और उसके लिए नेट चाहिए; पूरा होते ही ऐप अपने-आप खुल जाती है। नीचे बाएँ पट्टी में दिखता है: डेटा उतर रहा है, ताज़ा, "N भेजने बाकी" या "नेट नहीं — काम चलता रहेगा"। जो बदलाव Google नहीं मानता (जैसे किसी और ने उसी बीच वही चीज़ बदल दी) वह अटक जाता है: पट्टी में "N अटके हैं" दिखता है, छूने पर अटके हुए पन्ने में हर एक का सार और कारण दिखता है, और "फिर कोशिश" या "छोड़ दो" चुनना होता है; छोड़ने से पहले पूछा जाता है, और छोड़ा हुआ बदलाव Google पर नहीं जाता तथा आपकी कॉपी से हट जाता है। दूसरों के बदलाव कॉपी में आते ही स्क्रीन अपने-आप ताज़ा होती है, पर लिखते समय या खिड़की खुली हो तो नहीं बदलती। नंबर कंप्यूटर के पहले से रखे हिस्से से मिलते हैं। यूज़र, पन्नों की अनुमति, पासवर्ड और इनवाइट के काम सिर्फ़ नेट होने पर सीधे Google से होते हैं। डेटा कंप्यूटर के "Print Care Data" फ़ोल्डर में रहता है, उसे हटाना नहीं; फ़ाइलों की जगह पन्ने के "आपका डेटा" कार्ड में फ़ोल्डर का पता, खोलने का बटन, आख़िरी ताज़ा, "अभी ताज़ा करो" और भेजने बाकी / अटके की गिनती है।', 'Chrome (browser or phone): pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. After sign-in the app downloads all your data once in the background and checks every half minute whether anything changed, refreshing by itself. The saved copy is kept separately for each user and is not erased on sign-out or sign-in, so right after sign-in pages open from the copy; after a save the other pages are not erased but shown from the copy and refreshed behind the scenes. A strip at the bottom left shows the data state (downloading, saving, fresh, or no internet). In Chrome, with no internet new saves are refused with a clear message. In Chrome numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call. Desktop app (offline first): all data lives in a folder on this computer, and every page, every save and even making a bill work from that copy, so work continues when the internet drops; the saved-page memory above, the combined save and the half-minute check do not run in the desktop app. Every save first goes into the copy and into a send queue; when the internet is there the app sends the queue to Google by itself in the background and downloads Google\'s fresh data. On the first run (or if the copy is empty) a full screen says Downloading Your Data and needs internet; the app opens by itself when it finishes. The strip at the bottom left shows: downloading data, fresh, N waiting to send, or no internet: work continues. A change Google refuses (for example someone else changed the same thing in the meantime) becomes stuck: the strip shows N stuck, touching it opens the Stuck Changes page with each one\'s summary and reason, and you choose Try Again or Discard; you are asked before discarding, and a discarded change does not go to Google and is removed from your copy. When other people\'s changes reach the copy the screen refreshes by itself, but not while you are typing or a window is open. Numbers come from blocks the computer reserved beforehand. User and page-permission changes, passwords and invites work only with internet, straight with Google. The data stays in the Print Care Data folder; never delete it. The Your Data card on the Files Locations page shows the folder address, an open button, last refresh, Refresh Now and the counts of waiting and stuck changes.'],
   ruleResetTitle: ['ऐप रीसेट', 'App Reset'],
   ruleReset: ['सेटिंग्स में एडमिन डेमो के बाद ऐप रीसेट करके सारा काम का डेटा, पेमेंट, ख़र्च, ट्रांसफ़र और होल्डर समेत, हटा सकता है और नंबर फिर 1 से शुरू होते हैं। इसके लिए RESET टाइप करना पड़ता है और हटाने से पहले Excel कॉपी बैकअप में रखी जाती है। यूज़र, अनुमतियाँ और फ़ाइल-लेबल बने रहते हैं। ऐप के बनाए ख़ाली NAS फ़ोल्डर हटते हैं, फाइलों वाले बचे रहते हैं। हटाने का बटन हमेशा के लिए हटाया जा सकता है, और हटाने के बाद रीसेट बटन ऐप में नहीं रहता।', 'In Settings an admin can reset the app after a demo to remove all work data, including payments, expenses, transfers and holders, and restart numbering at 1. This needs typing RESET, and an Excel copy is saved to the backup folder first. Users, permissions and file labels are kept. Empty NAS folders created by the app are removed; folders with files remain. The button can be removed permanently, after which reset no longer exists in the app.'],
 };
@@ -1451,6 +1519,7 @@ window.printCareWords = {
     locations: '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
     settings: '<path d="m10 3-.8 2.5-2 .9-2.4-.8-2 3.5 1.6 1.8v2.2L2.8 15l2 3.5 2.4-.8 2 .9L10 21h4l.8-2.4 2-.9 2.4.8 2-3.5-1.6-1.9v-2.2l1.6-1.8-2-3.5-2.4.8-2-.9L14 3z"/><circle cx="12" cy="12" r="3"/>',
     appRules: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 9 1.5 1.5L11 8m2 2h4m-10 5 1.5 1.5L11 14m2 2h4"/>',
+    syncIssues: '<path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.5"/>',
     date: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/>',
     signout: '<path d="M10 17l5-5-5-5m5 5H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -1472,8 +1541,13 @@ window.printCareWords = {
   const moneyAccess = () => state.ledger?.money ?? ['orderBooking', 'billing', 'deliveries', 'ledger'].some(hasPage);
   const exportAccess = () => isAdmin() || hasPage('ledger') || hasPage('billing');
   const locationsAccess = () => exportAccess() || hasPage('jobRegister');
+  const engineOn = () => window.pcDesk?.engine === true;
+  const engine = { st: null, first: false, waiters: [], drawn: '' };
+  const engStuck = () => engineOn() && Array.isArray(engine.st?.stuck) ? engine.st.stuck : [];
+  const engineSig = () => engineOn() ? JSON.stringify([state.ledger, state.readyData, state.taraItems, state.taraLog, state.money, engStuck().length, state.page]) : '';
   const canUsers = () => isAdmin() || hasPage('users');
-  const visiblePages = () => isAdmin() ? pages : [...(navTabs().length >= 2 ? ['home'] : []), ...navTabs(), ...(locationsAccess() ? ['locations'] : []), 'settings'];
+  const stuckPages = () => engineOn() && (engStuck().length || state.page === 'syncIssues') ? ['syncIssues'] : [];
+  const visiblePages = () => [...(isAdmin() ? pages : [...(navTabs().length >= 2 ? ['home'] : []), ...navTabs(), ...(locationsAccess() ? ['locations'] : []), 'settings']), ...stuckPages()];
   const readyMaxRatio = 2;
   const ledgerAccess = () => ['jobRegister', 'orderBooking', 'billing', 'deliveries', 'ledger'].some(hasPage);
   const button = (key, action, cls = '', extra = '') => '<button type="button" class="btn ' + cls + '" data-action="' + action + '" ' + extra + '>' + w(key) + '</button>';
@@ -2291,6 +2365,7 @@ window.printCareWords = {
     if (state.page === 'ledger') return ledgerScreen();
     if (state.page === 'settings') return settingsScreen();
     if (state.page === 'appRules') return rulesScreen();
+    if (state.page === 'syncIssues' && engineOn()) return stuckScreen();
     if (state.page === 'taraFiles') return taraScreen();
     if (state.page === 'locations' && locationsAccess()) return locationsScreen();
     if (state.page === 'payments' && hasPage('payments')) return paymentsScreen();
@@ -2965,6 +3040,7 @@ window.printCareWords = {
       rememberForms(app);
       return;
     }
+    if (engineOn() && engine.first) { app.innerHTML = firstSyncScreen(); return; }
     const initials = String(state.user.name || state.user.username || '').trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('');
     const today = state.ledger?.today;
     const navigation = '<nav id="workspace-navigation" class="workspace-nav" aria-label="' + w('home') + '">' + visiblePages().map(key =>
@@ -2985,6 +3061,7 @@ window.printCareWords = {
     if (draftForm) updateBillTotals(draftForm);
     rememberForms(app);
     scanFilePanels(app);
+    engine.drawn = engineSig();
     if (state.page === 'locations' && locationsAccess()) {
       if (!state.locations && !state.locationsLoading && !state.locationsError) void loadLocations();
       void ensureNasDir();
@@ -3108,10 +3185,10 @@ window.printCareWords = {
       (nas.clientFolderRule ? '<p class="muted">' + w('nasRuleLine', { rule: nas.clientFolderRule }) + '</p>' : '') +
       (window.pcDesk ? '<div class="row">' + button('nasOpenFolder', 'nas-open-root', 'outline') + '</div><p class="muted">' + w('nasReadOnly') + '</p><div data-nas-browser>' + nasBrowserHtml() + '</div>' : '<p class="muted">' + w('nasWebOnly') + '</p>') + '</section>';
     const info = window.pcSync ? window.pcSync.get() : null;
-    const dataSection = '<section class="panel module-panel stack"><h2>' + w('locData') + '</h2>' +
+    const dataSection = engineOn() ? engineDataCard() : '<section class="panel module-panel stack"><h2>' + w('locData') + '</h2>' +
       (window.pcDesk ? '<p>' + w('dataHere') + '</p><div class="row spread"><code translate="no">' + h(state.dataDir || dash) + '</code>' + button('dataOpen', 'data-open', 'outline compact') + '</div>' : '<p>' + w('dataHereWeb') + '</p>') +
       '<div class="row spread"><span class="muted">' + (info && info.at ? w('syncLast', { when: new Date(info.at).toLocaleString() }) : w('syncLoading')) + '</span>' + button('syncNowBtn', 'sync-now', 'outline compact') + '</div></section>';
-    return dataSection + (nasOnly ? nasSection : excel + driveSection + nasSection);
+    return '<div data-data-card>' + dataSection + '</div>' + (nasOnly ? nasSection : excel + driveSection + nasSection);
   }
 
   function nasBrowserHtml() {
@@ -3171,7 +3248,7 @@ window.printCareWords = {
       if (token !== state.token) return;
       if (!result.ok) throw new Error(t('genericError'));
       state.locations = result;
-      if (window.pcDesk?.dataDir) { try { state.dataDir = await window.pcDesk.dataDir(); } catch {} }
+      if (typeof window.pcDesk?.dataDir === 'function') { try { state.dataDir = await window.pcDesk.dataDir(); } catch {} }
     } catch (error) {
       if (token !== state.token) return;
       state.locationsError = message(error);
@@ -3341,6 +3418,7 @@ window.printCareWords = {
       if (state.page === 'readyStock') await soft(refreshReady);
       if (state.page === 'taraFiles' && taraAccess()) await soft(refreshTaraFiles);
       if (['payments', 'expenses'].includes(state.page)) await soft(refreshMoney);
+      if (engineOn() && engineSig() === engine.drawn) return;
       render();
     }, true);
   }
@@ -3351,7 +3429,15 @@ window.printCareWords = {
   syncChip.className = 'sync-chip';
   syncChip.hidden = true;
   document.body.appendChild(syncChip);
+  const stuckChip = document.createElement('button');
+  stuckChip.type = 'button';
+  stuckChip.className = 'sync-chip stuck';
+  stuckChip.hidden = true;
+  document.body.appendChild(stuckChip);
+  const clock = ms => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
   function paintSync() {
+    if (engineOn()) { paintEngineSync(); return; }
     const info = window.pcSync ? window.pcSync.get() : null;
     if (!info || !state.token || !state.user) { syncChip.hidden = true; return; }
     const key = info.pending ? 'syncSaving' : info.state === 'offline' ? 'syncOffline' : info.state === 'ok' ? 'syncOk' : 'syncLoading';
@@ -3359,8 +3445,168 @@ window.printCareWords = {
     syncChip.textContent = t(key, { time: info.at ? new Date(info.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '' });
     syncChip.hidden = false;
   }
+
+  function paintEngineSync() {
+    const st = engine.st;
+    if (!st || !state.token || !state.user || engine.first) { syncChip.hidden = true; stuckChip.hidden = true; return; }
+    const n = Number(st.pending) || 0;
+    let key = 'syncOk', cls = 'ok';
+    if (st.state === 'out') { key = 'syncOut'; cls = 'out'; }
+    else if (st.state === 'loading') { key = 'syncLoading'; cls = 'loading'; }
+    else if (st.state === 'offline') { key = n ? 'syncOfflineWork' : 'syncOfflineWork0'; cls = 'offline'; }
+    else if (n) { key = 'syncPending'; cls = 'busy'; }
+    syncChip.className = 'sync-chip ' + cls;
+    syncChip.textContent = t(key, { n, time: st.lastSync ? clock(st.lastSync) : '' });
+    syncChip.hidden = false;
+    const stuck = engStuck().length;
+    stuckChip.textContent = t('syncStuck', { n: stuck });
+    stuckChip.hidden = !stuck;
+  }
+
+  function openStuckPage() {
+    if (!state.user || state.page === 'syncIssues' || engine.first) return;
+    pushView();
+    state.menuOpen = false;
+    state.openFiles.clear();
+    state.page = 'syncIssues';
+    render();
+    const main = app.querySelector('main');
+    if (main) { main.setAttribute('tabindex', '-1'); main.focus(); }
+  }
+  stuckChip.addEventListener('click', openStuckPage);
+
+  const conflictText = /किसी और ने.*बदल|changed by (someone|another)/i;
+  function stuckListHtml() {
+    const list = engStuck();
+    if (!list.length) return '<p class="muted">' + w('stuckNone') + '</p>';
+    return '<ul class="stuck-list">' + list.map(item => {
+      const error = String(item.error || '');
+      const id = h(item.id);
+      return '<li class="stuck-item stack" data-stuck-id="' + id + '"><strong>' + nameText(item.summary || item.fn || item.id) + '</strong>' +
+        '<p class="stuck-error" role="alert">' + h(error || t('stuckNoError')) + '</p>' +
+        (conflictText.test(error) ? '<p class="muted">' + w('stuckConflictHelp') + '</p>' : '') +
+        '<div class="row">' + button('stuckRetry', 'stuck-retry', 'outline compact', 'data-id="' + id + '"') +
+        button('stuckDiscard', 'stuck-discard', 'outline compact danger', 'data-id="' + id + '"') + '</div></li>';
+    }).join('') + '</ul>';
+  }
+
+  function stuckScreen() {
+    return '<main class="content section-page theme-settings">' + sectionHeading('syncIssues') +
+      '<section class="panel module-panel stack" data-stuck-list><p>' + w('stuckIntro') + '</p>' + stuckListHtml() + '</section></main>';
+  }
+
+  function paintStuck() {
+    if (state.page !== 'syncIssues') return;
+    const element = app.querySelector('[data-stuck-list]');
+    if (element) element.innerHTML = '<p>' + w('stuckIntro') + '</p>' + stuckListHtml();
+  }
+
+  function engineDataCard() {
+    const st = engine.st || {};
+    const stuck = engStuck().length;
+    return '<section class="panel module-panel stack"><h2>' + w('locData') + '</h2><p>' + w('dataHere') + '</p>' +
+      '<div class="row spread"><code translate="no">' + h(st.dataDir || state.dataDir || dash) + '</code>' + button('dataOpen', 'data-open', 'outline compact') + '</div>' +
+      '<div class="row spread"><span class="muted">' + w('syncLast', { when: st.lastSync ? new Date(st.lastSync).toLocaleString() : t('dataNever') }) + '</span>' + button('syncNowBtn', 'sync-now', 'outline compact') + '</div>' +
+      '<div class="row spread"><span class="muted">' + w('dataPendingLine', { n: Number(st.pending) || 0 }) + ' · ' + w('dataStuckLine', { n: stuck }) + '</span>' +
+      (stuck ? button('dataStuckOpen', 'navigate', 'outline compact', 'data-page="syncIssues"') : '') + '</div></section>';
+  }
+
+  function paintDataCard() {
+    const element = app.querySelector('[data-data-card]');
+    if (element && state.page === 'locations' && engineOn()) element.innerHTML = engineDataCard();
+  }
+
+  function engNeedsFirst() {
+    const st = engine.st;
+    if (!st) return false;
+    if (st.firstSync === true) return true;
+    if (st.firstSync === false) return false;
+    const p = st.progress || {};
+    return st.state === 'loading' && !st.lastSync && Number(p.total) > 0 && Number(p.done) < Number(p.total);
+  }
+
+  function firstSyncScreen() {
+    const st = engine.st || {};
+    const total = Math.max(0, Number(st.progress?.total) || 0);
+    const done = Math.min(total, Math.max(0, Number(st.progress?.done) || 0));
+    const offline = st.state === 'offline';
+    return '<main class="welcome-shell first-sync" data-first-sync><div class="welcome-center">' + animatedLogo() +
+      '<div class="stack first-sync-box"><h1>' + w('firstTitle') + '</h1>' +
+      (offline ? '<p role="alert">' + w('firstNeedNet') + '</p>' : '<p role="status">' + w('firstNote') + '</p>') +
+      '<progress class="first-sync-bar"' + (total ? ' max="' + total + '" value="' + done + '"' : '') + '></progress>' +
+      (total ? '<p class="muted first-sync-count">' + w('firstCount', { done, total }) + '</p>' : '') +
+      '<div class="row">' + (offline ? button('retry', 'first-retry', 'primary') : '') + button('logout', 'first-logout', 'outline') + '</div></div></div></main>';
+  }
+
+  async function engPull() {
+    const desk = window.pcDesk;
+    if (!engineOn() || typeof desk.syncState !== 'function') return;
+    try { engApply(await desk.syncState()); } catch {}
+  }
+
+  function engApply(st) {
+    if (!st || typeof st !== 'object') return;
+    const prev = engine.st;
+    engine.st = st;
+    if (engine.first && !engNeedsFirst()) {
+      engine.first = false;
+      engine.waiters.splice(0).forEach(done => done(true));
+    }
+    if (engine.first) { render(); return; }
+    paintSync();
+    paintStuck();
+    paintDataCard();
+    if (!prev || !state.user || !state.token) return;
+    const dataChanged = 'rev' in st ? st.rev !== prev.rev : st.lastSync !== prev.lastSync;
+    const stuckChanged = engStuck().length !== (Array.isArray(prev.stuck) ? prev.stuck.length : 0);
+    if (dataChanged || stuckChanged) void softFresh();
+  }
+
+  async function engineFirstSync() {
+    await engPull();
+    if (!engNeedsFirst()) return true;
+    const wasLoading = state.loading;
+    state.loading = false;
+    engine.first = true;
+    paintSync();
+    render();
+    await new Promise(resolve => engine.waiters.push(resolve));
+    engine.first = false;
+    state.loading = wasLoading;
+    return Boolean(state.user);
+  }
+
+  async function engineAction(action, control) {
+    const desk = window.pcDesk;
+    if (!engineOn()) return;
+    if (action === 'first-retry') {
+      try { void Promise.resolve(desk.syncNow()).catch(() => {}); } catch {}
+      void engPull();
+      return;
+    }
+    if (action === 'first-logout') {
+      const { token, remember } = state;
+      try { void api('apiLogout', token, remember).catch(() => {}); } catch {}
+      engine.first = false;
+      resetSession();
+      engine.waiters.splice(0).forEach(done => done(false));
+      render();
+      return;
+    }
+    const id = control.dataset.id;
+    if (!id) return;
+    if (action === 'stuck-discard' && !await ask(t('stuckDiscardTitle'), t('stuckDiscardAsk'), false, ['stuckKeep', 'stuckDiscard'])) return;
+    control.disabled = true;
+    try {
+      await Promise.resolve(action === 'stuck-retry' ? desk.stuckRetry(id) : desk.stuckDiscard(id));
+      notify(t(action === 'stuck-retry' ? 'stuckRetried' : 'stuckDiscarded'));
+    } catch (error) { notify(message(error), true); }
+    finally { control.disabled = false; }
+    void engPull();
+  }
+
   window.addEventListener('pc-status', paintSync);
-  setInterval(paintSync, 5000);
+  setInterval(() => { if (engineOn()) void engPull(); else paintSync(); }, 5000);
 
   document.addEventListener('keydown', event => {
     if (!(event.ctrlKey && event.altKey && event.code === 'KeyP') || !state.token || !isAdmin() || !window.pcPerf) return;
@@ -3372,11 +3618,16 @@ window.printCareWords = {
     box.className = 'perf-box';
     box.innerHTML = '<strong>' + h(t('perfTitle')) + '</strong><table><tr><th>call</th><th>n</th><th>cache</th><th>net</th><th>avg ms</th><th>max ms</th></tr>' +
       window.pcPerf().map(r => '<tr><td>' + h(r.fn) + '</td><td>' + r.calls + '</td><td>' + r.fromCache + '</td><td>' + r.network + '</td><td>' + r.avgMs + '</td><td>' + r.maxMs + '</td></tr>').join('') + '</table>';
+    const long = window.pcLong ? window.pcLong().filter(ms => ms >= 200) : [];
+    const sync = window.pcSync ? window.pcSync.get() : null;
+    box.innerHTML += '<p>' + h(t('perfLong', { n: long.length, max: long.length ? Math.max(...long) : 0 })) + '</p>' +
+      (sync && sync.timing ? '<p>' + h(t('perfServer', { took: sync.took })) + ' ' + Object.keys(sync.timing).map(key => h(key.replace(/^api/, '')) + ' ' + sync.timing[key] + ' ms').join(' · ') + '</p>' : '');
     box.addEventListener('click', () => box.remove());
     document.body.appendChild(box);
   });
 
   async function entered(announce = true) {
+    if (engineOn() && !await engineFirstSync()) return;
     if (announce) post({ pc: 'loggedIn' });
     postBar();
     if (!isAdmin()) state.page = state.tabs.find(page => staffPages.includes(page)) || 'settings';
@@ -4275,8 +4526,10 @@ window.printCareWords = {
 
   function handleClick(event) {
     const control = event.target.closest('[data-action]');
-    if (!control || state.busy) return;
+    if (!control) return;
     const action = control.dataset.action;
+    if (action.startsWith('first-') || (action.startsWith('stuck-') && !state.busy)) { void engineAction(action, control); return; }
+    if (state.busy) return;
     if (action === 'view-back' || action === 'cancel-bill') { void goBack(); return; }
     if (action === 'item-files' && (taraAccess() || hasPage('jobRegister'))) {
       const code = control.dataset.code;
@@ -4667,6 +4920,12 @@ window.printCareWords = {
           if (window.pcDesk?.openFolder) await window.pcDesk.openFolder();
           break;
         case 'sync-now':
+          if (engineOn()) {
+            try { void Promise.resolve(window.pcDesk.syncNow()).catch(() => {}); } catch {}
+            void engPull();
+            notify(t('syncStarted'));
+            break;
+          }
           if (window.pcSync) window.pcSync.now();
           notify(t('syncLoading'));
           break;
@@ -4811,6 +5070,10 @@ window.printCareWords = {
     if (!window.pcDesk || !state.user || state.busy) return;
     for (const code of state.openFiles) if (visibleFilePanel(code)) void loadItemFiles(code, true);
   }, 8000);
+  if (engineOn()) {
+    if (typeof window.pcDesk.onSync === 'function') { try { window.pcDesk.onSync(engApply); } catch {} }
+    void engPull();
+  }
   render();
   void boot();
 })();
