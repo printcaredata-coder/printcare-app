@@ -683,6 +683,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 @media (max-width: 640px) { .loc-row { align-items: flex-start; } .order-actions .btn { flex: 1 1 auto; } }
 .ready-entries .ready-gone { opacity: .65; }
 .ready-entries .ready-fix { display: inline-flex; gap: 6px; margin-inline-start: 8px; vertical-align: middle; }
+.file-label-list label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; margin: 0; white-space: nowrap; font-weight: 500; }
+.file-label-list input[type="checkbox"] { width: auto; min-width: 0; min-height: 0; margin: 0; }
 
 
 .pc-boot-hide { visibility: hidden; }
@@ -915,7 +917,7 @@ window.printCareWords = {
   ruleFilesTitle: ['फ़ाइलें और लेबल', 'Files and Labels'],
   ruleFiles: ['आइटम की NAS फ़ाइलें उसी आइटम कोड के नीचे दिखती हैं। डेस्कटॉप खुले पैनल को सिंक करता है और वेब आखिरी सिंक दिखाता है। एडमिन अंग्रेज़ी लेबल जोड़, हटा और लगा सकता है। हटाया हुआ लेबल पहले से लगी फ़ाइल पर दिखता रहता है।', 'NAS files appear under their item code. The desktop app syncs open panels and the web app shows the last sync. Admins can add, remove and assign English labels. Removed labels remain visible on files already using them.'],
   ruleTaraFilesTitle: ['तारा की फाइलें', 'Tara’s Files'],
-  ruleTaraFiles: ['तारा को केवल डिजिटल बुक, नोट्स, पैम्पलेट और ब्लैक एंड व्हाइट पैम्पलेट के आइटम दिखते हैं। Staff को इस पेज के लिए taraFiles की अनुमति चाहिए। तारा फ़ाइल लेबल पढ़ सकती है। लेबल बदलना एडमिन के लिए है।', 'Tara can see only digital Book, Notes, Pamphlet and Black-and-White Pamphlet items. Staff need the taraFiles permission for this page. Tara can read file labels. Admins can change them.'],
+  ruleTaraFiles: ['तारा के पन्ने में सिर्फ़ वही फ़ाइलें दिखती हैं जिनके लेबल पर एडमिन ने सेटिंग्स में "तारा के पन्ने में दिखे" का निशान लगाया है। आइटम की कैटेगरी से यह तय नहीं होता। तारा फ़ाइलों में कुछ बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है। Staff को इस पेज के लिए taraFiles की अनुमति चाहिए। फ़ाइलें तारा को Google Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।', 'The Tara page shows only files whose label the admin ticked as "Show on Tara page" in Settings. The item category does not decide this. Tara does not change files; she only views and prints them. Staff need the taraFiles permission for this page. Tara receives the files through a view-only Google Drive share of the PRINT CARE APP folder.'],
   ruleDeliveryTitle: ['डिलीवरी', 'Delivery'],
   ruleNavigationTitle: ['ऐप के टैब', 'App Tabs'],
   ruleMaintenanceTitle: ['नियमों की देखभाल', 'Keeping Rules Current'],
@@ -1122,6 +1124,8 @@ window.printCareWords = {
   allCategories: ['सब श्रेणियाँ', 'All categories'],
   showCancelledRecords: ['रद्द दिखाएँ', 'Show cancelled'],
   cancelRecord: ['रद्द करें', 'Cancel'],
+  forTara: ['तारा के पन्ने में दिखे', 'Show on Tara page'],
+  forTaraHelp: ['जिस लेबल के आगे निशान लगेगा, उस लेबल की फ़ाइलें तारा के पन्ने में दिखेंगी। निशान बदलते ही सेव हो जाता है।', 'Files with a ticked label appear on the Tara page. A tick is saved as soon as you change it.'],
   readyFix: ['सुधारें', 'Correct'],
   readyCancel: ['रद्द करें', 'Cancel'],
   readyCancelDo: ['एंट्री रद्द करें', 'Cancel entry'],
@@ -1203,7 +1207,7 @@ window.printCareWords = {
     remember: storage.get('up_rem'), user: null, auth: 'welcome', invite: null, ledger: null,
     page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '', permissionUser: '',
     adminOverview: null, adminOverviewError: '',
-    tabs: [], taraItems: null, taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
+    tabs: [], taraItems: null, taraError: '', taraClient: '', taraSearch: '', fileLabels: null, taraLabels: [], labelDraft: [], fileLists: new Map(), openFiles: new Set(),
     deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
@@ -2096,8 +2100,9 @@ window.printCareWords = {
   function labelSettings() {
     const start = '<h2>' + w('fileLabelsHeading') + '</h2>';
     if (!state.fileLabels) return start + '<div>' + button('loadFileLabels', 'load-file-labels', 'outline') + '</div>';
-    return start + '<ul class="file-label-list">' + state.labelDraft.map((label, index) => '<li class="row spread"><span>' + h(label) + '</span>' +
-      button('remove', 'remove-file-label', 'outline compact', 'data-index="' + index + '"') + '</li>').join('') + '</ul>' +
+    return start + '<p class="muted">' + w('forTaraHelp') + '</p><ul class="file-label-list">' + state.labelDraft.map((label, index) => '<li class="row spread"><span>' + h(label) + '</span><span class="row">' +
+      (state.fileLabels.includes(label) ? '<label class="row"><input type="checkbox" data-tara-label="' + h(label) + '"' + (state.taraLabels.includes(label) ? ' checked' : '') + '> ' + w('forTara') + '</label>' : '') +
+      button('remove', 'remove-file-label', 'outline compact', 'data-index="' + index + '"') + '</span></li>').join('') + '</ul>' +
       '<form class="row file-label-form" data-form="add-file-label">' + field('fileLabel', 'label', 'required maxlength="80"') + submit('addFileLabel', 'outline') + '</form>' +
       '<div>' + button('save', 'save-file-labels', 'primary') + '</div>';
   }
@@ -2106,6 +2111,11 @@ window.printCareWords = {
     const token = state.token;
     const result = await api('apiFileLabels', token);
     if (!result.ok) throw new Error(t('genericError'));
+    if (token !== state.token) return;
+    if (isAdmin()) {
+      const flags = await api('apiTaraLabels', token);
+      if (flags.ok) state.taraLabels = flags.forTara;
+    }
     if (token !== state.token) return;
     if (state.fileLabels === null) state.labelDraft = [...result.labels];
     state.fileLabels = result.labels;
@@ -2150,7 +2160,7 @@ window.printCareWords = {
     if (!taraAccess() || !state.user) return;
     const token = state.token;
     try {
-      const result = await api('apiTaraFiles', token);
+      const result = await api('apiTaraPanel', token);
       if (!result.ok) throw new Error(t('genericError'));
       if (token !== state.token) return;
       state.taraItems = result.items;
@@ -3610,6 +3620,19 @@ window.printCareWords = {
   }
 
   app.addEventListener('change', event => {
+    const taraBox = event.target.closest?.('[data-tara-label]');
+    if (taraBox) {
+      if (!isAdmin()) return;
+      const label = taraBox.dataset.taraLabel, next = new Set(state.taraLabels);
+      if (taraBox.checked) next.add(label); else next.delete(label);
+      void act(taraBox, async () => {
+        const result = await api('apiTaraLabelsSave', state.token, [...next]);
+        if (!result.ok) throw new Error(t('genericError'));
+        state.taraLabels = result.forTara;
+        notify(t('saved'));
+      }).then(paintLabelSettings);
+      return;
+    }
     const check = event.target.closest('[data-ready-check]');
     if (!check) return;
     const pick = check.closest('[data-ready-pick]');
@@ -4036,6 +4059,8 @@ window.printCareWords = {
           if (!result.ok) throw new Error(t('genericError'));
           state.fileLabels = result.labels;
           state.labelDraft = [...result.labels];
+          const flagsAfter = await api('apiTaraLabels', state.token);
+          if (flagsAfter.ok) state.taraLabels = flagsAfter.forTara;
           paintLabelSettings();
           notify(t('saved'));
           break;
