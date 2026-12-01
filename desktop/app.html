@@ -925,7 +925,8 @@ window.printCareWords = {
   billPick: ["बिल के लिए चुनें", "Select for Billing"],
   billPickQty: ["बिल के लिए मात्रा", "Quantity to Bill"],
   sendBilling: ["बिलिंग के लिए भेजो", "Send to Billing"],
-  billSelect: ["बिल के लिए रेडी माल चुनें।", "Select ready stock to bill."],
+  billSelect: ["बिल के लिए रेडी माल चुनें। रेडी माल न हो तो पहले ऊपर \"आज इतना रेडी\" में मात्रा भरकर सेव करें।", "Select ready stock to bill. If none is ready yet, first enter \"Ready Today\" and save."],
+  noReadyToBill: ["बिल के लिए अभी रेडी माल नहीं है — नीचे \"आज इतना रेडी\" में मात्रा भरकर सेव करें।", "No ready stock to bill yet — enter \"Ready Today\" below and save."],
   oneBillClient: ["एक बिल एक क्लाइंट का।", "Select only one client per bill."],
   address: ["पता", "Address"],
   gstin: ["GSTIN", "GSTIN"],
@@ -2269,7 +2270,16 @@ window.printCareWords = {
     return field(key, name, attrs + ' value="' + h(value ?? '') + '"');
   }
 
+  let readyForms = [];
+  function readyAddControls(order, addMax) {
+    const id = 'rdy-' + String(order.job).replace(/[^A-Za-z0-9_-]/g, '');
+    readyForms.push('<form id="' + id + '" data-form="ready-add" data-job="' + h(order.job) + '"></form>');
+    return '<div class="grid-form">' + field('readyQty', 'qty', 'required type="number" step="0.001" min="0.001" max="' + h(addMax) + '" form="' + id + '"') +
+      field('itemNotes', 'note', 'data-title-case form="' + id + '"') + '<button class="btn primary" type="submit" form="' + id + '">' + w('save') + '</button></div>';
+  }
+
   function readyScreen() {
+    readyForms = [];
     const { orders = [], ready = [] } = state.readyData || {};
     const cards = orders.filter(order => orderState(order) !== 'cancelled').map(order => {
       const left = Math.max(0, Number((order.qty - order.ready).toFixed(3)));
@@ -2283,14 +2293,13 @@ window.printCareWords = {
         (extraMade > 0 ? '<p class="extra-note">' + w('bookedMadeExtra', { booked: quantity(order.qty), made: quantity(order.ready), extra: quantity(extraMade) }) + '</p>' : '') +
         (closed ? '<p><span class="tag done">' + w('completed') + '</span> <small class="muted">' + w('completedNoReady') + '</small></p>' : '') +
         (hasPage('billing') ? (order.available > 0 ? '<div class="grid-form" data-ready-pick data-job="' + h(order.job) + '" data-client="' + h(order.client) + '"><label><input type="checkbox" data-ready-check> ' + w('billPick') + '</label>' +
-          inputValue('billPickQty', 'pickQty', order.available, 'type="number" step="0.001" min="0.001" max="' + h(order.available) + '" disabled') + '</div>' : '') :
-          (!closed && addMax > 0 ? '<form class="grid-form" data-form="ready-add" data-job="' + h(order.job) + '">' + field('readyQty', 'qty', 'required type="number" step="0.001" min="0.001" max="' + h(addMax) + '"') +
-          field('itemNotes', 'note', 'data-title-case') + submit('save') + '</form>' : '')) +
+          inputValue('billPickQty', 'pickQty', order.available, 'type="number" step="0.001" min="0.001" max="' + h(order.available) + '" disabled') + '</div>' : '<p class="muted">' + w('noReadyToBill') + '</p>') : '') +
+        (!closed && addMax > 0 ? readyAddControls(order, addMax) : '') +
         (entries.length ? '<ul>' + entries.map(entry => '<li>' + h(dateText(entry.date)) + ' · ' + quantity(entry.qty) + ' · ' + nameText(entry.by) +
           (entry.note ? ' · ' + h(entry.note) : '') + '</li>').join('') + '</ul>' : '') + '</article>';
     }).join('');
     return (!orders.length ? '<p class="panel module-panel">' + w('noOrders') + '</p>' :
-      (hasPage('billing') ? '<form class="stack" data-form="bill-picks">' + cards + '<div>' + submit('sendBilling') + '</div></form>' : '<div class="stack">' + cards + '</div>'));
+      (hasPage('billing') ? '<form class="stack" data-form="bill-picks">' + cards + '<div>' + submit('sendBilling') + '</div></form>' : '<div class="stack">' + cards + '</div>') + readyForms.join(''));
   }
 
   function billLineFields(line, correction = false) {
