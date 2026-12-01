@@ -696,6 +696,32 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .perf-box th, .perf-box td { padding: 2px 8px; text-align: right; border-bottom: 1px solid #ddd; }
 .perf-box th:first-child, .perf-box td:first-child { text-align: left; }
 
+/* डेटा की हालत वाली छोटी पट्टी (नीचे बाएँ) */
+.sync-chip { position: fixed; left: 10px; bottom: 10px; z-index: 900; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #eef6f1; color: #14513a; border: 1px solid #b9d9c8; box-shadow: 0 2px 8px rgba(0,0,0,.12); pointer-events: none; }
+.sync-chip.busy { background: #fff6dd; color: #6b4b00; border-color: #ecd48a; }
+.sync-chip.offline, .sync-chip.out { background: #fde9e7; color: #8a1c14; border-color: #f0b6b0; }
+.sync-chip.loading { background: #eaf1fb; color: #1f3f73; border-color: #b8cbe8; }
+@media print { .sync-chip, .perf-box { display: none !important; } }
+
+/* काम चलते समय ऊपर की पतली पट्टी (0.25 सेकंड से ज़्यादा लगे तभी दिखती है) */
+body.is-busy::before { content: ''; position: fixed; left: 0; top: 0; height: 4px; width: 40%; z-index: 9999; background: linear-gradient(90deg, transparent, #0c7a5a, transparent); animation: pc-busy 1.1s linear infinite; }
+body.is-busy { cursor: progress; }
+@keyframes pc-busy { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+@media print { body.is-busy::before { display: none; } }
+
+
+/* रेडी स्टॉक: Excel जैसी एक-लाइन सूची */
+.ready-table td, .ready-table th { vertical-align: top; white-space: nowrap; }
+.ready-table td:nth-child(n+3):nth-child(-n+5) { white-space: normal; min-width: 90px; }
+.ready-table input[type="number"] { width: 92px; min-width: 0; }
+.ready-table input[name="note"] { width: 130px; min-width: 0; }
+.ready-table input[type="checkbox"] { width: auto; min-height: 0; }
+.ready-add-cell { display: flex; gap: 6px; align-items: center; }
+.ready-entries-d summary { cursor: pointer; }
+.ready-entries-d .ready-entries { white-space: normal; min-width: 260px; }
+.ready-done > summary { cursor: pointer; font-weight: 600; }
+
+
 
 .pc-boot-hide { visibility: hidden; }
 </style>
@@ -839,13 +865,63 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
   function timed(fn, p, t0, done) {
     return p.then(function (r) { rec(fn, Date.now() - t0, 'net'); if (done) done(r); return r; }, function (e) { rec(fn, Date.now() - t0, 'err'); if (done) done(null); throw e; });
   }
+  var PENDING = 0, SYNC = { stamp: '', at: 0, busy: false, state: 'loading' };
+  var OFFLINE_MSG = 'नेट नहीं है — सेव नहीं हुआ। नेट आने पर दोबारा करें। No internet, not saved.';
+  function note() { try { window.dispatchEvent(new CustomEvent('pc-status', { detail: { pending: PENDING, state: SYNC.state } })); } catch (e) {} }
+  function status(s) { if (SYNC.state !== s) { SYNC.state = s; note(); } }
+  function track(p) { PENDING++; note(); var done = function () { PENDING--; note(); if (PENDING === 0) { SYNC.stamp = ''; setTimeout(poll, 1500); } }; p.then(done, done); return p; }
+  window.pcSync = { get: function () { return { stamp: SYNC.stamp, at: SYNC.at, state: SYNC.state, pending: PENDING }; }, now: function () { SYNC.stamp = ''; poll(); } };
+  function syncTok() { try { return window.localStorage.getItem('up_token') || ''; } catch (e) { return ''; } }
+  function snapshotNow(tok) {
+    var t0 = Date.now();
+    SYNC.busy = true;
+    return apiPlain('apiSnapshot', tok).then(function (r) {
+      SYNC.busy = false;
+      rec('apiSnapshot', Date.now() - t0, 'bg');
+      if (!r || !r.ok) return;
+      var changed = false;
+      Object.keys(r.parts || {}).forEach(function (fn) {
+        var ck = ckey(fn, [tok]), s = JSON.stringify(r.parts[fn]), c = cget(ck);
+        if (!c || c.s !== s) changed = true;
+        cput(ck, s);
+      });
+      SYNC.stamp = r.stamp; SYNC.at = Date.now(); SYNC.state = 'ok'; note();
+      if (changed) fire('apiSnapshot');
+    }, function (e) {
+      SYNC.busy = false;
+      rec('apiSnapshot', Date.now() - t0, 'err');
+      status(/SESSION_EXPIRED/.test(String(e && e.message)) ? 'out' : 'offline');
+    });
+  }
+  function poll() {
+    var tok = syncTok();
+    if (tok !== SYNC.tok) { SYNC.tok = tok; SYNC.stamp = ''; }
+    if (!tok || SYNC.busy || PENDING > 0 || document.hidden) return;
+    if (navigator.onLine === false) { status('offline'); return; }
+    if (!SYNC.stamp) { snapshotNow(tok); return; }
+    SYNC.busy = true;
+    apiPlain('apiChanged', tok).then(function (r) {
+      SYNC.busy = false;
+      if (!r || !r.ok) return;
+      if (r.stamp !== SYNC.stamp) snapshotNow(tok); else { SYNC.at = Date.now(); status('ok'); }
+    }, function (e) { SYNC.busy = false; status(/SESSION_EXPIRED/.test(String(e && e.message)) ? 'out' : 'offline'); });
+  }
+  setInterval(poll, 30000);
+  setTimeout(poll, 2500);
+  try {
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+    window.addEventListener('online', function () { poll(); });
+    window.addEventListener('offline', function () { status('offline'); });
+  } catch (e) {}
   window.api = function (fn) {
     var args = Array.prototype.slice.call(arguments, 1), t0 = Date.now();
     if (!READS[fn]) {
+      if (!KEEP[fn] && navigator.onLine === false) return Promise.reject(new Error(OFFLINE_MSG));
+      var tr = KEEP[fn] ? function (p) { return p; } : track;
       var keys = KEEP[fn] ? [] : refreshKeys(args[0]);
       if (!KEEP[fn]) cclear();
-      if (keys.length) return batchWrite(fn, args, keys, t0, arguments);
-      return timed(fn, apiPlain.apply(null, arguments), t0, KEEP[fn] ? null : cclear);
+      if (keys.length) return tr(batchWrite(fn, args, keys, t0, arguments));
+      return tr(timed(fn, apiPlain.apply(null, arguments), t0, KEEP[fn] ? null : cclear));
     }
     var ck = ckey(fn, args), pk = pkey(fn, args), c = cget(ck);
     if (c) {
@@ -958,6 +1034,20 @@ window.printCareWords = {
   deliveryOpenHistory: ['{order} का डिलीवरी इतिहास', 'Delivery history for {order}'],
   invalidDeliveryDate: ['आज या उससे पहले की तारीख चुनें।', 'Choose today or an earlier date.'],
   sessionEnded: ['सेशन खत्म हो गया। फिर से लॉगिन करें।', 'Session expired. Sign in again.'],
+  folderDuplicate: ['{code} आईडी के एक से ज़्यादा फ़ोल्डर पहले से हैं — एक रखिए, बाकी हटाइए, फिर दोबारा कोशिश करें।', 'More than one folder with the ID {code} already exists — keep one, remove the others, then try again.'],
+  editRecord: ['✏ बदलो', '✏ Edit'],
+  editReason: ['बदलाव का कारण (ज़रूरी)', 'Reason for the change (required)'],
+  paymentChanged: ['पेमेंट बदल गई।', 'Payment changed.'],
+  locData: ['आपका डेटा', 'Your data'],
+  dataHere: ['आपका डेटा इस कंप्यूटर में इस फ़ोल्डर में रखा है। इसे कभी हटाइए मत, ऐप इसी से तेज़ चलती है। हट भी जाए तो Google में डेटा सुरक्षित है और ऐप दोबारा उतार लेगी।', 'Your data is kept on this computer in this folder. Never delete it; the app runs fast from it. If it is ever deleted, your data is safe in Google and the app downloads it again.'],
+  dataHereWeb: ['Chrome में डेटा ब्राउज़र की याद में रहता है, कोई फ़ोल्डर नहीं बनता। पूरा डेटा कंप्यूटर के फ़ोल्डर में रखना हो तो डेस्कटॉप सॉफ़्टवेयर इस्तेमाल करें।', 'In Chrome the data stays in the browser memory; there is no folder. To keep all data in a folder on your computer, use the desktop app.'],
+  dataOpen: ['📂 डेटा का फ़ोल्डर खोलो', '📂 Open the data folder'],
+  syncNowBtn: ['अभी ताज़ा करो', 'Refresh now'],
+  syncLast: ['आख़िरी ताज़ा: {when}', 'Last refreshed: {when}'],
+  syncLoading: ['📥 डेटा उतर रहा है…', '📥 Downloading data…'],
+  syncSaving: ['⏳ सेव हो रहा है…', '⏳ Saving…'],
+  syncOk: ['✓ डेटा ताज़ा {time}', '✓ Data fresh {time}'],
+  syncOffline: ['📴 नेट नहीं — नया सेव नहीं होगा', '📴 No internet: new saves will not go through'],
   perfTitle: ['रफ़्तार रिपोर्ट: हर कॉल में कितने ms (बंद करने के लिए छुएँ)', 'Speed report: ms per call (tap to close)'],
   genericError: ['काम पूरा नहीं हुआ। फिर कोशिश करें।', 'The action could not be completed. Try again.'],
   home: ['होम', 'Home'], jobRegister: ['जॉब रजिस्टर', 'Job Register'], orderBooking: ['ऑर्डर बुकिंग', 'Order Booking'], billing: ['बिलिंग', 'Billing'],
@@ -1098,7 +1188,7 @@ window.printCareWords = {
   ruleStaffPagesTitle: ["स्टाफ़ के पन्ने और अधिकार", "Staff Pages and Permissions"],
   ruleStaffPages: ["भावना को सभी काम के पन्ने, पेमेंट और ख़र्च समेत, और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। पेमेंट या ख़र्च का पन्ना किसी और को देने पर उसे सिर्फ़ वही दिखता है। एडमिन यूज़र पैनल से हर यूज़र के पन्ने बदल सकता है; \"यूज़र पैनल\" की अनुमति पाने वाला यूज़र पैनल में यूज़र बना और ब्लॉक कर सकता है पर अनुमतियाँ नहीं बदल सकता।", "Bhavna has all operational pages, including Payments and Expenses, and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, and other staff have Ready Stock. Granting the Payments or Expenses page shows only that page. Admins can change every user’s pages in the User Panel; a user granted the User Panel permission can create and block users but cannot change permissions."],
   ruleClients: ["जॉब रजिस्टर और ऑर्डर बुकिंग में सभी क्लाइंट दिखते हैं। फ़ोल्डर बनाएँ, लेजर में जोड़ें और ओपनिंग बैलेंस भरें के बटन अनुमति के अनुसार काम पूरा होने तक दिखते हैं। आइटम या ऑर्डर बनाने के लिए क्लाइंट लेजर में जुड़ा होना चाहिए। ओपनिंग बैलेंस वैकल्पिक है। क्लाइंट हटाने से पहले पुष्टि और ओपनिंग रकम की चेतावनी मिलती है।", "Job Register and Order Booking show all clients. Folder creation, ledger linking and opening balance controls appear as permitted until each step is complete. Link the client to Ledger before creating an item or order. An opening balance is optional. Removing a client requires confirmation and warns about clearing the opening balance."],
-  ruleReady: ["स्टाफ़ रेडी माल, स्वचालित तारीख और वैकल्पिक नोट दर्ज कर सकता है, ज़्यादा बना माल भी (ऑर्डर के दोगुने तक)। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। बिलिंग की अनुमति वाले यूज़र एक क्लाइंट के बिना बिल वाले रेडी माल से बिल बना सकते हैं। रेडी एंट्री ग़लत भर गई हो तो एडमिन या बिलिंग वाले यूज़र कारण लिखकर उसकी मात्रा सुधार सकते हैं या उसे रद्द कर सकते हैं। पुरानी मात्रा रिकॉर्ड में रहती है। जिस माल का बिल बन चुका है, उससे कम रेडी नहीं हो सकती। ऑर्डर पूरा चिह्नित हो तो एंट्री नहीं बदलती। कुल रेडी बुक मात्रा से ऊपर जाए तो भरते समय पूछा जाता है।", "Staff can record ready quantities with an automatic date and an optional note, including over-production up to twice the order. Completed or cancelled orders accept no ready stock. Users with Billing access can select one client’s unbilled ready stock to create a bill. If a ready entry was typed wrongly, admin or Billing users can correct its quantity or cancel it with a reason; the old quantity stays on record and a bill already made keeps its quantity."],
+  ruleReady: ["स्टाफ़ रेडी माल, स्वचालित तारीख और वैकल्पिक नोट दर्ज कर सकता है, ज़्यादा बना माल भी (ऑर्डर के दोगुने तक)। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। बिलिंग की अनुमति वाले यूज़र एक क्लाइंट के बिना बिल वाले रेडी माल से बिल बना सकते हैं। रेडी एंट्री ग़लत भर गई हो तो एडमिन या बिलिंग वाले यूज़र कारण लिखकर उसकी मात्रा सुधार सकते हैं या उसे रद्द कर सकते हैं। पुरानी मात्रा रिकॉर्ड में रहती है। जिस माल का बिल बन चुका है, उससे कम रेडी नहीं हो सकती। ऑर्डर पूरा चिह्नित हो तो एंट्री नहीं बदलती। कुल रेडी बुक मात्रा से ऊपर जाए तो भरते समय पूछा जाता है। रेडी स्टॉक में हर ऑर्डर की एक लाइन (Excel जैसी) दिखती है, बिलिंग वालों को आगे टिक और बिल की मात्रा; जिस लाइन का सारा बना माल बिल में चला जाए और बुक मात्रा पूरी बन चुकी हो, वह ‘पूरे हुए’ में चली जाती है और उस पर आगे काम नहीं होता।", "Staff can record ready quantities with an automatic date and an optional note, including over-production up to twice the order. Completed or cancelled orders accept no ready stock. Users with Billing access can select one client’s unbilled ready stock to create a bill. If a ready entry was typed wrongly, admin or Billing users can correct its quantity or cancel it with a reason; the old quantity stays on record and a bill already made keeps its quantity. Ready Stock shows one Excel-like line per order, with a tick and bill quantity for Billing users; a line whose made stock is all billed and whose booked quantity is fully made moves to Completed and takes no more work."],
   ruleBilling: ["बुक राशि बिलिंग में दिखती है। कई आइटम एक बिल में आ सकते हैं। नंबर सिर्फ़ बिल बनाने पर जारी होता है। HSN और GST आइटम में भी सेव होते हैं। फ्रेट अलग है और उस पर GST नहीं लगता। कम रेट, डिस्काउंट और सुधार के लिए कारण दें। बिल में गाड़ी नंबर (वैकल्पिक) लिख सकते हैं; वह बिल की छपाई और Excel में भी आता है।", "Booked amounts appear in Billing. One bill can contain multiple items. Its number is issued on creation. HSN and GST also save to the item. Freight is separate and has no GST. Reductions, discounts and corrections require narration. A bill can carry an optional vehicle number; it appears in the printout and the Excel export."],
   back: ['वापस', 'Back'],
   backConfirm: ['बिना सेव किए वापस जाएँ?', 'Go back without saving?'],
@@ -1156,7 +1246,11 @@ window.printCareWords = {
   completed: ['पूरा', 'Completed'],
   orderCompleted: ['ऑर्डर पूरा हो गया।', 'Order completed.'],
   completeNeedReady: ['पहले रेडी माल दर्ज करें, फिर ऑर्डर पूरा करें।', 'Record ready stock first, then complete the order.'],
-  completedNoReady: ['यह ऑर्डर पूरा हो चुका है — अब रेडी माल नहीं जुड़ेगा।', 'This order is completed — no more ready stock can be added.'],
+  readyEntries: ['एंट्रियाँ ({n})', 'Entries ({n})'],
+  readyEntriesHead: ['एंट्रियाँ', 'Entries'],
+  readyBilledDone: ['पूरा — बिल बन गया', 'Done — billed'],
+  readyNoOpen: ['अभी कोई रेडी स्टॉक की लाइन खुली नहीं है — सब पूरी हो चुकी हैं।', 'No open ready-stock line right now — all are done.'],
+  readyDoneGroup: ['पूरे हुए ({n}) — इन पर आगे कोई काम नहीं', 'Completed ({n}) — no further work on these'],
   completedMeta: ['{date} · {by}', '{date} · {by}'],
   bookedMade: ['{booked} बुक · {made} बना', '{booked} booked · {made} made'],
   bookedMadeExtra: ['{booked} बुक · {made} बना · {extra} एक्स्ट्रा', '{booked} booked · {made} made · {extra} extra'],
@@ -1187,7 +1281,7 @@ window.printCareWords = {
   ruleExportTitle: ['Excel एक्सपोर्ट और लाइव शीट', 'Excel Export and Live Sheet'],
   ruleExport: ['हर सेव के बाद लाइव Excel (Google Sheet) अपने-आप अपडेट होती है और रोज़ की Excel कॉपी बैकअप फ़ोल्डर में जाती है। एडमिन और बिलिंग या लेजर वाले यूज़र सारी शीट वाली Excel डाउनलोड कर सकते हैं: जॉब रजिस्टर, ऑर्डर बुकिंग, बिलिंग, रेडी स्टॉक, डिलीवरी, लेजर, तारा के पन्ने, पेमेंट, ख़र्च और होल्डर।', 'After every save the live Excel (Google Sheet) updates automatically and a daily Excel copy goes to the backup folder. Admins and users with Billing or Ledger access can download the full Excel: Job Register, Order Booking, Billing, Ready Stock, Delivery, Ledger, Tara Pages, Payments, Expenses and Holders.'],
   ruleLocationsTitle: ['फ़ाइलों की जगह', 'Locations'],
-  ruleLocations: ['यह पन्ना Drive फ़ोल्डर, बैकअप, लाइव Excel और NAS का पता दिखाता है। डेस्कटॉप ऐप में NAS का फ़ोल्डर Explorer में खुलता है और ऐप के अंदर फ़ोल्डर देखे जा सकते हैं। यहाँ सिर्फ़ देखना और खोलना है। जिनके पास सिर्फ़ जॉब रजिस्टर है उन्हें इस पन्ने पर सिर्फ़ NAS वाला हिस्सा दिखता है।', 'This page shows the Drive folder, backups, live Excel and NAS path. In the desktop app the NAS folder opens in Explorer and folders can be browsed inside the app. It is view and open only. Users with only Job Register see just the NAS part of this page.'],
+  ruleLocations: ['यह पन्ना Drive फ़ोल्डर, बैकअप, लाइव Excel और NAS का पता दिखाता है। डेस्कटॉप ऐप में NAS का फ़ोल्डर Explorer में खुलता है और ऐप के अंदर फ़ोल्डर देखे जा सकते हैं। यहाँ सिर्फ़ देखना और खोलना है। जिनके पास सिर्फ़ जॉब रजिस्टर है उन्हें इस पन्ने पर सिर्फ़ NAS वाला हिस्सा दिखता है। आइटम का फ़ोल्डर बनाते समय ऐप पहले देखती है कि उसी आईडी (जैसे Client - 1.) का फ़ोल्डर पहले से है या नहीं; एक हो तो नया नहीं बनाती, उसी का नाम आइटम के नाम से मिला देती है; एक से ज़्यादा हों तो रुककर बताती है।', 'This page shows the Drive folder, backups, live Excel and NAS path. In the desktop app the NAS folder opens in Explorer and folders can be browsed inside the app. It is view and open only. Users with only Job Register see just the NAS part of this page. When creating an item folder the app first checks whether a folder with the same ID (such as Client - 1.) already exists; if exactly one does, it does not create a new one but renames that one to match the item name; if several exist it stops and tells you.'],
   ruleCancelTitle: ['ऑर्डर कैंसिल', 'Cancelling Orders'],
   ruleCancel: ['ऑर्डर कैंसिल करने के लिए कारण लिखना ज़रूरी है। कैंसिल ऑर्डर का OB नंबर किसी दूसरे ऑर्डर को नहीं मिलता। वह रद्द दिखता है और रकम, पेंडिंग, रेडी, बिल और डिलीवरी में नहीं गिना जाता। जिसका माल रेडी, बिल में या डिलीवर्ड हो चुका है उसे कैंसिल नहीं कर सकते।', 'Cancelling an order requires a reason. A cancelled order’s OB number is never given to another order. It shows as cancelled and is not counted in amounts, pending work, ready stock, bills or deliveries. An order with ready, billed or delivered stock cannot be cancelled.'],
   ruleCompleteTitle: ['ऑर्डर पूरा करना', 'Completing Orders'],
@@ -1287,11 +1381,11 @@ window.printCareWords = {
   addCategory: ['श्रेणी जोड़ें', 'Add Category'],
   categoryDuplicate: ['यह श्रेणी पहले से है।', 'This category already exists.'],
   rulePaymentsTitle: ['पेमेंट', 'Payments'],
-  rulePayments: ['पार्टी से पेमेंट आने पर पार्टी, रकम, तरीका (कैश, UPI या बैंक), किसके पास आई और तारीख दर्ज होती है। \"किसके पास\" कोई भी नाम हो सकता है, बैंक का या इंसान का; नया नाम लिखते ही होल्डर बन जाता है। पेमेंट लेजर बैलेंस से घटती है। पेमेंट हटती नहीं, कारण के साथ रद्द होती है और उसका नंबर दोबारा नहीं मिलता।', 'When a client pays, the client, amount, mode (cash, UPI or bank), who holds it and the date are recorded. The holder can be any name, a bank or a person; typing a new name creates the holder. A payment reduces the ledger balance. Payments are never deleted; they are cancelled with a reason and the number is never reused.'],
+  rulePayments: ['पार्टी से पेमेंट आने पर पार्टी, रकम, तरीका (कैश, UPI या बैंक), किसके पास आई और तारीख दर्ज होती है। \"किसके पास\" कोई भी नाम हो सकता है, बैंक का या इंसान का; नया नाम लिखते ही होल्डर बन जाता है। पेमेंट लेजर बैलेंस से घटती है। पेमेंट हटती नहीं, कारण के साथ रद्द होती है और उसका नंबर दोबारा नहीं मिलता। पेमेंट पन्ने वाला कोई भी (आप, भावना, और आगे जिसे यह पन्ना मिले) सेव के बाद "✏ बदलो" से रकम, तरीका, क्लाइंट, होल्डर, तारीख या नोट बदल सकता है; कारण लिखना ज़रूरी है और पुराने मान बदलाव-इतिहास में रहते हैं।', 'When a client pays, the client, amount, mode (cash, UPI or bank), who holds it and the date are recorded. The holder can be any name, a bank or a person; typing a new name creates the holder. A payment reduces the ledger balance. Payments are never deleted; they are cancelled with a reason and the number is never reused. Anyone with the Payments page (you, Bhavna, and later any user given this page) can use Edit after saving to change the amount, mode, client, holder, date or note; a reason is required and the old values stay in the change history.'],
   ruleExpensesTitle: ['ख़र्च, ट्रांसफ़र और होल्डर', 'Expenses, Transfers and Holders'],
   ruleExpenses: ['जिसके पास पैसा है वही होल्डर ख़र्च दर्ज करता है: रकम, किसे दिया, श्रेणी और तारीख। होल्डर का बैलेंस = आई पेमेंट − ख़र्च − आगे दी + मिली, और माइनस भी दिख सकता है। ट्रांसफ़र एक होल्डर से दूसरे को पैसा देता है और दोनों का बैलेंस बदलता है। ख़र्च और ट्रांसफ़र हटते नहीं, कारण के साथ रद्द होते हैं और उनके नंबर दोबारा नहीं मिलते। श्रेणियाँ एडमिन बदल सकता है। वेतन अलग रहता है।', 'The holder who has the money records expenses: amount, paid to, category and date. A holder’s balance = payments received − expenses − sent + received in, and it can show negative. A transfer moves money from one holder to another and changes both balances. Expenses and transfers are never deleted; they are cancelled with a reason and their numbers are never reused. Admins can change the categories. Salaries stay separate.'],
   ruleSpeedTitle: ['ऐप की रफ़्तार', 'App speed'],
-  ruleSpeed: ['पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है।', 'Pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. Numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call.'],
+  ruleSpeed: ['पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। लॉगिन के बाद ऐप पीछे से पूरा डेटा एक बार उतार लेती है और हर आधे मिनट में देखती है कि कुछ बदला या नहीं, बदला हो तो अपने-आप ताज़ा हो जाता है। नीचे बाएँ पट्टी में डेटा की हालत दिखती है (उतर रहा है, सेव हो रहा है, ताज़ा, या नेट नहीं)। नेट न हो तो नया सेव नहीं होता और साफ़ संदेश आता है। डेस्कटॉप सॉफ़्टवेयर में डेटा कंप्यूटर के "Print Care Data" फ़ोल्डर में रहता है (फ़ाइलों की जगह पन्ने पर पता और खोलने का बटन), उसे हटाना नहीं। नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है।', 'Pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. After sign-in the app downloads all your data once in the background and checks every half minute whether anything changed, refreshing by itself. A strip at the bottom left shows the data state (downloading, saving, fresh, or no internet). With no internet new saves are refused with a clear message. In the desktop app the data lives in the Print Care Data folder on the computer (address and an open button on the Files Locations page); do not delete it. Numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call.'],
   ruleResetTitle: ['ऐप रीसेट', 'App Reset'],
   ruleReset: ['सेटिंग्स में एडमिन डेमो के बाद ऐप रीसेट करके सारा काम का डेटा, पेमेंट, ख़र्च, ट्रांसफ़र और होल्डर समेत, हटा सकता है और नंबर फिर 1 से शुरू होते हैं। इसके लिए RESET टाइप करना पड़ता है और हटाने से पहले Excel कॉपी बैकअप में रखी जाती है। यूज़र, अनुमतियाँ और फ़ाइल-लेबल बने रहते हैं। ऐप के बनाए ख़ाली NAS फ़ोल्डर हटते हैं, फाइलों वाले बचे रहते हैं। हटाने का बटन हमेशा के लिए हटाया जा सकता है, और हटाने के बाद रीसेट बटन ऐप में नहीं रहता।', 'In Settings an admin can reset the app after a demo to remove all work data, including payments, expenses, transfers and holders, and restart numbering at 1. This needs typing RESET, and an Excel copy is saved to the backup folder first. Users, permissions and file labels are kept. Empty NAS folders created by the app are removed; folders with files remain. The button can be removed permanently, after which reset no longer exists in the app.'],
 };
@@ -1650,13 +1744,13 @@ window.printCareWords = {
       const desk = window.pcDesk;
       if (!desk || !(await desk.zInfo()).ok) throw new Error(t('renameUnavailable'));
       if (await lookUp(desk, itemPath(item))) {
-        if (typeof desk.zbRenameItem !== 'function') throw new Error(t('renameUnavailable'));
+        if (typeof desk.zbRename !== 'function') throw new Error(t('renameUnavailable'));
         const parent = root + '/' + item.client;
         const oldName = item.code + '.' + item.name;
         const newName = item.code + '.' + name;
-        const moved = await desk.zbRenameItem(parent, oldName, newName, state.user.username);
+        const moved = await desk.zbRename(parent, oldName, newName, state.user.username);
         if (!moved.ok) throw new Error(moved.error || t('renameUnavailable'));
-        rollback = () => desk.zbRenameItem(parent, newName, oldName, state.user.username);
+        rollback = () => desk.zbRename(parent, newName, oldName, state.user.username);
       }
       details.name = name;
     }
@@ -2454,13 +2548,6 @@ window.printCareWords = {
   }
 
   let readyForms = [];
-  function readyAddControls(order, addMax) {
-    const id = 'rdy-' + String(order.job).replace(/[^A-Za-z0-9_-]/g, '');
-    readyForms.push('<form id="' + id + '" data-form="ready-add" data-job="' + h(order.job) + '"></form>');
-    return '<div class="grid-form">' + field('readyQty', 'qty', 'required type="number" step="0.001" min="0.001" max="' + h(addMax) + '" form="' + id + '"') +
-      field('itemNotes', 'note', 'data-title-case form="' + id + '"') + '<button class="btn primary" type="submit" form="' + id + '">' + w('save') + '</button></div>';
-  }
-
   function readyEntryItem(entry, order, closed) {
     if (entry.cancelled) {
       return '<li class="ready-gone"><s>' + h(dateText(entry.date)) + ' · ' + quantity(entry.qty) + ' · ' + nameText(entry.by) + '</s> <span class="tag cancelled">' + w('cancelled') + '</span>' +
@@ -2473,27 +2560,46 @@ window.printCareWords = {
         button('readyCancel', 'cancel-ready', 'outline compact danger', 'data-id="' + h(entry.id) + '"') + '</span>' : '') + '</li>';
   }
 
+  const readyDone = order => orderState(order) === 'completed' || (hasPage('billing') && order.billedQty > 0 && order.available <= 0 && order.ready >= order.qty);
+
+  function readyRow(order, entries, done, billing) {
+    const left = Math.max(0, Number((order.qty - order.ready).toFixed(3)));
+    const extraMade = Math.max(0, Number((order.ready - order.qty).toFixed(3)));
+    const addMax = Math.max(0, Number((order.qty * readyMaxRatio - order.ready).toFixed(3)));
+    const closed = orderState(order) === 'completed';
+    const pickable = billing && !done && order.available > 0;
+    const id = 'rdy-' + String(order.job).replace(/[^A-Za-z0-9_-]/g, '');
+    let addCell = dash;
+    if (!done && addMax > 0) {
+      readyForms.push('<form id="' + id + '" data-form="ready-add" data-job="' + h(order.job) + '"></form>');
+      addCell = '<div class="ready-add-cell"><input name="qty" required type="number" step="0.001" min="0.001" max="' + h(addMax) + '" form="' + id + '" aria-label="' + w('readyQty') + '" placeholder="' + w('readyQty') + '">' +
+        '<input name="note" data-title-case form="' + id + '" aria-label="' + w('itemNotes') + '" placeholder="' + w('itemNotes') + '"><button class="btn primary compact" type="submit" form="' + id + '">' + w('save') + '</button></div>';
+    }
+    const status = closed ? '<span class="tag done">' + w('completed') + '</span>' : done ? '<span class="tag done">' + w('readyBilledDone') + '</span>' : extraMade > 0 ? '<span class="extra-note">' + w('bookedMadeExtra', { booked: quantity(order.qty), made: quantity(order.ready), extra: quantity(extraMade) }) + '</span>' : '';
+    return '<tr' + (pickable ? ' data-ready-pick data-job="' + h(order.job) + '" data-client="' + h(order.client) + '"' : '') + '>' +
+      (billing ? '<td>' + (pickable ? '<input type="checkbox" data-ready-check aria-label="' + w('billPick') + '">' : dash) + '</td>' : '') +
+      '<td>' + nameText(order.bookingNumber || dash) + '</td><td>' + nameText(order.client) + '</td><td><strong>' + nameText(order.jobName || order.itemName) + '</strong>' +
+      (order.jobName && order.jobName !== order.itemName ? '<br><small class="muted">' + nameText(order.itemName) + '</small>' : '') + (status ? '<br>' + status : '') + '</td>' +
+      '<td>' + quantity(order.qty) + '</td><td>' + quantity(order.ready) + '</td><td>' + quantity(left) + '</td>' +
+      (billing ? '<td>' + quantity(order.billedQty) + '</td><td>' + quantity(order.delivered) + '</td><td>' + (pickable ? '<input name="pickQty" type="number" step="0.001" min="0.001" max="' + h(order.available) + '" value="' + h(order.available) + '" disabled aria-label="' + w('billPickQty') + '">' : '<small class="muted">' + w('noReadyToBill') + '</small>') + '</td>' : '') +
+      '<td>' + addCell + '</td><td>' + (entries.length ? '<details class="ready-entries-d"><summary>' + w('readyEntries', { n: entries.length }) + '</summary><ul class="ready-entries">' + entries.map(entry => readyEntryItem(entry, order, closed || done)).join('') + '</ul></details>' : dash) + '</td></tr>';
+  }
+
+  function readyTable(list, ready, done, billing) {
+    return '<div class="scroll"><table class="ready-table">' + tableHead([...(billing ? ['billPick'] : []), 'bookingNumber', 'client', 'orderJobName', 'deliveryBooked', 'readyStock', 'left',
+      ...(billing ? ['billedQuantity', 'deliveryTotal', 'billPickQty'] : []), 'readyQty', 'readyEntriesHead']) + '<tbody>' + list.map(order => readyRow(order, ready.filter(entry => entry.job === order.job), done, billing)).join('') + '</tbody></table></div>';
+  }
+
   function readyScreen() {
     readyForms = [];
     const { orders = [], ready = [] } = state.readyData || {};
-    const cards = orders.filter(order => orderState(order) !== 'cancelled').map(order => {
-      const left = Math.max(0, Number((order.qty - order.ready).toFixed(3)));
-      const extraMade = Math.max(0, Number((order.ready - order.qty).toFixed(3)));
-      const addMax = Math.max(0, Number((order.qty * readyMaxRatio - order.ready).toFixed(3)));
-      const closed = orderState(order) === 'completed';
-      const entries = ready.filter(entry => entry.job === order.job);
-      return '<article class="panel module-panel ready-card"><h2>' + nameText(order.jobName || order.itemName) + '</h2><p>' + nameText(order.client) + ' · ' + nameText(order.itemName) + '</p><p>' +
-        w('deliveryBooked') + ' ' + quantity(order.qty) + ' · ' + w('readyStock') + ' ' + quantity(order.ready) + ' · ' + w('left') + ' ' + quantity(left) +
-        (hasPage('billing') ? ' · ' + w('billedQuantity') + ' ' + quantity(order.billedQty) + ' · ' + w('deliveryTotal') + ' ' + quantity(order.delivered) : '') + '</p>' +
-        (extraMade > 0 ? '<p class="extra-note">' + w('bookedMadeExtra', { booked: quantity(order.qty), made: quantity(order.ready), extra: quantity(extraMade) }) + '</p>' : '') +
-        (closed ? '<p><span class="tag done">' + w('completed') + '</span> <small class="muted">' + w('completedNoReady') + '</small></p>' : '') +
-        (hasPage('billing') ? (order.available > 0 ? '<div class="grid-form" data-ready-pick data-job="' + h(order.job) + '" data-client="' + h(order.client) + '"><label><input type="checkbox" data-ready-check> ' + w('billPick') + '</label>' +
-          inputValue('billPickQty', 'pickQty', order.available, 'type="number" step="0.001" min="0.001" max="' + h(order.available) + '" disabled') + '</div>' : '<p class="muted">' + w('noReadyToBill') + '</p>') : '') +
-        (!closed && addMax > 0 ? readyAddControls(order, addMax) : '') +
-        (entries.length ? '<ul class="ready-entries">' + entries.map(entry => readyEntryItem(entry, order, closed)).join('') + '</ul>' : '') + '</article>';
-    }).join('');
-    return (!orders.length ? '<p class="panel module-panel">' + w('noOrders') + '</p>' :
-      (hasPage('billing') ? '<form class="stack" data-form="bill-picks">' + cards + '<div>' + submit('sendBilling') + '</div></form>' : '<div class="stack">' + cards + '</div>') + readyForms.join(''));
+    const billing = hasPage('billing');
+    const live = orders.filter(order => orderState(order) !== 'cancelled');
+    const open = live.filter(order => !readyDone(order)), done = live.filter(readyDone);
+    if (!live.length) return '<p class="panel module-panel">' + w('noOrders') + '</p>';
+    const openBlock = open.length ? '<section class="panel module-panel">' + readyTable(open, ready, false, billing) + '</section>' : '<p class="panel module-panel muted">' + w('readyNoOpen') + '</p>';
+    const doneBlock = done.length ? '<details class="panel module-panel ready-done"><summary>' + w('readyDoneGroup', { n: done.length }) + '</summary>' + readyTable(done, ready, true, billing) + '</details>' : '';
+    return (billing ? '<form class="stack" data-form="bill-picks">' + openBlock + '<div>' + submit('sendBilling') + '</div></form>' : '<div class="stack">' + openBlock + '</div>') + doneBlock + readyForms.join('');
   }
 
   function billLineFields(line, correction = false) {
@@ -2676,7 +2782,30 @@ window.printCareWords = {
 
   function recordActions(record, kind) {
     if (isCancelledRecord(record)) return dash;
-    return button('cancelRecord', 'cancel-' + kind, 'outline compact danger', 'data-no="' + h(record.no) + '"');
+    return (kind === 'payment' && hasPage('payments') ? button('editRecord', 'edit-payment', 'outline compact', 'data-no="' + h(record.no) + '"') + ' ' : '') +
+      button('cancelRecord', 'cancel-' + kind, 'outline compact danger', 'data-no="' + h(record.no) + '"');
+  }
+
+  const isoOfDate = value => {
+    const date = new Date(value);
+    return Number.isNaN(date.valueOf()) ? deliveryToday() : new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata' }).format(date);
+  };
+
+  function openPaymentEdit(no) {
+    const entry = (state.money?.payments || []).find(record => record.no === no);
+    if (!entry || isCancelledRecord(entry)) return;
+    const clients = sortedNames([...(state.money.clients || []), entry.client]);
+    const mode = modeKey(entry.mode);
+    const base = { client: entry.client, amount: entry.amount, mode: entry.mode, holder: entry.holder, date: entry.date, note: entry.note || '', bills: entry.bills || '' };
+    editDialog(nameText(entry.no), '<form class="stack" data-form="edit-payment" data-no="' + h(entry.no) + '" data-base="' + h(JSON.stringify(base)) + '"><div class="grid-form">' +
+      '<label>' + w('client') + '<select name="client" required>' + clients.map(name => '<option value="' + h(name) + '"' + (name === entry.client ? ' selected' : '') + '>' + h(name) + '</option>').join('') + '</select></label>' +
+      inputValue('payAmount', 'amount', entry.amount, 'required ' + decimal(2)) +
+      '<label>' + w('payMode') + '<select name="mode" required>' + ['cash', 'upi', 'bank'].map(key => '<option value="' + key + '"' + (key === mode ? ' selected' : '') + '>' + w('payMode-' + key) + '</option>').join('') + '</select></label>' +
+      '<label>' + w('payHolder') + '<input name="holder" required data-holder list="holder-names" autocomplete="off" maxlength="60" value="' + h(entry.holder) + '"></label>' +
+      '<label>' + w('payDate') + '<input name="date" type="date" required value="' + h(isoOfDate(entry.date)) + '" max="' + deliveryToday() + '"></label>' +
+      inputValue('payNote', 'note', entry.note || '', 'data-title-case maxlength="200"') + inputValue('payBills', 'bills', entry.bills || '', 'maxlength="120"') +
+      '<label class="wide">' + w('editReason') + '<input name="reason" required maxlength="300" autocomplete="off"></label></div><div>' + submit('save') + '</div>' +
+      (entry.history ? '<h3>' + w('rateHistory') + '</h3><p class="muted">' + h(entry.history) + '</p>' : '') + '</form>');
   }
 
   function showCancelledBox(attribute, checked) {
@@ -2978,7 +3107,11 @@ window.printCareWords = {
       (nas.root ? '<button type="button" class="btn outline compact" data-action="copy-path" data-path="' + h(nas.root) + '">' + w('copyPath') + '</button>' : '') + '</div>' +
       (nas.clientFolderRule ? '<p class="muted">' + w('nasRuleLine', { rule: nas.clientFolderRule }) + '</p>' : '') +
       (window.pcDesk ? '<div class="row">' + button('nasOpenFolder', 'nas-open-root', 'outline') + '</div><p class="muted">' + w('nasReadOnly') + '</p><div data-nas-browser>' + nasBrowserHtml() + '</div>' : '<p class="muted">' + w('nasWebOnly') + '</p>') + '</section>';
-    return nasOnly ? nasSection : excel + driveSection + nasSection;
+    const info = window.pcSync ? window.pcSync.get() : null;
+    const dataSection = '<section class="panel module-panel stack"><h2>' + w('locData') + '</h2>' +
+      (window.pcDesk ? '<p>' + w('dataHere') + '</p><div class="row spread"><code translate="no">' + h(state.dataDir || dash) + '</code>' + button('dataOpen', 'data-open', 'outline compact') + '</div>' : '<p>' + w('dataHereWeb') + '</p>') +
+      '<div class="row spread"><span class="muted">' + (info && info.at ? w('syncLast', { when: new Date(info.at).toLocaleString() }) : w('syncLoading')) + '</span>' + button('syncNowBtn', 'sync-now', 'outline compact') + '</div></section>';
+    return dataSection + (nasOnly ? nasSection : excel + driveSection + nasSection);
   }
 
   function nasBrowserHtml() {
@@ -3038,6 +3171,7 @@ window.printCareWords = {
       if (token !== state.token) return;
       if (!result.ok) throw new Error(t('genericError'));
       state.locations = result;
+      if (window.pcDesk?.dataDir) { try { state.dataDir = await window.pcDesk.dataDir(); } catch {} }
     } catch (error) {
       if (token !== state.token) return;
       state.locationsError = message(error);
@@ -3208,10 +3342,25 @@ window.printCareWords = {
       if (state.page === 'taraFiles' && taraAccess()) await soft(refreshTaraFiles);
       if (['payments', 'expenses'].includes(state.page)) await soft(refreshMoney);
       render();
-    });
+    }, true);
   }
   window.addEventListener('pc-fresh', () => { void softFresh(); });
   setInterval(() => { if (freshPending) void softFresh(); }, 2000);
+
+  const syncChip = document.createElement('div');
+  syncChip.className = 'sync-chip';
+  syncChip.hidden = true;
+  document.body.appendChild(syncChip);
+  function paintSync() {
+    const info = window.pcSync ? window.pcSync.get() : null;
+    if (!info || !state.token || !state.user) { syncChip.hidden = true; return; }
+    const key = info.pending ? 'syncSaving' : info.state === 'offline' ? 'syncOffline' : info.state === 'ok' ? 'syncOk' : 'syncLoading';
+    syncChip.className = 'sync-chip ' + (info.pending ? 'busy' : info.state);
+    syncChip.textContent = t(key, { time: info.at ? new Date(info.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '' });
+    syncChip.hidden = false;
+  }
+  window.addEventListener('pc-status', paintSync);
+  setInterval(paintSync, 5000);
 
   document.addEventListener('keydown', event => {
     if (!(event.ctrlKey && event.altKey && event.code === 'KeyP') || !state.token || !isAdmin() || !window.pcPerf) return;
@@ -3280,9 +3429,20 @@ window.printCareWords = {
     }
   }
 
-  async function act(control, callback) {
+  let busyDepth = 0, busyTimer = 0;
+  function busyOn() {
+    busyDepth++;
+    if (busyDepth === 1) busyTimer = setTimeout(() => document.body.classList.add('is-busy'), 250);
+  }
+  function busyOff() {
+    busyDepth = Math.max(0, busyDepth - 1);
+    if (!busyDepth) { clearTimeout(busyTimer); document.body.classList.remove('is-busy'); }
+  }
+
+  async function act(control, callback, quiet = false) {
     if (state.busy) return;
     state.busy = true;
+    if (!quiet) busyOn();
     if (control) control.disabled = true;
     try { await callback(); }
     catch (error) {
@@ -3302,6 +3462,7 @@ window.printCareWords = {
       } else notify(detail, true);
     } finally {
       state.busy = false;
+      if (!quiet) busyOff();
       if (control) control.disabled = false;
     }
   }
@@ -3387,6 +3548,23 @@ window.printCareWords = {
     catch (error) { if (!await lookUp(desk, path)) throw error; }
   }
 
+  async function ensureItemFolder(desk, parent, item) {
+    const want = item.code + '.' + item.name, prefix = (item.code + '.').toLowerCase();
+    let others = [];
+    try {
+      const listing = await desk.zDir(parent);
+      others = (listing.ents || []).filter(entry => entry.d && entry.n.toLowerCase().startsWith(prefix) && entry.n.toLowerCase() !== want.toLowerCase());
+    } catch {}
+    if (others.length > 1) throw new Error(t('folderDuplicate', { code: item.code }));
+    if (others.length === 1 && typeof desk.zbRenameItem === 'function') {
+      const moved = await desk.zbRenameItem(parent, others[0].n, want, state.user.username);
+      if (!moved.ok) throw new Error(moved.error || t('renameUnavailable'));
+      markFolderMade(parent + '/' + want);
+      return;
+    }
+    await ensureFolder(desk, parent, want);
+  }
+
   async function checkGoneItems(list, data) {
     let removedAny = false;
     for (const item of list) {
@@ -3429,7 +3607,7 @@ window.printCareWords = {
       await ensureFolder(desk, '', root);
     }
     await ensureFolder(desk, root, client);
-    if (item) await ensureFolder(desk, clientPath(client), item.code + '.' + item.name);
+    if (item) await ensureItemFolder(desk, clientPath(client), item);
     state.nas.set(path, true);
     await pollNas();
   }
@@ -3903,7 +4081,9 @@ window.printCareWords = {
     input.removeAttribute('aria-activedescendant');
     optionIndex = -1;
     const room = innerHeight - input.getBoundingClientRect().bottom;
-    menu.classList.toggle('above', room < 170 && input.getBoundingClientRect().top > room);
+    const above = room < 170 && input.getBoundingClientRect().top > room;
+    menu.classList.toggle('above', above);
+    menu.style.maxHeight = Math.max(160, Math.floor((above ? input.getBoundingClientRect().top : room) - 16)) + 'px';
   }
 
   function hideOptions(input) {
@@ -4230,6 +4410,9 @@ window.printCareWords = {
           pushView();
           openOrderEdit(control.dataset.job);
           break;
+        case 'edit-payment':
+          if (hasPage('payments')) { pushView(); openPaymentEdit(control.dataset.no); }
+          break;
         case 'open-bill':
           pushView();
           state.billNo = control.dataset.bill;
@@ -4480,6 +4663,13 @@ window.printCareWords = {
           try { await navigator.clipboard.writeText(control.dataset.path || ''); notify(t('pathCopied')); }
           catch { notify(t('inviteCopyFailed'), true); }
           break;
+        case 'data-open':
+          if (window.pcDesk?.openFolder) await window.pcDesk.openFolder();
+          break;
+        case 'sync-now':
+          if (window.pcSync) window.pcSync.now();
+          notify(t('syncLoading'));
+          break;
         case 'nas-open-root':
         case 'nas-show': {
           const desk = window.pcDesk;
@@ -4550,6 +4740,25 @@ window.printCareWords = {
   });
   itemDialog.addEventListener('submit', event => {
     const form = event.target;
+    if (form.dataset.form === 'edit-payment') {
+      event.preventDefault();
+      void act(event.submitter, async () => {
+        const { client, amount, mode, holder, date, note, bills, reason } = form.elements;
+        const value = Number(amount.value);
+        if (!(value > 0)) throw new Error(t('amountPositive'));
+        const name = holderValue(holder.value);
+        if (!name) throw new Error(t('holderRequired'));
+        const result = await api('apiPaymentEdit', state.token, form.dataset.no, { client: client.value, amount: value, mode: mode.value, holder: name, date: date.value,
+          note: titleCase(note.value.trim()), bills: bills.value.trim() }, reason.value.trim(), JSON.parse(form.dataset.base || '{}'));
+        if (!result.ok) throw new Error(t('genericError'));
+        closeSavedDialog();
+        await refreshMoney();
+        await refreshLedgerSoft();
+        render();
+        notify(t('paymentChanged'));
+      });
+      return;
+    }
     if (form.dataset.form !== 'edit-order') return;
     event.preventDefault();
     void act(event.submitter, async () => {
