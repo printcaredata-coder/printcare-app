@@ -797,6 +797,8 @@ window.printCareWords = {
   invalidAmount: ['कृपया सही रकम लिखें।', 'Enter a valid amount.'],
   item: ['आइटम', 'Item'], itemName: ['आइटम का नाम', 'Item name'], itemCode: ['आइटम कोड', 'Item code'],
   rate: ['रेट', 'Rate'], optional: ['वैकल्पिक', 'Optional'], addItem: ['आइटम जोड़ें', 'Add item'],
+  pickClientToAddItem: ['सभी क्लाइंट के आइटम नीचे हैं। नया आइटम जोड़ने के लिए ऊपर से क्लाइंट चुनें।', 'Items of all clients are listed below. Choose a client above to add a new item.'],
+  pickClientToBook: ['सभी क्लाइंट के ऑर्डर नीचे हैं। नया ऑर्डर बुक करने के लिए ऊपर से क्लाइंट चुनें।', 'Orders of all clients are listed below. Choose a client above to book a new order.'],
   noItems: ['पहले आइटम बनाएँ।', 'Create an item first.'], noOrders: ['अभी कोई ऑर्डर नहीं है।', 'There are no orders yet.'],
   itemDetails: ['प्रिंटिंग की डिटेल · प्रीव्यू', 'Printing details · preview'],
   category: ['कैटेगरी', 'Category'], choose: ['चुनें', 'Select'], book: ['बुक', 'Book'], spiral: ['स्पाइरल', 'Spiral'], notes: ['नोट्स', 'Notes'],
@@ -930,6 +932,9 @@ window.printCareWords = {
   oneBillClient: ["एक बिल एक क्लाइंट का।", "Select only one client per bill."],
   address: ["पता", "Address"],
   gstin: ["GSTIN", "GSTIN"],
+  vehicleNo: ["गाड़ी नंबर (वैकल्पिक)", "Vehicle No. (optional)"],
+  vehicleShort: ["गाड़ी नंबर", "Vehicle No."],
+  vehicleEdit: ["गाड़ी नंबर बदलें", "Change vehicle number"],
   discount: ["डिस्काउंट", "Discount"],
   discountLimit: ["डिस्काउंट कुल रकम से अधिक नहीं हो सकता।", "Discount cannot exceed the line amount."],
   narration: ["कारण", "Narration"],
@@ -971,7 +976,7 @@ window.printCareWords = {
   ruleRatesTitle: ["रेट बदलने का दायरा", "Rate Change Scope"],
   ruleRates: ["बिल या डिलीवरी के बाद कारण और दायरा चुनें। पुराने माल के लिए बिल और लेजर सुधरते हैं, आज का रेट अस्थायी है, आगे का रेट पुराने बिलों को सुरक्षित रखता है। बाद की तारीख पर रेट बदलने का रिकॉर्ड रहता है।", "Once billed or delivered, give a reason and select a scope. Past updates bills and ledger, Today is temporary, and Forward preserves old bills. Later-date changes are recorded."],
   ruleReadyTitle: ["रेडी स्टॉक", "Ready Stock"],
-  ruleDelivery: ["डिलीवरी बिल से दर्ज होती है। ओनली प्रिंट से डिलीवरी या लेजर नहीं बदलते। प्रिंट एंड डिलीवर्ड या डिलीवर्ड करो से आज या पुरानी तारीख पर माल दर्ज होता है। इतिहास में बिल नंबर भी रहता है।", "Delivery is recorded from a bill. Only Print leaves deliveries and ledger unchanged. Print & Delivered or Mark Delivered records stock dated today or earlier. History includes the bill number."],
+  ruleDelivery: ["डिलीवरी बिल से दर्ज होती है। ओनली प्रिंट से डिलीवरी या लेजर नहीं बदलते। प्रिंट एंड डिलीवर्ड या डिलीवर्ड करो से आज या पुरानी तारीख पर माल दर्ज होता है। इतिहास में बिल नंबर और गाड़ी नंबर भी रहता है। गाड़ी नंबर वैकल्पिक है; डिलीवर्ड करते समय या बाद में बिल में बदला जा सकता है।", "Delivery is recorded from a bill. Only Print leaves deliveries and ledger unchanged. Print & Delivered or Mark Delivered records stock dated today or earlier. History includes the bill number and the vehicle number. The vehicle number is optional; set it when delivering or change it later on the bill."],
   ruleLedger: ["लेजर बैलेंस = ओपनिंग बैलेंस + डिलीवर्ड बिल − आई पेमेंट। बिलों में GST और फ्रेट जुड़ते हैं और डिस्काउंट घटता है। पेमेंट ज़्यादा आई तो बैलेंस माइनस दिखता है और वह पार्टी का एडवांस है। पेंडिंग काम बाकी मात्रा × रेट है। डिलीवर्ड बिल के सुधार का अंतर और रद्द पेमेंट का असर लेजर में लगता है।", "Ledger balance = opening balance + delivered bills − payments received. Bills include GST and freight, less discounts. If more is paid than billed, the balance shows negative and is the client’s advance. Pending work is undelivered quantity × rate. Delivered bill corrections and cancelled payments update the ledger accordingly."],
   userPages: ["पन्नों की अनुमति", "Page Access"],
   addToLedger: ["लेजर में जोड़ें", "Add to Ledger"],
@@ -986,7 +991,7 @@ window.printCareWords = {
   ruleStaffPages: ["भावना को सभी काम के पन्ने, पेमेंट और ख़र्च समेत, और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। पेमेंट या ख़र्च का पन्ना किसी और को देने पर उसे सिर्फ़ वही दिखता है। एडमिन यूज़र पैनल से हर यूज़र के पन्ने बदल सकता है; \"यूज़र पैनल\" की अनुमति पाने वाला यूज़र पैनल में यूज़र बना और ब्लॉक कर सकता है पर अनुमतियाँ नहीं बदल सकता।", "Bhavna has all operational pages, including Payments and Expenses, and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, and other staff have Ready Stock. Granting the Payments or Expenses page shows only that page. Admins can change every user’s pages in the User Panel; a user granted the User Panel permission can create and block users but cannot change permissions."],
   ruleClients: ["जॉब रजिस्टर और ऑर्डर बुकिंग में सभी क्लाइंट दिखते हैं। फ़ोल्डर बनाएँ, लेजर में जोड़ें और ओपनिंग बैलेंस भरें के बटन अनुमति के अनुसार काम पूरा होने तक दिखते हैं। आइटम या ऑर्डर बनाने के लिए क्लाइंट लेजर में जुड़ा होना चाहिए। ओपनिंग बैलेंस वैकल्पिक है। क्लाइंट हटाने से पहले पुष्टि और ओपनिंग रकम की चेतावनी मिलती है।", "Job Register and Order Booking show all clients. Folder creation, ledger linking and opening balance controls appear as permitted until each step is complete. Link the client to Ledger before creating an item or order. An opening balance is optional. Removing a client requires confirmation and warns about clearing the opening balance."],
   ruleReady: ["स्टाफ़ रेडी माल, स्वचालित तारीख और वैकल्पिक नोट दर्ज कर सकता है, ज़्यादा बना माल भी (ऑर्डर के दोगुने तक)। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। बिलिंग की अनुमति वाले यूज़र एक क्लाइंट के बिना बिल वाले रेडी माल से बिल बना सकते हैं।", "Staff can record ready quantities with an automatic date and an optional note, including over-production up to twice the order. Completed or cancelled orders accept no ready stock. Users with Billing access can select one client’s unbilled ready stock to create a bill."],
-  ruleBilling: ["बुक राशि बिलिंग में दिखती है। कई आइटम एक बिल में आ सकते हैं। नंबर सिर्फ़ बिल बनाने पर जारी होता है। HSN और GST आइटम में भी सेव होते हैं। फ्रेट अलग है और उस पर GST नहीं लगता। कम रेट, डिस्काउंट और सुधार के लिए कारण दें।", "Booked amounts appear in Billing. One bill can contain multiple items. Its number is issued on creation. HSN and GST also save to the item. Freight is separate and has no GST. Reductions, discounts and corrections require narration."],
+  ruleBilling: ["बुक राशि बिलिंग में दिखती है। कई आइटम एक बिल में आ सकते हैं। नंबर सिर्फ़ बिल बनाने पर जारी होता है। HSN और GST आइटम में भी सेव होते हैं। फ्रेट अलग है और उस पर GST नहीं लगता। कम रेट, डिस्काउंट और सुधार के लिए कारण दें। बिल में गाड़ी नंबर (वैकल्पिक) लिख सकते हैं; वह बिल की छपाई और Excel में भी आता है।", "Booked amounts appear in Billing. One bill can contain multiple items. Its number is issued on creation. HSN and GST also save to the item. Freight is separate and has no GST. Reductions, discounts and corrections require narration. A bill can carry an optional vehicle number; it appears in the printout and the Excel export."],
   back: ['वापस', 'Back'],
   backConfirm: ['बिना सेव किए वापस जाएँ?', 'Go back without saving?'],
   stay: ['यहीं रहें', 'Stay'],
@@ -1354,17 +1359,26 @@ window.printCareWords = {
     return '<label>' + w(key) + '<select name="' + name + '"' + (required ? ' required' : '') + '>' + (blank ? '<option value="">' + w('choose') + '</option>' : '') + options.map(option => '<option value="' + h(option[0]) + '">' + h(option[1] ?? t(option[0])) + '</option>').join('') + '</select></label>';
   }
 
+  const itemPresets = ['pamphlet', 'sheetPrinting', 'offsetBookPrinting', 'brochure', 'catalogue', 'bwPamphlet', 'colourPamphlet'];
+  function itemsTable(items, showClient) {
+    if (!items.length) return '<p class="muted">' + w('noItems') + '</p>';
+    const cols = (moneyAccess() ? 11 : 10) + (showClient ? 1 : 0);
+    return '<div class="scroll"><table>' + tableHead([...(showClient ? ['client'] : []), 'itemCode', 'itemName', 'hsn', 'gstPercent', 'category', 'printingMethod', ...(moneyAccess() ? ['rate'] : []), 'itemNotes', 'folder', 'itemFiles', 'editPencil']) + '<tbody>' + items.map(item => {
+      const rowIndex = state.ledger.rows.findIndex(r => r.name === item.client);
+      return '<tr>' + (showClient ? '<td>' + nameText(item.client) + '</td>' : '') + '<td>' + nameText(item.code) + '</td><td>' + nameText(item.name) + '</td><td>' + h(item.hsn ?? dash) + '</td><td>' + h(item.gst == null ? dash : item.gst + '%') +
+        '</td><td>' + (itemPresets.includes(item.categoryPreset) ? w(item.categoryPreset) : item.categoryName ? h(item.categoryName) : item.category ? w(item.category) : dash) +
+        '</td><td>' + (item.printingMethod === 'digital' || item.printingMethod === 'offset' ? w(item.printingMethod) : dash) + '</td>' + (moneyAccess() ? '<td class="money">' + h(money(item.rate)) + '</td>' : '') + '<td class="item-note">' + h(item.notes || dash) + '</td><td>' + nasButton(item.client, item, rowIndex) + '</td><td>' + fileButton(item.code) + '</td><td>' + button('editPencil', 'edit-item', 'outline compact', 'data-row="' + rowIndex + '" data-code="' + h(item.code) + '"') + '</td></tr>' +
+        '<tr data-file-section="' + h(item.code) + '"' + (state.openFiles.has(item.code) ? '' : ' hidden') + '><td colspan="' + cols + '">' + filePanel(item.code) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+
   function itemRegistration(row, index, edit = null, rename = false) {
     const items = related(state.ledger.items, row.name);
     const presets = ['pamphlet', 'sheetPrinting', 'offsetBookPrinting', 'brochure', 'catalogue', 'bwPamphlet', 'colourPamphlet'];
     const customCategories = [...new Set(state.ledger.items.filter(item => !item.categoryPreset).map(item => item.categoryName).filter(Boolean))];
     const categories = [['book'], ['notes'], ['spiral'], ['other'], ...presets.map(key => ['custom:preset:' + key, t(key)]),
       ...customCategories.map(name => ['custom:name:' + name, name]), ['custom']];
-    const table = items.length ? '<div class="scroll"><table>' + tableHead(['itemCode', 'itemName', 'hsn', 'gstPercent', 'category', 'printingMethod', ...(moneyAccess() ? ['rate'] : []), 'itemNotes', 'folder', 'itemFiles', 'editPencil']) + '<tbody>' + items.map(item =>
-      '<tr><td>' + nameText(item.code) + '</td><td>' + nameText(item.name) + '</td><td>' + h(item.hsn ?? dash) + '</td><td>' + h(item.gst == null ? dash : item.gst + '%') +
-      '</td><td>' + (presets.includes(item.categoryPreset) ? w(item.categoryPreset) : item.categoryName ? h(item.categoryName) : item.category ? w(item.category) : dash) +
-      '</td><td>' + (item.printingMethod === 'digital' || item.printingMethod === 'offset' ? w(item.printingMethod) : dash) + '</td>' + (moneyAccess() ? '<td class="money">' + h(money(item.rate)) + '</td>' : '') + '<td class="item-note">' + h(item.notes || dash) + '</td><td>' + nasButton(row.name, item, index) + '</td><td>' + fileButton(item.code) + '</td><td>' + button('editPencil', 'edit-item', 'outline compact', 'data-row="' + index + '" data-code="' + h(item.code) + '"') + '</td></tr>' +
-      '<tr data-file-section="' + h(item.code) + '"' + (state.openFiles.has(item.code) ? '' : ' hidden') + '><td colspan="' + (moneyAccess() ? 11 : 10) + '">' + filePanel(item.code) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">' + w('noItems') + '</p>';
+    const table = itemsTable(items, false);
     return '<form class="item-fields" data-form="item" data-row="' + index + '">' +
       (edit ? (window.pcDesk ? inputValue('itemName', 'itemName', edit.name, 'required data-title-case' + (rename ? '' : ' disabled')) + (rename ? '' : '<p>' + w('renameUnavailable') + '</p>') : '') :
         field('itemName', 'itemName', 'required data-title-case')) + field('hsn', 'hsn', 'inputmode="numeric" pattern="[0-9]+"') +
@@ -1787,7 +1801,7 @@ window.printCareWords = {
     return '<div class="row order-actions">' + html + '</div>';
   }
 
-  function orderPanel(items, orders, index) {
+  function orderPanel(items, orders, index, listOnly = false) {
     const hasCancelled = orders.some(order => orderState(order) === 'cancelled');
     const shown = state.showCancelled ? orders : activeOrders(orders);
     const table = shown.length ? '<div class="scroll"><table>' + tableHead(['bookingNumber', 'client', 'orderJobName', 'job', 'item', 'qty', 'rate', 'amount', 'delivered', 'left', 'userActions']) + '<tbody>' +
@@ -1795,7 +1809,7 @@ window.printCareWords = {
         '</td><td><strong>' + nameText(order.job) + '</strong><br><small>' + h(dateText(order.date)) + '</small></td><td>' + nameText(order.itemName) + '<br><small>' + nameText(order.code) + '</small></td><td>' + orderQtyText(order) +
         '</td><td class="money">' + h(money(order.rate)) + '</td><td class="money">' + h(orderState(order) === 'cancelled' ? dash : money(order.amount)) + '</td><td>' + quantity(order.delivered) + '</td><td>' + quantity(Math.max(0, order.pending)) + '</td><td>' + orderActions(order) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">' + w('noOrders') + '</p>';
     const filter = hasCancelled ? '<label class="check-inline"><input type="checkbox" data-show-cancelled' + (state.showCancelled ? ' checked' : '') + '> ' + w('showCancelled') + '</label>' : '';
-    return '<section class="subpanel"><div class="row spread"><h3>' + w('orders') + '</h3>' + filter + '</div>' + orderForm(items, index) + table + '</section>';
+    return '<section class="subpanel"><div class="row spread"><h3>' + w('orders') + '</h3>' + filter + '</div>' + (listOnly ? '<p class="muted section-hint">' + w('pickClientToBook') + '</p>' : orderForm(items, index)) + table + '</section>';
   }
 
   function orderForm(items, index) {
@@ -2204,8 +2218,8 @@ window.printCareWords = {
     const recorded = entries.reduce((total, entry) => total + entry.qty, 0);
     const legacy = Math.round((order.delivered - recorded) * 1000) / 1000;
     return '<section class="subpanel"><h2>' + w('deliveryHistory') + '</h2>' +
-      (entries.length ? '<table class="delivery-history">' + tableHead(['deliveryDate', 'qty', 'deliveryBy', 'billNumber']) + '<tbody>' +
-        entries.map(entry => '<tr><td>' + h(dateText(entry.date)) + '</td><td>' + quantity(entry.qty) + '</td><td>' + nameText(entry.by) + '</td><td>' + nameText(entry.bill || dash) + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">' + w('noDeliveryHistory') + '</p>') +
+      (entries.length ? '<table class="delivery-history">' + tableHead(['deliveryDate', 'qty', 'deliveryBy', 'billNumber', 'vehicleShort']) + '<tbody>' +
+        entries.map(entry => '<tr><td>' + h(dateText(entry.date)) + '</td><td>' + quantity(entry.qty) + '</td><td>' + nameText(entry.by) + '</td><td>' + nameText(entry.bill || dash) + '</td><td>' + h(entry.vehicle || dash) + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">' + w('noDeliveryHistory') + '</p>') +
       (legacy > 0 ? '<p class="muted">' + w('deliveryLegacy', { qty: quantity(legacy) }) + '</p>' : '') +
       '<p><strong>' + w('deliveryTotal') + ' · ' + quantity(order.delivered) + '</strong></p>' + '</section>';
   }
@@ -2216,7 +2230,7 @@ window.printCareWords = {
       const key = name.toLowerCase();
       if (!names.has(key)) names.set(key, name);
     }
-    return '<label>' + w('client') + '<select ' + attribute + '><option value="">' + w('choose') + '</option>' +
+    return '<label>' + w('client') + '<select ' + attribute + '><option value="">' + w('deliveryAllClients') + '</option>' +
       [...names.values()].sort((a, b) => a.localeCompare(b, 'en')).map(name =>
         '<option value="' + h(name) + '"' + (name === selected ? ' selected' : '') + '>' + h(name) + '</option>').join('') +
       '</select></label>';
@@ -2241,7 +2255,7 @@ window.printCareWords = {
     const index = rows.findIndex(row => row.name === client);
     const controls = clientPicker('data-booking-client', client) + clientSetup(client, index);
     const header = '<main class="content section-page theme-orderBooking">' + sectionHeading('orderBooking', controls);
-    if (!client) return header + '</main>';
+    if (!client) return header + '<section class="panel module-panel">' + orderPanel([], orders, -1, true) + '</section></main>';
     if (index < 0) return header + '<p class="muted section-hint">' + w('linkClientFirst') + '</p></main>';
     const registeredItems = related(items, client);
     const registerButton = hasPage('jobRegister') ? '<div>' + button('registerClientItem', 'navigate', 'outline',
@@ -2257,7 +2271,7 @@ window.printCareWords = {
     const index = rows.findIndex(row => row.name === client);
     const controls = clientPicker('data-register-client', client) + clientSetup(client, index);
     return '<main class="content section-page theme-jobRegister">' + sectionHeading('jobRegister', controls) +
-      (index < 0 ? (client ? '<p class="muted section-hint">' + w('linkClientFirst') + '</p>' : '') :
+      (index < 0 ? (client ? '<p class="muted section-hint">' + w('linkClientFirst') + '</p>' : '<section class="panel module-panel"><p class="muted section-hint">' + w('pickClientToAddItem') + '</p>' + itemsTable(state.ledger.items, true) + '</section>') :
         '<section class="panel module-panel"><div class="banner" data-nas-warning role="status" ' + (state.offline ? '' : 'hidden') + '>' +
         w('offline') + '</div>' + itemRegistration(rows[index], index) + '</section>') + '</main>';
   }
@@ -2314,7 +2328,7 @@ window.printCareWords = {
   function billDraftPanel(draft) {
     return '<section class="panel module-panel"><h2>' + w('billPreview') + ' · ' + nameText(draft.client) + '</h2><p>' + w('freightNoTax') + '</p><p>' + w('itemTaxUpdate') + '</p>' +
       '<form class="stack" data-form="bill-create"><div class="grid-form"><label>' + w('address') + '<textarea name="address">' + h(draft.address) + '</textarea></label>' +
-      inputValue('gstin', 'gstin', draft.gstin) + inputValue('billDate', 'date', draft.date, 'required type="date" max="' + deliveryToday() + '"') + '</div>' +
+      inputValue('gstin', 'gstin', draft.gstin) + inputValue('vehicleNo', 'vehicle', draft.vehicle || '', 'maxlength="20" autocomplete="off"') + inputValue('billDate', 'date', draft.date, 'required type="date" max="' + deliveryToday() + '"') + '</div>' +
       draft.lines.map(line => billLineFields(line)).join('') + '<div class="grid-form">' + inputValue('freight', 'freight', draft.freight || '', decimal(2)) + '</div>' +
       '<p><output data-bill-totals></output></p><div class="row">' + submit('createBill') + button('cancel', 'cancel-bill', 'outline') + '</div></form></section>';
   }
@@ -2325,6 +2339,7 @@ window.printCareWords = {
   function deliverForm(bill, print = false) {
     return '<form class="grid-form" data-form="bill-state" data-bill="' + h(billId(bill)) + '">' +
       inputValue('deliveryDate', 'date', deliveryToday(), 'required type="date" max="' + deliveryToday() + '"') +
+      inputValue('vehicleNo', 'vehicle', bill.vehicle || '', 'maxlength="20" autocomplete="off"') +
       '<div class="row"><button class="btn primary" name="mode" value="deliver">' + w('markDelivered') + '</button>' +
       (print ? '<button class="btn primary" name="mode" value="print_deliver">' + w('printDeliver') + '</button>' : '') + '</div></form>';
   }
@@ -2335,20 +2350,22 @@ window.printCareWords = {
     if (!bills.length) return '<span class="pending-bills-count">' + caption + '</span>';
     return '<details class="pending-bills-menu"><summary>' + caption + '</summary><div class="stack pending-bills-list">' + bills.map(bill =>
       '<div class="subpanel"><strong>' + nameText(billId(bill)) + ' · ' + nameText(bill.client) + ' · ' + h(money(bill.total)) + '</strong>' +
-      deliverForm(bill) + '</div>').join('') + '</div></details>';
+      (bill.vehicle ? '<p class="muted">' + w('vehicleShort') + ' · ' + h(bill.vehicle) + '</p>' : '') + deliverForm(bill) + '</div>').join('') + '</div></details>';
   }
 
   function billDetail(bill) {
     const lines = bill.lines || [];
     return '<section class="panel module-panel stack"><article class="print-invoice stack"><h2>Print Care · ' + nameText(billId(bill)) + '</h2><p>' + nameText(bill.client) +
-      ' · ' + h(dateText(bill.date)) + '</p><p class="invoice-address">' + h(bill.address || '') + '</p><p>' + w('gstin') + ' ' + h(bill.gstin || dash) + '</p><div class="scroll"><table>' +
+      ' · ' + h(dateText(bill.date)) + '</p><p class="invoice-address">' + h(bill.address || '') + '</p><p>' + w('gstin') + ' ' + h(bill.gstin || dash) + '</p>' + (bill.vehicle ? '<p class="invoice-vehicle">' + w('vehicleShort') + ' ' + h(bill.vehicle) + '</p>' : '') + '<div class="scroll"><table>' +
       tableHead(['item', 'hsn', 'qty', 'rate', 'amount', 'discount', 'gstPercent', 'gstAmount']) + '<tbody>' + lines.map(line =>
         '<tr><td>' + nameText(line.code) + ' · ' + nameText(line.itemName) + (line.narration ? '<br><small>' + h(line.narration) + '</small>' : '') + '</td><td>' + h(line.hsn ?? dash) + '</td><td>' + quantity(line.qty) + '</td><td>' + h(money(line.rate, 4)) +
         '</td><td>' + h(money(line.total)) + '</td><td>' + h(money(line.discount)) + '</td><td>' + h(line.gst ?? dash) + '</td><td>' + h(money(line.tax)) + '</td></tr>').join('') +
       '</tbody></table></div><p>' + w('freight') + ' ' + h(money(bill.freight || 0)) + ' · ' + w('billTotal') + ' <strong>' + h(money(bill.total)) + '</strong></p></article>' +
       '<p>' + w('billState-' + billState(bill)) + (bill.deliveredOn ? ' · ' + h(dateText(bill.deliveredOn)) : '') + '</p><div class="row">' +
       button('printBill', 'print-bill', 'outline') + (lines.length ? button('onlyPrint', 'only-print', 'outline', 'data-bill="' + h(billId(bill)) + '"') : '') + '</div>' +
-      (lines.length && bill.status !== 'delivered' ? deliverForm(bill, true) : '') + lines.map((line, index) =>
+      (lines.length && bill.status !== 'delivered' ? deliverForm(bill, true) : '') +
+      (lines.length ? '<details class="bill-vehicle-edit"><summary>' + w('vehicleEdit') + '</summary><form class="grid-form" data-form="bill-vehicle" data-bill="' + h(billId(bill)) + '">' +
+        inputValue('vehicleNo', 'vehicle', bill.vehicle || '', 'maxlength="20" autocomplete="off"') + '<div>' + submit('save') + '</div></form></details>' : '') + lines.map((line, index) =>
         '<details><summary>' + w('billCorrection') + ' · ' + nameText(line.code) + '</summary><form class="stack" data-form="bill-adjust" data-bill="' + h(billId(bill)) + '" data-line="' + index + '">' +
         billLineFields(line, true) + '<div>' + submit('save') + '</div></form></details>').join('') +
       (bill.corrections?.length ? '<h3>' + w('correctionHistory') + '</h3><ul>' + bill.corrections.map(entry =>
@@ -2361,7 +2378,7 @@ window.printCareWords = {
     return (state.billDraft ? billDraftPanel(state.billDraft) : '') + (bill ? billDetail(bill) : '') +
       '<section class="panel module-panel"><h2>' + w('bills') + '</h2>' + (bills.length ? '<ul class="bill-list">' + bills.map(entry =>
         '<li>' + button('openBill', 'open-bill', 'outline compact', 'data-bill="' + h(billId(entry)) + '"') + ' <strong>' + nameText(billId(entry)) + '</strong> · ' + h(dateText(entry.date)) +
-        ' · ' + nameText(entry.client) + ' · ' + h(money(entry.total)) + ' · ' + w('billState-' + billState(entry)) + '</li>').join('') + '</ul>' : '<p>' + w('noBills') + '</p>') + '</section>' +
+        ' · ' + nameText(entry.client) + ' · ' + h(money(entry.total)) + ' · ' + w('billState-' + billState(entry)) + (entry.vehicle ? ' · ' + h(entry.vehicle) : '') + '</li>').join('') + '</ul>' : '<p>' + w('noBills') + '</p>') + '</section>' +
       '<section class="panel module-panel"><h2>' + w('bookedWork') + '</h2>' + (orders.length ? '<div class="scroll"><table>' +
       tableHead(['bookingNumber', 'client', 'orderJobName', 'item', 'qty', 'rate', 'amount', 'readyStock', 'billedQuantity', 'deliveryTotal']) + '<tbody>' + orders.map(order =>
         '<tr' + (orderState(order) === 'cancelled' ? ' class="order-cancelled"' : '') + '><td>' + nameText(order.bookingNumber || dash) + orderBadge(order) + '</td><td>' + nameText(order.client) + '</td><td>' + nameText(order.jobName || order.itemName) + '</td><td>' + nameText(order.itemName) +
@@ -3380,9 +3397,9 @@ window.printCareWords = {
           return;
         }
         case 'bill-create': {
-          const { address, gstin, date, freight } = form.elements;
+          const { address, gstin, vehicle, date, freight } = form.elements;
           const lines = Array.from(form.querySelectorAll('[data-bill-line]'), lineValues);
-          const { bill } = await api('apiBillCreate', state.token, { client: state.billDraft.client, address: address.value, gstin: gstin.value, date: date.value, freight: Number(freight.value), lines });
+          const { bill } = await api('apiBillCreate', state.token, { client: state.billDraft.client, address: address.value, gstin: gstin.value, vehicle: vehicle.value, date: date.value, freight: Number(freight.value), lines });
           views[viewIndex - 1] = { ...captureView(), values: viewKeys.map(key => key === 'billDraft' ? null : key === 'billNo' ? '' : state[key]), forms: [] };
           state.billDraft = null;
           state.billNo = bill.no;
@@ -3391,7 +3408,11 @@ window.printCareWords = {
         case 'bill-state': {
           const mode = event.submitter?.value || 'deliver';
           if (mode === 'print_deliver') window.print();
-          await api('apiBillSetState', state.token, form.dataset.bill, mode, form.elements.date.value);
+          await api('apiBillSetState', state.token, form.dataset.bill, mode, form.elements.date.value, form.elements.vehicle.value);
+          break;
+        }
+        case 'bill-vehicle': {
+          await api('apiBillVehicleSave', state.token, form.dataset.bill, form.elements.vehicle.value);
           break;
         }
         case 'bill-adjust': {
