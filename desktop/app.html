@@ -654,6 +654,15 @@ body { background: radial-gradient(ellipse at 75% 0, #ece7fa, transparent 48%), 
 }
 
 .master-shell .theme-locations { --module-color: #5b4a12; --module-tint: #fbf3d6; }
+.master-shell .theme-payments { --module-color: #15603a; --module-tint: #e3f6e9; }
+.master-shell .theme-expenses { --module-color: #8a3a1a; --module-tint: #fdeee3; }
+.holder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.holder-card { display: grid; gap: 4px; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; color: inherit; cursor: pointer; min-width: 0; }
+.holder-card strong, .holder-card small { overflow-wrap: anywhere; }
+.holder-card .money { font-size: 1.25rem; font-weight: 800; }
+.holder-card.negative .money { color: #8a1f1f; }
+.holder-card[aria-pressed="true"] { border-color: var(--module-color); box-shadow: 0 0 0 2px var(--module-tint); background: var(--module-tint); }
+.holder-card small { color: #53607a; }
 .tag.cancelled { background: #fde2e2; color: #8a1f1f; }
 .tag.done { background: #dff3e4; color: #145c41; }
 .order-cancelled td { opacity: .62; }
@@ -906,7 +915,7 @@ window.printCareWords = {
   ruleNavigationTitle: ['ऐप के टैब', 'App Tabs'],
   ruleMaintenanceTitle: ['नियमों की देखभाल', 'Keeping Rules Current'],
   ruleUsersTitle: ['यूज़र और इनवाइट', 'Users and Invitations'],
-  ruleUsers: ['नया यूज़र इनवाइट लिंक से अपना पासवर्ड खुद बनाता है। लिंक 7 दिन चलता है। यूज़र को हटाने की जगह एडमिन उसे ब्लॉक या अनब्लॉक कर सकता है। एडमिन खातों पर ये कार्रवाइयाँ उपलब्ध नहीं हैं।', 'A new user sets their own password from an invitation link. The link is valid for 7 days. Admins can block or unblock users. User deletion is unavailable. These actions are unavailable for admin accounts.'],
+  ruleUsers: ['नया यूज़र इनवाइट लिंक से अपना पासवर्ड खुद बनाता है। लिंक 7 दिन चलता है। यूज़र को हटाने की जगह उसे ब्लॉक या अनब्लॉक किया जाता है। यूज़र पैनल एडमिन को और \"यूज़र पैनल\" की अनुमति वाले यूज़र को दिखता है; एडमिन खातों पर और अपने खाते पर ये कार्रवाइयाँ उपलब्ध नहीं हैं।', 'A new user sets their own password from an invitation link. The link is valid for 7 days. Users are blocked or unblocked, never deleted. The User Panel is shown to admins and to users with the User Panel permission; these actions are unavailable for admin accounts and for one’s own account.'],
   ruleMaintenance: ['जब ऐप में कुछ जुड़ता या बदलता है, उसी UPDATE में संबंधित नियम हिंदी और अंग्रेज़ी में अपडेट करें और रिपोर्ट के हिस्से 5 में दर्ज करें। पुराने नियम और उनसे जुड़े बेकार फ़ील्ड, बटन या टैब हटाएँ।', 'When the app gains or changes a feature, update the relevant rules in Hindi and English in the same UPDATE and record them in section 5 of the report. Remove superseded rules and related obsolete fields, buttons or tabs.'],
   readyStock: ["रेडी स्टॉक", "Ready Stock"],
   readyStockSummary: ["रेडी माल देखें और बिल के लिए चुनें।", "Track ready quantities and select stock for billing."],
@@ -962,7 +971,7 @@ window.printCareWords = {
   ruleRates: ["बिल या डिलीवरी के बाद कारण और दायरा चुनें। पुराने माल के लिए बिल और लेजर सुधरते हैं, आज का रेट अस्थायी है, आगे का रेट पुराने बिलों को सुरक्षित रखता है। बाद की तारीख पर रेट बदलने का रिकॉर्ड रहता है।", "Once billed or delivered, give a reason and select a scope. Past updates bills and ledger, Today is temporary, and Forward preserves old bills. Later-date changes are recorded."],
   ruleReadyTitle: ["रेडी स्टॉक", "Ready Stock"],
   ruleDelivery: ["डिलीवरी बिल से दर्ज होती है। ओनली प्रिंट से डिलीवरी या लेजर नहीं बदलते। प्रिंट एंड डिलीवर्ड या डिलीवर्ड करो से आज या पुरानी तारीख पर माल दर्ज होता है। इतिहास में बिल नंबर भी रहता है।", "Delivery is recorded from a bill. Only Print leaves deliveries and ledger unchanged. Print & Delivered or Mark Delivered records stock dated today or earlier. History includes the bill number."],
-  ruleLedger: ["लेजर बैलेंस ओपनिंग बैलेंस और डिलीवर्ड बिलों का योग है, जिसमें GST और फ्रेट जुड़ते हैं और डिस्काउंट घटता है। पेंडिंग काम बाकी मात्रा × रेट है। डिलीवर्ड बिल के सुधार का अंतर लेजर में लगता है।", "Ledger balance adds opening balance to delivered bills, including GST and freight and less discounts. Pending work is undelivered quantity × rate. Delivered bill corrections update the ledger by the difference."],
+  ruleLedger: ["लेजर बैलेंस = ओपनिंग बैलेंस + डिलीवर्ड बिल − आई पेमेंट। बिलों में GST और फ्रेट जुड़ते हैं और डिस्काउंट घटता है। पेमेंट ज़्यादा आई तो बैलेंस माइनस दिखता है और वह पार्टी का एडवांस है। पेंडिंग काम बाकी मात्रा × रेट है। डिलीवर्ड बिल के सुधार का अंतर और रद्द पेमेंट का असर लेजर में लगता है।", "Ledger balance = opening balance + delivered bills − payments received. Bills include GST and freight, less discounts. If more is paid than billed, the balance shows negative and is the client’s advance. Pending work is undelivered quantity × rate. Delivered bill corrections and cancelled payments update the ledger accordingly."],
   userPages: ["पन्नों की अनुमति", "Page Access"],
   addToLedger: ["लेजर में जोड़ें", "Add to Ledger"],
   fillOpening: ["ओपनिंग बैलेंस भरें", "Set Opening Balance"],
@@ -971,9 +980,9 @@ window.printCareWords = {
   freightNoTax: ["फ्रेट पर GST नहीं लगता।", "Freight has no GST."],
   deliveriesSummary: ["बिल से डिलीवरी दर्ज करें और इतिहास देखें।", "Deliver against bills and review delivery history."],
   taraFilesSummary: ["तारा की प्रिंट फ़ाइलें देखें।", "Find print files assigned to Tara."],
-  ruleNavigation: ["हर यूज़र को उसके अनुमति वाले पन्ने और सेटिंग्स दिखते हैं। स्टाफ़ के दो या ज़्यादा पन्ने होने पर होम में उन्हीं पन्नों के कार्ड दिखते हैं। ऐप के मौजूदा नियम एडमिन के लिए अलग पन्ना है।", "Each user sees their permitted pages and Settings. Staff with two or more pages get Home cards for those pages. Admins have a separate App Rules page."],
+  ruleNavigation: ["हर यूज़र को उसके अनुमति वाले पन्ने और सेटिंग्स दिखते हैं। पन्नों में जॉब रजिस्टर, ऑर्डर बुकिंग, रेडी स्टॉक, बिलिंग, डिलीवरी, लेजर, पेमेंट, ख़र्च और होल्डर, तारा की फाइलें और फ़ाइलों की जगह हैं। स्टाफ़ के दो या ज़्यादा पन्ने होने पर होम में उन्हीं पन्नों के कार्ड दिखते हैं। ऐप के मौजूदा नियम एडमिन के लिए अलग पन्ना है।", "Each user sees their permitted pages and Settings. Pages include Job Register, Order Booking, Ready Stock, Billing, Delivery, Ledger, Payments, Expenses and Holders, Tara’s Files and Locations. Staff with two or more pages get Home cards for those pages. Admins have a separate App Rules page."],
   ruleStaffPagesTitle: ["स्टाफ़ के पन्ने और अधिकार", "Staff Pages and Permissions"],
-  ruleStaffPages: ["भावना को सभी काम के पन्ने और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। एडमिन यूज़र पैनल से इन अनुमतियों को बदल सकता है।", "Bhavna has all operational pages and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, and other staff have Ready Stock. Admins can change these permissions in the User Panel."],
+  ruleStaffPages: ["भावना को सभी काम के पन्ने, पेमेंट और ख़र्च समेत, और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। पेमेंट या ख़र्च का पन्ना किसी और को देने पर उसे सिर्फ़ वही दिखता है। एडमिन यूज़र पैनल से हर यूज़र के पन्ने बदल सकता है; \"यूज़र पैनल\" की अनुमति पाने वाला यूज़र पैनल में यूज़र बना और ब्लॉक कर सकता है पर अनुमतियाँ नहीं बदल सकता।", "Bhavna has all operational pages, including Payments and Expenses, and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, and other staff have Ready Stock. Granting the Payments or Expenses page shows only that page. Admins can change every user’s pages in the User Panel; a user granted the User Panel permission can create and block users but cannot change permissions."],
   ruleClients: ["जॉब रजिस्टर और ऑर्डर बुकिंग में सभी क्लाइंट दिखते हैं। फ़ोल्डर बनाएँ, लेजर में जोड़ें और ओपनिंग बैलेंस भरें के बटन अनुमति के अनुसार काम पूरा होने तक दिखते हैं। आइटम या ऑर्डर बनाने के लिए क्लाइंट लेजर में जुड़ा होना चाहिए। ओपनिंग बैलेंस वैकल्पिक है। क्लाइंट हटाने से पहले पुष्टि और ओपनिंग रकम की चेतावनी मिलती है।", "Job Register and Order Booking show all clients. Folder creation, ledger linking and opening balance controls appear as permitted until each step is complete. Link the client to Ledger before creating an item or order. An opening balance is optional. Removing a client requires confirmation and warns about clearing the opening balance."],
   ruleReady: ["स्टाफ़ रेडी माल, स्वचालित तारीख और वैकल्पिक नोट दर्ज कर सकता है, ज़्यादा बना माल भी (ऑर्डर के दोगुने तक)। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। बिलिंग की अनुमति वाले यूज़र एक क्लाइंट के बिना बिल वाले रेडी माल से बिल बना सकते हैं।", "Staff can record ready quantities with an automatic date and an optional note, including over-production up to twice the order. Completed or cancelled orders accept no ready stock. Users with Billing access can select one client’s unbilled ready stock to create a bill."],
   ruleBilling: ["बुक राशि बिलिंग में दिखती है। कई आइटम एक बिल में आ सकते हैं। नंबर सिर्फ़ बिल बनाने पर जारी होता है। HSN और GST आइटम में भी सेव होते हैं। फ्रेट अलग है और उस पर GST नहीं लगता। कम रेट, डिस्काउंट और सुधार के लिए कारण दें।", "Booked amounts appear in Billing. One bill can contain multiple items. Its number is issued on creation. HSN and GST also save to the item. Freight is separate and has no GST. Reductions, discounts and corrections require narration."],
@@ -986,7 +995,7 @@ window.printCareWords = {
   locations: ['फ़ाइलों की जगह', 'Locations'],
   locExcel: ['Excel एक्सपोर्ट', 'Excel Export'],
   locExcelNote: ['ऐप में हर सेव के बाद लाइव शीट अपने-आप अपडेट होती है। ऐप ख़राब हो जाए तब भी डेटा यहाँ सुरक्षित है।', 'The live sheet updates automatically after every save. Your data stays safe here even if the app fails.'],
-  exportDownload: ['Excel डाउनलोड (7 शीट)', 'Download Excel (7 sheets)'],
+  exportDownload: ['Excel डाउनलोड (सारी शीट)', 'Download Excel (all sheets)'],
   exporting: ['बन रही है…', 'Preparing…'],
   exportDone: ['{name} उतर गई।', '{name} downloaded.'],
   liveSheetOpen: ['लाइव Excel (Google Sheet) खोलें', 'Open Live Excel (Google Sheet)'],
@@ -1062,9 +1071,9 @@ window.printCareWords = {
   ruleDriveTitle: ['ड्राइव में एक फ़ोल्डर — पक्का नियम', 'One Drive Folder — Fixed Rule'],
   ruleDrive: ['ऐप से जुड़ी सारी फाइलें, नई भी, Google Drive में एक ही फ़ोल्डर PRINT CARE SYSTEM / APP में रहती हैं। उसकी जगह फ़ाइलों की जगह पन्ने पर दिखती है। यह पक्का नियम है और आगे बदलता नहीं। क्लाइंट की फाइलें NAS पर रहती हैं।', 'All app-related files, including new ones, live in one Google Drive folder, PRINT CARE SYSTEM / APP. Its location appears on the Locations page. This is a fixed rule and does not change. Client files stay on the NAS.'],
   ruleExportTitle: ['Excel एक्सपोर्ट और लाइव शीट', 'Excel Export and Live Sheet'],
-  ruleExport: ['हर सेव के बाद लाइव Excel (Google Sheet) अपने-आप अपडेट होती है और रोज़ की Excel कॉपी बैकअप फ़ोल्डर में जाती है। एडमिन और बिलिंग या लेजर वाले यूज़र सात शीट वाली Excel डाउनलोड कर सकते हैं: जॉब रजिस्टर, ऑर्डर बुकिंग, बिलिंग, रेडी स्टॉक, डिलीवरी, लेजर और तारा के पन्ने।', 'After every save the live Excel (Google Sheet) updates automatically and a daily Excel copy goes to the backup folder. Admins and users with Billing or Ledger access can download a seven-sheet Excel: Job Register, Order Booking, Billing, Ready Stock, Delivery, Ledger and Tara Pages.'],
+  ruleExport: ['हर सेव के बाद लाइव Excel (Google Sheet) अपने-आप अपडेट होती है और रोज़ की Excel कॉपी बैकअप फ़ोल्डर में जाती है। एडमिन और बिलिंग या लेजर वाले यूज़र सारी शीट वाली Excel डाउनलोड कर सकते हैं: जॉब रजिस्टर, ऑर्डर बुकिंग, बिलिंग, रेडी स्टॉक, डिलीवरी, लेजर, तारा के पन्ने, पेमेंट, ख़र्च और होल्डर।', 'After every save the live Excel (Google Sheet) updates automatically and a daily Excel copy goes to the backup folder. Admins and users with Billing or Ledger access can download the full Excel: Job Register, Order Booking, Billing, Ready Stock, Delivery, Ledger, Tara Pages, Payments, Expenses and Holders.'],
   ruleLocationsTitle: ['फ़ाइलों की जगह', 'Locations'],
-  ruleLocations: ['यह पन्ना Drive फ़ोल्डर, बैकअप, लाइव Excel और NAS का पता दिखाता है। डेस्कटॉप ऐप में NAS का फ़ोल्डर Explorer में खुलता है और ऐप के अंदर फ़ोल्डर देखे जा सकते हैं। यहाँ सिर्फ़ देखना और खोलना है।', 'This page shows the Drive folder, backups, live Excel and NAS path. In the desktop app the NAS folder opens in Explorer and folders can be browsed inside the app. It is view and open only.'],
+  ruleLocations: ['यह पन्ना Drive फ़ोल्डर, बैकअप, लाइव Excel और NAS का पता दिखाता है। डेस्कटॉप ऐप में NAS का फ़ोल्डर Explorer में खुलता है और ऐप के अंदर फ़ोल्डर देखे जा सकते हैं। यहाँ सिर्फ़ देखना और खोलना है। जिनके पास सिर्फ़ जॉब रजिस्टर है उन्हें इस पन्ने पर सिर्फ़ NAS वाला हिस्सा दिखता है।', 'This page shows the Drive folder, backups, live Excel and NAS path. In the desktop app the NAS folder opens in Explorer and folders can be browsed inside the app. It is view and open only. Users with only Job Register see just the NAS part of this page.'],
   ruleCancelTitle: ['ऑर्डर कैंसिल', 'Cancelling Orders'],
   ruleCancel: ['ऑर्डर कैंसिल करने के लिए कारण लिखना ज़रूरी है। कैंसिल ऑर्डर का OB नंबर किसी दूसरे ऑर्डर को नहीं मिलता। वह रद्द दिखता है और रकम, पेंडिंग, रेडी, बिल और डिलीवरी में नहीं गिना जाता। जिसका माल रेडी, बिल में या डिलीवर्ड हो चुका है उसे कैंसिल नहीं कर सकते।', 'Cancelling an order requires a reason. A cancelled order’s OB number is never given to another order. It shows as cancelled and is not counted in amounts, pending work, ready stock, bills or deliveries. An order with ready, billed or delivered stock cannot be cancelled.'],
   ruleCompleteTitle: ['ऑर्डर पूरा करना', 'Completing Orders'],
@@ -1073,8 +1082,77 @@ window.printCareWords = {
   ruleRemoval: ['NAS में आइटम का फ़ोल्डर हटते ही आइटम जॉब रजिस्टर से अपने-आप हट जाता है, बशर्ते वह फ़ोल्डर पहले ऐप से बना हो, NAS जुड़ा हो, डेस्कटॉप ऐप खुला हो और उस आइटम पर ऑर्डर न हों। फ़ोल्डर में फाइलें हों तो आइटम नहीं हटता। उसी क्लाइंट का अगला आइटम सबसे छोटा खाली नंबर लेता है और उसी नंबर का फ़ोल्डर बनता है।', 'When an item’s NAS folder is removed, the item leaves Job Register automatically, provided the folder was created by the app, the NAS is connected, the desktop app is open and the item has no orders. An item whose folder still holds files stays. The client’s next item takes the smallest free number and its folder uses that number.'],
   ruleExtraTitle: ['ज़्यादा या कम बना माल', 'Over- or Under-Production'],
   ruleExtra: ['माल ऑर्डर से कम या ज़्यादा बन सकता है। ज़्यादा बने पीस ऑर्डर पर एक्स्ट्रा दिखते हैं और उसी रेट पर बिल होते हैं। बिल में कितना जाए यह आप बिल बनाते समय मात्रा से चुनते हैं। कम बने माल की बाकी मात्रा पेंडिंग दिखती है।', 'Production can be less or more than the order. Extra pieces show on the order and are billed at the same rate. You choose the billed quantity when creating the bill. A shortfall shows as pending work.'],
+  payments: ['पेमेंट', 'Payments'],
+  paymentsSummary: ['पार्टी से आई पेमेंट दर्ज करें और देखें।', 'Record and review payments received from clients.'],
+  expenses: ['ख़र्च और होल्डर', 'Expenses & Holders'],
+  expensesSummary: ['ख़र्च, ट्रांसफ़र और हर होल्डर का बैलेंस।', 'Expenses, transfers and each holder’s balance.'],
+  holderLabel: ['होल्डर', 'Holder'],
+  moneyNoMatches: ['इन फ़िल्टर से कुछ नहीं मिला।', 'Nothing matches these filters.'],
+  paidIn: ['आई पेमेंट', 'Payments Received'],
+  breakdownPaid: ['ओपनिंग {a} + डिलीवर्ड बिल {b} − आई पेमेंट {c}', 'Opening {a} + delivered bills {b} − payments {c}'],
+  advance: ['एडवांस', 'Advance'],
+  viewPayments: ['पेमेंट', 'Payments'],
+  usersPermission: ['यूज़र पैनल', 'User Panel'],
+  addPayment: ['पेमेंट आई', 'Payment Received'],
+  payNo: ['पेमेंट नंबर', 'Payment No'],
+  payDate: ['तारीख', 'Date'],
+  payAmount: ['रकम', 'Amount'],
+  payMode: ['तरीका', 'Mode'],
+  'payMode-cash': ['कैश', 'Cash'],
+  'payMode-upi': ['UPI', 'UPI'],
+  'payMode-bank': ['बैंक', 'Bank'],
+  payHolder: ['किसके पास आई', 'Held By'],
+  payNote: ['नोट', 'Note'],
+  payBills: ['बिल नंबर (वैकल्पिक)', 'Bill numbers (optional)'],
+  holderHint: ['सूची से चुनें या नया नाम लिखें — बैंक का नाम या किसी इंसान का।', 'Choose from the list or type a new name — a bank or a person.'],
+  savePayment: ['पेमेंट सेव करें', 'Save Payment'],
+  paymentSaved: ['पेमेंट दर्ज हो गई।', 'Payment recorded.'],
+  noPayments: ['अभी कोई पेमेंट दर्ज नहीं है।', 'No payments recorded yet.'],
+  allModes: ['सब तरीके', 'All modes'],
+  allHolders: ['सब होल्डर', 'All holders'],
+  allCategories: ['सब श्रेणियाँ', 'All categories'],
+  showCancelledRecords: ['रद्द दिखाएँ', 'Show cancelled'],
+  cancelRecord: ['रद्द करें', 'Cancel'],
+  'cancelRecordTitle-payment': ['पेमेंट रद्द करें', 'Cancel Payment'],
+  'cancelRecordTitle-expense': ['ख़र्च रद्द करें', 'Cancel Expense'],
+  'cancelRecordTitle-transfer': ['ट्रांसफ़र रद्द करें', 'Cancel Transfer'],
+  'cancelRecordConfirm-payment': ['{no} रद्द करें? इसका नंबर किसी और पेमेंट को कभी नहीं मिलेगा।', 'Cancel {no}? Its number will never be given to another payment.'],
+  'cancelRecordConfirm-expense': ['{no} रद्द करें? इसका नंबर किसी और ख़र्च को कभी नहीं मिलेगा।', 'Cancel {no}? Its number will never be given to another expense.'],
+  'cancelRecordConfirm-transfer': ['{no} रद्द करें? इसका नंबर किसी और ट्रांसफ़र को कभी नहीं मिलेगा।', 'Cancel {no}? Its number will never be given to another transfer.'],
+  recordCancelled: ['रद्द हो गया।', 'Cancelled.'],
+  amountPositive: ['रकम 0 से ज़्यादा लिखें।', 'Enter an amount greater than 0.'],
+  holderRequired: ['किसके पास — नाम चुनें या लिखें।', 'Choose or type a holder name.'],
+  sameHolder: ['किससे और किसे अलग होने चाहिए।', 'From and To must be different.'],
+  holdersHeading: ['होल्डर का बैलेंस', 'Holder Balances'],
+  holderBreak: ['आई {received} − ख़र्च {spent} − आगे दी {out} + मिली {inn}', 'Received {received} − spent {spent} − sent {out} + received in {inn}'],
+  noHolders: ['अभी कोई होल्डर नहीं — पहली पेमेंट या ख़र्च के साथ नाम जुड़ जाएगा।', 'No holders yet — a name is added with the first payment or expense.'],
+  addExpense: ['ख़र्च दर्ज करें', 'Record Expense'],
+  expNo: ['ख़र्च नंबर', 'Expense No'],
+  expHolder: ['किस होल्डर से', 'From Holder'],
+  expPaidTo: ['किसे दिया', 'Paid To'],
+  expCategory: ['श्रेणी', 'Category'],
+  categoryHint: ['श्रेणी चुनें या नई लिखें।', 'Choose a category or type a new one.'],
+  saveExpense: ['ख़र्च सेव करें', 'Save Expense'],
+  expenseSaved: ['ख़र्च दर्ज हो गया।', 'Expense recorded.'],
+  expensesList: ['ख़र्च', 'Expenses'],
+  noExpenses: ['अभी कोई ख़र्च दर्ज नहीं है।', 'No expenses recorded yet.'],
+  addTransfer: ['होल्डर से होल्डर ट्रांसफ़र', 'Holder-to-Holder Transfer'],
+  trfNo: ['ट्रांसफ़र नंबर', 'Transfer No'],
+  trfFrom: ['किससे', 'From'],
+  trfTo: ['किसे', 'To'],
+  saveTransfer: ['ट्रांसफ़र सेव करें', 'Save Transfer'],
+  transferSaved: ['ट्रांसफ़र दर्ज हो गया।', 'Transfer recorded.'],
+  transfersList: ['ट्रांसफ़र', 'Transfers'],
+  noTransfers: ['अभी कोई ट्रांसफ़र दर्ज नहीं है।', 'No transfers recorded yet.'],
+  categoriesHeading: ['ख़र्च की श्रेणियाँ', 'Expense Categories'],
+  addCategory: ['श्रेणी जोड़ें', 'Add Category'],
+  categoryDuplicate: ['यह श्रेणी पहले से है।', 'This category already exists.'],
+  rulePaymentsTitle: ['पेमेंट', 'Payments'],
+  rulePayments: ['पार्टी से पेमेंट आने पर पार्टी, रकम, तरीका (कैश, UPI या बैंक), किसके पास आई और तारीख दर्ज होती है। \"किसके पास\" कोई भी नाम हो सकता है, बैंक का या इंसान का; नया नाम लिखते ही होल्डर बन जाता है। पेमेंट लेजर बैलेंस से घटती है। पेमेंट हटती नहीं, कारण के साथ रद्द होती है और उसका नंबर दोबारा नहीं मिलता।', 'When a client pays, the client, amount, mode (cash, UPI or bank), who holds it and the date are recorded. The holder can be any name, a bank or a person; typing a new name creates the holder. A payment reduces the ledger balance. Payments are never deleted; they are cancelled with a reason and the number is never reused.'],
+  ruleExpensesTitle: ['ख़र्च, ट्रांसफ़र और होल्डर', 'Expenses, Transfers and Holders'],
+  ruleExpenses: ['जिसके पास पैसा है वही होल्डर ख़र्च दर्ज करता है: रकम, किसे दिया, श्रेणी और तारीख। होल्डर का बैलेंस = आई पेमेंट − ख़र्च − आगे दी + मिली, और माइनस भी दिख सकता है। ट्रांसफ़र एक होल्डर से दूसरे को पैसा देता है और दोनों का बैलेंस बदलता है। ख़र्च और ट्रांसफ़र हटते नहीं, कारण के साथ रद्द होते हैं और उनके नंबर दोबारा नहीं मिलते। श्रेणियाँ एडमिन बदल सकता है। वेतन अलग रहता है।', 'The holder who has the money records expenses: amount, paid to, category and date. A holder’s balance = payments received − expenses − sent + received in, and it can show negative. A transfer moves money from one holder to another and changes both balances. Expenses and transfers are never deleted; they are cancelled with a reason and their numbers are never reused. Admins can change the categories. Salaries stay separate.'],
   ruleResetTitle: ['ऐप रीसेट', 'App Reset'],
-  ruleReset: ['सेटिंग्स में एडमिन डेमो के बाद ऐप रीसेट करके सारा काम का डेटा हटा सकता है और नंबर फिर 1 से शुरू होते हैं। इसके लिए RESET टाइप करना पड़ता है और हटाने से पहले Excel कॉपी बैकअप में रखी जाती है। यूज़र, अनुमतियाँ और फ़ाइल-लेबल बने रहते हैं। ऐप के बनाए ख़ाली NAS फ़ोल्डर हटते हैं, फाइलों वाले बचे रहते हैं। हटाने का बटन हमेशा के लिए हटाया जा सकता है, और हटाने के बाद रीसेट बटन ऐप में नहीं रहता।', 'In Settings an admin can reset the app after a demo to remove all work data and restart numbering at 1. This needs typing RESET, and an Excel copy is saved to the backup folder first. Users, permissions and file labels are kept. Empty NAS folders created by the app are removed; folders with files remain. The button can be removed permanently, after which reset no longer exists in the app.'],
+  ruleReset: ['सेटिंग्स में एडमिन डेमो के बाद ऐप रीसेट करके सारा काम का डेटा, पेमेंट, ख़र्च, ट्रांसफ़र और होल्डर समेत, हटा सकता है और नंबर फिर 1 से शुरू होते हैं। इसके लिए RESET टाइप करना पड़ता है और हटाने से पहले Excel कॉपी बैकअप में रखी जाती है। यूज़र, अनुमतियाँ और फ़ाइल-लेबल बने रहते हैं। ऐप के बनाए ख़ाली NAS फ़ोल्डर हटते हैं, फाइलों वाले बचे रहते हैं। हटाने का बटन हमेशा के लिए हटाया जा सकता है, और हटाने के बाद रीसेट बटन ऐप में नहीं रहता।', 'In Settings an admin can reset the app after a demo to remove all work data, including payments, expenses, transfers and holders, and restart numbering at 1. This needs typing RESET, and an Excel copy is saved to the backup folder first. Users, permissions and file labels are kept. Empty NAS folders created by the app are removed; folders with files remain. The button can be removed permanently, after which reset no longer exists in the app.'],
 };
 
 </script>
@@ -1108,6 +1186,7 @@ window.printCareWords = {
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
     showCancelled: true, reset: null, resetError: '', nasSeen: new Set(), madeSent: new Set(), goneAsked: new Set(),
+    money: null, moneyError: '', payClient: '', payMode: '', payHolder: '', payShowCancelled: true, expHolder: '', expCategory: '', expShowCancelled: true, catDraft: null,
     search: '', expanded: null, editing: null, nas: new Map(), nasOnline: false, offline: false, busy: false, loading: true,
   };
   const root = 'PRINT CARE APP';
@@ -1117,12 +1196,12 @@ window.printCareWords = {
   const savedLogo = storage.get('pc_brand_v3');
   let selectedLogo = logoOptions.includes(savedLogo) ? savedLogo : logoOptions[0];
   const logoPath = logo => imagePath('print-care-' + logo + (logo === 'official' ? '.png' : '.svg'));
-  const sections = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'ledger'];
-  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'taraFiles', 'locations', 'settings', 'appRules'];
+  const sections = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'ledger', 'payments', 'expenses'];
+  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles', 'locations', 'settings', 'appRules'];
   const sectionImages = { jobRegister: 'job-register', orderBooking: 'order-booking', billing: 'billing', ledger: 'ledger' };
   const ruleKeys = ['ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
     'ruleBooking', 'ruleBack', 'ruleStaffPages', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleTaraFiles',
-    'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
+    'rulePayments', 'ruleExpenses', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
   const pageIcons = {
     home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
     jobRegister: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h4"/>',
@@ -1132,6 +1211,8 @@ window.printCareWords = {
     readyStock: '<path d="M3 7h18v14H3zM3 7l3-4h12l3 4M8 13l3 3 5-5"/>',
     deliveries: '<path d="M3 6h11v12H3zm11 4h4l3 4v4h-7"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/>',
     taraFiles: '<path d="M3 7h7l2 2h9v11H3zM3 7V5h8l2 2h7"/>',
+    payments: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M7 3l4 3M17 3l-4 3"/>',
+    expenses: '<path d="M12 3v11m0 0-4-4m4 4 4-4M5 19h14M7 16v3m10-3v3"/>',
     locations: '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
     settings: '<path d="m10 3-.8 2.5-2 .9-2.4-.8-2 3.5 1.6 1.8v2.2L2.8 15l2 3.5 2.4-.8 2 .9L10 21h4l.8-2.4 2-.9 2.4.8 2-3.5-1.6-1.9v-2.2l1.6-1.8-2-3.5-2.4.8-2-.9L14 3z"/><circle cx="12" cy="12" r="3"/>',
     appRules: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 9 1.5 1.5L11 8m2 2h4m-10 5 1.5 1.5L11 14m2 2h4"/>',
@@ -1148,12 +1229,16 @@ window.printCareWords = {
   const quantity = value => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 }).format(value);
   const nameText = value => '<span translate="no">' + h(value) + '</span>';
   const isAdmin = () => state.user?.role === 'admin';
-  const staffPages = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'taraFiles'];
+  const staffPages = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles'];
+  const permissionPages = [...staffPages, 'users'];
+  const navTabs = () => state.tabs.filter(page => staffPages.includes(page));
   const hasPage = page => isAdmin() || state.tabs.includes(page);
   const taraAccess = () => hasPage('taraFiles');
   const moneyAccess = () => state.ledger?.money ?? ['orderBooking', 'billing', 'deliveries', 'ledger'].some(hasPage);
-  const locationsAccess = () => isAdmin() || hasPage('ledger') || hasPage('billing');
-  const visiblePages = () => isAdmin() ? pages : [...(state.tabs.length >= 2 ? ['home'] : []), ...state.tabs.filter(page => staffPages.includes(page)), ...(locationsAccess() ? ['locations'] : []), 'settings'];
+  const exportAccess = () => isAdmin() || hasPage('ledger') || hasPage('billing');
+  const locationsAccess = () => exportAccess() || hasPage('jobRegister');
+  const canUsers = () => isAdmin() || hasPage('users');
+  const visiblePages = () => isAdmin() ? pages : [...(navTabs().length >= 2 ? ['home'] : []), ...navTabs(), ...(locationsAccess() ? ['locations'] : []), 'settings'];
   const readyMaxRatio = 2;
   const ledgerAccess = () => ['jobRegister', 'orderBooking', 'billing', 'deliveries', 'ledger'].some(hasPage);
   const button = (key, action, cls = '', extra = '') => '<button type="button" class="btn ' + cls + '" data-action="' + action + '" ' + extra + '>' + w(key) + '</button>';
@@ -1240,22 +1325,23 @@ window.printCareWords = {
 
   function ledgerRows() {
     const matches = clientsMatching();
-    if (!matches.length) return '<tr><td colspan="7">' + w(state.search ? 'noMatches' : 'noRows') + '</td></tr>';
+    if (!matches.length) return '<tr><td colspan="8">' + w(state.search ? 'noMatches' : 'noRows') + '</td></tr>';
     return matches.map(({ row, index }) => {
       const items = related(state.ledger.items, row.name);
       const orders = related(state.ledger.orders, row.name);
       const expanded = state.expanded?.name === row.name ? state.expanded.kind : '';
       const attr = 'data-row="' + index + '"';
-      const total = (row.bal ?? 0) + (row.billed ?? 0);
-      const hasBalance = row.bal != null || (row.billed ?? 0) !== 0;
+      const total = (row.bal ?? 0) + (row.billed ?? 0) - (row.paid ?? 0);
+      const hasBalance = row.bal != null || (row.billed ?? 0) !== 0 || (row.paid ?? 0) !== 0;
       const pending = row.pend > 0 || activeOrders(orders).some(order => order.pending > 0);
       return '<tr class="client-row"><td class="client-title"><span class="client-name" translate="no">' + h(row.name) + '</span>' + (row.src === 'NEW' ? '<span class="tag">' + w('new') + '</span>' : '') + '</td><td class="opening" data-label="' + w('opening') + '">' + openingMarkup(row, index) +
-        '</td><td data-label="' + w('deliveredBills') + '">' + h(money(row.billed ?? 0)) + '</td><td data-label="' + w('balance') + '"><div class="balance-details"><strong class="money">' + h(hasBalance ? money(total) : dash) + '</strong>' +
-        (hasBalance ? '<small>' + w('breakdown', { a: money(row.bal), b: money(row.billed ?? 0) }) + '</small>' : '') +
+        '</td><td data-label="' + w('deliveredBills') + '">' + h(money(row.billed ?? 0)) + '</td><td data-label="' + w('paidIn') + '">' + h(money(row.paid ?? 0)) + '</td><td data-label="' + w('balance') + '"><div class="balance-details"><strong class="money">' + h(hasBalance ? money(total) : dash) + '</strong>' +
+        (hasBalance ? '<small>' + w('breakdownPaid', { a: money(row.bal), b: money(row.billed ?? 0), c: money(row.paid ?? 0) }) + '</small>' : '') +
+        (hasBalance && total < 0 ? '<span class="tag done">' + w('advance') + '</span>' : '') +
         (pending ? '<span class="tag warn">' + h(money(row.pend)) + ' · ' + w('pending') + '</span>' : activeOrders(orders).length ? '<span class="tag">' + w('allDone') + '</span>' : '') +
-        '</div></td><td data-label="' + w('pending') + '">' + h(money(row.pend ?? 0)) + '</td><td>' + nasButton(row.name, null, index) + '</td><td class="row-controls"><div class="row">' + disclosure('items', items.length, expanded, attr) + disclosure('orders', orders.length, expanded, attr) + button('removeClient', 'remove-client', 'danger outline compact', attr) +
+        '</div></td><td data-label="' + w('pending') + '">' + h(money(row.pend ?? 0)) + '</td><td>' + nasButton(row.name, null, index) + '</td><td class="row-controls"><div class="row">' + disclosure('items', items.length, expanded, attr) + disclosure('orders', orders.length, expanded, attr) + (hasPage('payments') ? button('viewPayments', 'client-payments', 'outline compact', attr) : '') + button('removeClient', 'remove-client', 'danger outline compact', attr) +
         '</div></td></tr>' +
-        (expanded ? '<tr class="detail-row"><td colspan="7">' + orderPanel(items, orders, index) + '</td></tr>' : '');
+        (expanded ? '<tr class="detail-row"><td colspan="8">' + orderPanel(items, orders, index) + '</td></tr>' : '');
     }).join('');
   }
 
@@ -1528,7 +1614,7 @@ window.printCareWords = {
         }
         if (!result) result = await api('apiItemFiles', token, code);
         if (!result.ok) throw new Error(t('genericError'));
-        if (isAdmin() && state.fileLabels === null && state.openFiles.has(code)) {
+        if ((isAdmin() || hasPage('jobRegister')) && state.fileLabels === null && state.openFiles.has(code)) {
           try { await readFileLabels(); } catch (error) { warning ||= message(error); }
         }
         if (token !== state.token) return;
@@ -1730,7 +1816,8 @@ window.printCareWords = {
   }
 
   const viewKeys = ['page', 'auth', 'bookingClient', 'registerClient', 'billDraft', 'billNo', 'expanded',
-    'editing', 'permissionUser', 'deliveryExpanded', 'deliveryFilter', 'deliveryClient', 'deliverySearch', 'taraClient', 'taraSearch', 'search', 'nasRel', 'showCancelled'];
+    'editing', 'permissionUser', 'deliveryExpanded', 'deliveryFilter', 'deliveryClient', 'deliverySearch', 'taraClient', 'taraSearch', 'search', 'nasRel', 'showCancelled',
+    'payClient', 'payMode', 'payHolder', 'payShowCancelled', 'expHolder', 'expCategory', 'expShowCancelled'];
   const formsBaseline = new WeakMap();
   const historySession = Date.now().toString(36) + Math.random().toString(36).slice(2);
   let historyEpoch = 0;
@@ -1957,6 +2044,8 @@ window.printCareWords = {
     if (state.page === 'appRules') return rulesScreen();
     if (state.page === 'taraFiles') return taraScreen();
     if (state.page === 'locations' && locationsAccess()) return locationsScreen();
+    if (state.page === 'payments' && hasPage('payments')) return paymentsScreen();
+    if (state.page === 'expenses' && hasPage('expenses')) return expensesScreen();
     if (state.page === 'readyStock') return '<main class="content section-page theme-readyStock">' + sectionHeading('readyStock') + readyScreen() + '</main>';
     if (!state.ledger) return '<main class="content"><h1>' + w(state.page) + '</h1>' + button('retry', 'refresh', 'outline') + '</main>';
     if (state.page === 'deliveries') return deliveriesScreen();
@@ -1967,9 +2056,9 @@ window.printCareWords = {
 
   function settingsScreen() {
     return '<main class="content section-page theme-settings">' + sectionHeading('settings') +
-      accountSettings() + (isAdmin() ? adminSettings() + '<section class="panel module-panel" data-label-settings>' + labelSettings() + '</section>' +
+      accountSettings() + (canUsers() ? adminSettings() : '') + (isAdmin() ? '<section class="panel module-panel" data-label-settings>' + labelSettings() + '</section>' +
         '<section class="panel module-panel stack" data-reset-settings' + (resetSettings() ? '' : ' hidden') + '>' + resetSettings() + '</section>' : '') +
-      (!isAdmin() && state.tabs.length === 1 && hasPage('jobRegister') ? '' :
+      (!isAdmin() && navTabs().length === 1 && hasPage('jobRegister') ? '' :
         '<details class="panel module-panel settings-logo-options"><summary>' + w('logoChoices') + '</summary>' + logoChoices() + '</details>') + '</main>';
   }
 
@@ -2057,7 +2146,7 @@ window.printCareWords = {
     const start = '<section class="panel module-panel"><h2>' + w('userPanel') + '</h2>';
     if (state.adminOverviewError) return start + '<p role="alert">' + h(state.adminOverviewError) + '</p><div>' + button('retry', 'load-users', 'outline') + '</div></section>';
     if (!state.adminOverview) return start + '<p role="status">' + w('loading') + '</p></section>';
-    return start + '<div class="scroll"><table class="users-table">' + tableHead(['accountName', 'user', 'userMobile', 'accountRole', 'userStatus', 'userLastLogin', 'userActions', 'userPages']) +
+    return start + '<div class="scroll"><table class="users-table">' + tableHead(['accountName', 'user', 'userMobile', 'accountRole', 'userStatus', 'userLastLogin', 'userActions', ...(isAdmin() ? ['userPages'] : [])]) +
       '<tbody>' + state.adminOverview.users.map(user => {
       const actions = user.role === 'admin' || user.username === state.user.username ? dash : '<div class="row">' +
         button('resetUserPassword', 'reset-user', 'outline compact', 'data-username="' + h(user.username) + '"') +
@@ -2065,11 +2154,11 @@ window.printCareWords = {
       const invite = user.status === 'invited' && user.inviteLink ? '<div class="user-invite"><output>' + h(user.inviteLink) + '</output>' +
         '<div class="row">' + button('copyInvite', 'copy-invite', 'outline compact', 'data-username="' + h(user.username) + '"') + '<small>' + w('inviteSevenDays') + '</small></div></div>' : '';
       return '<tr><td>' + nameText(user.name) + '</td><td>' + h(user.username) + '</td><td>' + h(user.mobile || dash) + '</td><td>' +
-        w(user.role === 'admin' ? 'dashboardAdmin' : 'dashboardStaff') + '</td><td>' + w('userStatus-' + user.status) + invite + '</td><td>' + h(user.lastLogin || dash) + '</td><td>' + actions + '</td><td>' + (user.role === 'admin' ? '' : state.permissionUser !== user.username ?
+        w(user.role === 'admin' ? 'dashboardAdmin' : 'dashboardStaff') + '</td><td>' + w('userStatus-' + user.status) + invite + '</td><td>' + h(user.lastLogin || dash) + '</td><td>' + actions + '</td>' + (!isAdmin() ? '' : '<td>' + (user.role === 'admin' ? '' : state.permissionUser !== user.username ?
         button('userPages', 'user-pages-view', 'outline compact', 'data-username="' + h(user.username) + '"') :
         '<form class="user-page-form" data-form="user-pages" data-username="' + h(user.username) + '">' +
-        staffPages.map(page => '<label><input type="checkbox" name="pages" value="' + page + '"' +
-          (user.pages?.includes(page) ? ' checked' : '') + '> ' + w(page) + '</label>').join('') + submit('save', 'outline compact') + '</form>') + '</td></tr>';
+        permissionPages.map(page => '<label><input type="checkbox" name="pages" value="' + page + '"' +
+          (user.pages?.includes(page) ? ' checked' : '') + '> ' + w(page === 'users' ? 'usersPermission' : page) + '</label>').join('') + submit('save', 'outline compact') + '</form>') + '</td>') + '</tr>';
     }).join('') + '</tbody></table></div>' +
       '<form class="grid-form" data-form="new-user"><h3 class="wide">' + w('newUser') + '</h3>' + field('accountName', 'name', 'required data-title-case') +
       field('user', 'username', 'required minlength="3" maxlength="60" pattern="[a-z0-9._@\\-]{3,60}" autocomplete="off" aria-describedby="new-user-username-help"') +
@@ -2302,17 +2391,226 @@ window.printCareWords = {
     if (input.name !== 'total') fieldFor('total').value = (qty * Number(fieldFor('rate').value)).toFixed(2);
   }
 
+  const hasMoneyPage = () => hasPage('payments') || hasPage('expenses');
+  const isCancelledRecord = record => String(record?.status || '').toLowerCase().startsWith('cancel');
+  const modeKey = mode => ['cash', 'upi', 'bank'].includes(String(mode || '').toLowerCase()) ? String(mode).toLowerCase() : '';
+  const modeText = mode => modeKey(mode) ? w('payMode-' + modeKey(mode)) : h(mode || dash);
+  const categoryName = entry => String(typeof entry === 'string' ? entry : entry?.name || '');
+  const categoryNames = data => (data?.categories || []).map(categoryName).filter(Boolean);
+  const moneyNewest = list => [...list].sort((a, b) => String(b.no).localeCompare(String(a.no)));
+  const sortedNames = list => [...new Set(list.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en'));
+
+  function holderValue(raw) {
+    const value = String(raw || '').replace(/\s+/g, ' ').trim();
+    const known = (state.money?.holderNames || []).find(name => name.toLowerCase() === value.toLowerCase());
+    return known || titleCase(value);
+  }
+
+  function categoryValue(raw) {
+    const value = String(raw || '').replace(/\s+/g, ' ').trim();
+    const known = categoryNames(state.money).find(name => name.toLowerCase() === value.toLowerCase());
+    return known || titleCase(value);
+  }
+
+  async function refreshMoney() {
+    if (!hasMoneyPage()) return;
+    const token = state.token;
+    state.moneyError = '';
+    try {
+      const data = await api('apiMoney', token);
+      if (token !== state.token) return;
+      if (!data.ok) throw new Error(t('genericError'));
+      state.money = data;
+      state.catDraft = categoryNames(data);
+    } catch (error) {
+      if (message(error).includes('SESSION_EXPIRED')) throw error;
+      if (token === state.token) { state.money = null; state.moneyError = message(error); }
+    }
+  }
+
+  async function openMoneyPage() {
+    await refreshMoney();
+    if (['payments', 'expenses'].includes(state.page)) render();
+  }
+
+  async function refreshLedgerSoft() {
+    if (!ledgerAccess()) return;
+    try { await refreshLedger(); }
+    catch (error) { if (message(error).includes('SESSION_EXPIRED')) throw error; }
+  }
+
+  function moneyGate(build) {
+    if (state.moneyError) return '<section class="panel module-panel"><p role="alert">' + h(state.moneyError) + '</p><div>' + button('retry', 'load-money', 'outline') + '</div></section>';
+    if (!state.money) return '<section class="panel module-panel"><p role="status">' + w('loading') + '</p></section>';
+    return build(state.money);
+  }
+
+  function holderList() {
+    return '<datalist id="holder-names">' + (state.money.holderNames || []).map(name => '<option value="' + h(name) + '"></option>').join('') + '</datalist>';
+  }
+
+  function holderField(key, name, value = '') {
+    return '<label>' + w(key) + '<input name="' + name + '" required data-holder list="holder-names" autocomplete="off" maxlength="60" value="' + h(value) + '"></label>';
+  }
+
+  function dateField(key = 'payDate') {
+    return '<label>' + w(key) + '<input name="date" type="date" required value="' + deliveryToday() + '" max="' + deliveryToday() + '"></label>';
+  }
+
+  function ownHolder() {
+    if (isAdmin() || hasPage('payments')) return '';
+    return String(state.money?.ownHolder || state.user?.name || state.user?.username || '');
+  }
+
+  function recordBadge(record) {
+    if (!isCancelledRecord(record)) return '';
+    return '<br><span class="tag cancelled">' + w('cancelled') + '</span><br><small class="muted">' +
+      w('cancelledMeta', { reason: record.cancelReason || dash, date: record.cancelledOn ? dateText(record.cancelledOn) : dash, by: record.cancelledBy || dash }) + '</small>';
+  }
+
+  function recordActions(record, kind) {
+    if (isCancelledRecord(record)) return dash;
+    return button('cancelRecord', 'cancel-' + kind, 'outline compact danger', 'data-no="' + h(record.no) + '"');
+  }
+
+  function showCancelledBox(attribute, checked) {
+    return '<label class="check-inline"><input type="checkbox" ' + attribute + (checked ? ' checked' : '') + '> ' + w('showCancelledRecords') + '</label>';
+  }
+
+  function paymentForm(data) {
+    const clients = sortedNames(data.clients || []);
+    return '<form class="grid-form" data-form="payment-add"><label>' + w('client') + '<select name="client" required><option value="">' + w('choose') + '</option>' +
+      clients.map(name => '<option value="' + h(name) + '"' + (name === state.payClient ? ' selected' : '') + '>' + h(name) + '</option>').join('') + '</select></label>' +
+      field('payAmount', 'amount', 'required ' + decimal(2)) +
+      selectField('payMode', 'mode', ['cash', 'upi', 'bank'].map(key => [key, t('payMode-' + key)]), true, true) +
+      holderField('payHolder', 'holder') + dateField('payDate') +
+      field('payNote', 'note', 'data-title-case maxlength="200"') + field('payBills', 'bills', 'maxlength="120"') +
+      '<small class="wide muted">' + w('holderHint') + '</small><div class="wide">' + submit('savePayment') + '</div></form>';
+  }
+
+  function paymentRows() {
+    const all = state.money.payments || [];
+    const list = moneyNewest(all).filter(entry => (!state.payClient || entry.client === state.payClient) &&
+      (!state.payMode || modeKey(entry.mode) === state.payMode) && (!state.payHolder || entry.holder === state.payHolder) &&
+      (state.payShowCancelled || !isCancelledRecord(entry)));
+    if (!list.length) return '<tr><td colspan="8">' + w(all.length ? 'moneyNoMatches' : 'noPayments') + '</td></tr>';
+    return list.map(entry => '<tr' + (isCancelledRecord(entry) ? ' class="order-cancelled"' : '') + '><td><strong>' + nameText(entry.no) + '</strong>' + recordBadge(entry) + '</td><td>' + h(dateText(entry.date)) +
+      '</td><td>' + nameText(entry.client) + '</td><td class="money">' + h(money(entry.amount)) + '</td><td>' + modeText(entry.mode) + '</td><td>' + nameText(entry.holder) + '</td><td>' +
+      h([entry.note, entry.bills ? t('payBills') + ': ' + entry.bills : ''].filter(Boolean).join(' · ') || dash) + '</td><td>' + recordActions(entry, 'payment') + '</td></tr>').join('');
+  }
+
+  function paymentsScreen() {
+    const data = state.money;
+    const clients = data ? sortedNames([...(data.clients || []), ...(data.payments || []).map(entry => entry.client)]) : [];
+    const holders = data ? sortedNames([...(data.holderNames || []), ...(data.payments || []).map(entry => entry.holder)]) : [];
+    const controls = data ? '<label>' + w('client') + '<select data-pay-client><option value="">' + w('deliveryAllClients') + '</option>' + clients.map(name =>
+        '<option value="' + h(name) + '"' + (name === state.payClient ? ' selected' : '') + '>' + h(name) + '</option>').join('') + '</select></label>' +
+      '<label>' + w('payMode') + '<select data-pay-mode><option value="">' + w('allModes') + '</option>' + ['cash', 'upi', 'bank'].map(key =>
+        '<option value="' + key + '"' + (state.payMode === key ? ' selected' : '') + '>' + w('payMode-' + key) + '</option>').join('') + '</select></label>' +
+      '<label>' + w('payHolder') + '<select data-pay-holder><option value="">' + w('allHolders') + '</option>' + holders.map(name =>
+        '<option value="' + h(name) + '"' + (name === state.payHolder ? ' selected' : '') + '>' + h(name) + '</option>').join('') + '</select></label>' +
+      showCancelledBox('data-pay-cancelled', state.payShowCancelled) : '';
+    return '<main class="content section-page theme-payments">' + sectionHeading('payments', controls ? '<div class="delivery-toolbar"><div class="delivery-filters">' + controls + '</div></div>' : '') +
+      '<div class="stack" data-money-body>' + moneyGate(info => holderList() + '<section class="panel module-panel stack"><h2>' + w('addPayment') + '</h2>' + paymentForm(info) + '</section>' +
+        '<section class="panel module-panel"><div class="scroll"><table class="payments">' + tableHead(['payNo', 'payDate', 'client', 'payAmount', 'payMode', 'payHolder', 'payNote', 'userActions']) +
+        '<tbody data-pay-rows>' + paymentRows() + '</tbody></table></div></section>') + '</div></main>';
+  }
+
+  function holderCards(data) {
+    const list = data.holders || [];
+    if (!list.length) return '<p class="muted">' + w('noHolders') + '</p>';
+    return '<div class="holder-grid">' + list.map(holder => '<button type="button" class="holder-card' + (holder.balance < 0 ? ' negative' : '') + '" data-action="pick-holder" data-pick-holder data-holder="' + h(holder.name) + '" aria-pressed="' + (state.expHolder === holder.name) + '">' +
+      '<strong translate="no">' + h(holder.name) + '</strong><span class="money">' + h(money(holder.balance)) + '</span><small>' +
+      w('holderBreak', { received: money(holder.received), spent: money(holder.spent), out: money(holder.out), inn: money(holder.in) }) + '</small></button>').join('') + '</div>';
+  }
+
+  function expenseForm(data) {
+    return '<form class="grid-form" data-form="expense-add">' + holderField('expHolder', 'holder', ownHolder()) + field('payAmount', 'amount', 'required ' + decimal(2)) +
+      field('expPaidTo', 'paidTo', 'data-title-case maxlength="80"') +
+      '<label>' + w('expCategory') + '<input name="category" required data-category list="category-names" autocomplete="off" maxlength="60"></label>' +
+      '<datalist id="category-names">' + categoryNames(data).map(name => '<option value="' + h(name) + '"></option>').join('') + '</datalist>' +
+      dateField('payDate') + field('payNote', 'note', 'data-title-case maxlength="200"') +
+      '<small class="wide muted">' + w('categoryHint') + '</small><div class="wide">' + submit('saveExpense') + '</div></form>';
+  }
+
+  function transferForm() {
+    return '<form class="grid-form" data-form="transfer-add">' + holderField('trfFrom', 'from', ownHolder()) + holderField('trfTo', 'to') + field('payAmount', 'amount', 'required ' + decimal(2)) +
+      dateField('payDate') + field('payNote', 'note', 'data-title-case maxlength="200"') + '<div class="wide">' + submit('saveTransfer') + '</div></form>';
+  }
+
+  function expenseRows() {
+    const all = state.money.expenses || [];
+    const list = moneyNewest(all).filter(entry => (!state.expHolder || entry.holder === state.expHolder) && (!state.expCategory || entry.category === state.expCategory) &&
+      (state.expShowCancelled || !isCancelledRecord(entry)));
+    if (!list.length) return '<tr><td colspan="8">' + w(all.length ? 'moneyNoMatches' : 'noExpenses') + '</td></tr>';
+    return list.map(entry => '<tr' + (isCancelledRecord(entry) ? ' class="order-cancelled"' : '') + '><td><strong>' + nameText(entry.no) + '</strong>' + recordBadge(entry) + '</td><td>' + h(dateText(entry.date)) +
+      '</td><td>' + nameText(entry.holder) + '</td><td>' + nameText(entry.paidTo || dash) + '</td><td>' + h(entry.category || dash) + '</td><td class="money">' + h(money(entry.amount)) + '</td><td>' +
+      h(entry.note || dash) + '</td><td>' + recordActions(entry, 'expense') + '</td></tr>').join('');
+  }
+
+  function transferRows() {
+    const all = state.money.transfers || [];
+    const list = moneyNewest(all).filter(entry => (!state.expHolder || entry.from === state.expHolder || entry.to === state.expHolder) && (state.expShowCancelled || !isCancelledRecord(entry)));
+    if (!list.length) return '<tr><td colspan="7">' + w(all.length ? 'moneyNoMatches' : 'noTransfers') + '</td></tr>';
+    return list.map(entry => '<tr' + (isCancelledRecord(entry) ? ' class="order-cancelled"' : '') + '><td><strong>' + nameText(entry.no) + '</strong>' + recordBadge(entry) + '</td><td>' + h(dateText(entry.date)) +
+      '</td><td>' + nameText(entry.from) + '</td><td>' + nameText(entry.to) + '</td><td class="money">' + h(money(entry.amount)) + '</td><td>' + h(entry.note || dash) + '</td><td>' + recordActions(entry, 'transfer') + '</td></tr>').join('');
+  }
+
+  function categoryPanel() {
+    if (!isAdmin() || !state.catDraft) return '';
+    return '<h2>' + w('categoriesHeading') + '</h2><ul class="file-label-list">' + state.catDraft.map((name, index) => '<li class="row spread"><span>' + h(name) + '</span>' +
+      button('remove', 'remove-category', 'outline compact', 'data-index="' + index + '"') + '</li>').join('') + '</ul>' +
+      '<form class="row file-label-form" data-form="add-category">' + field('expCategory', 'category', 'required maxlength="60"') + submit('addCategory', 'outline') + '</form><div>' + button('save', 'save-categories', 'primary') + '</div>';
+  }
+
+  function paintCategories() {
+    const panel = app.querySelector('[data-category-panel]');
+    if (panel) panel.innerHTML = categoryPanel();
+  }
+
+  function expensesScreen() {
+    const data = state.money;
+    const holders = data ? sortedNames([...(data.holderNames || []), ...(data.holders || []).map(holder => holder.name)]) : [];
+    const categories = data ? sortedNames([...categoryNames(data), ...(data.expenses || []).map(entry => entry.category)]) : [];
+    const controls = data ? '<label>' + w('holderLabel') + '<select data-exp-holder><option value="">' + w('allHolders') + '</option>' + holders.map(name =>
+        '<option value="' + h(name) + '"' + (name === state.expHolder ? ' selected' : '') + '>' + h(name) + '</option>').join('') + '</select></label>' +
+      '<label>' + w('expCategory') + '<select data-exp-category><option value="">' + w('allCategories') + '</option>' + categories.map(name =>
+        '<option value="' + h(name) + '"' + (name === state.expCategory ? ' selected' : '') + '>' + h(name) + '</option>').join('') + '</select></label>' +
+      showCancelledBox('data-exp-cancelled', state.expShowCancelled) : '';
+    return '<main class="content section-page theme-expenses">' + sectionHeading('expenses', controls ? '<div class="delivery-toolbar"><div class="delivery-filters">' + controls + '</div></div>' : '') +
+      '<div class="stack" data-money-body>' + moneyGate(info => holderList() + '<section class="panel module-panel stack"><h2>' + w('holdersHeading') + '</h2>' + holderCards(info) + '</section>' +
+        '<section class="panel module-panel stack"><h2>' + w('addExpense') + '</h2>' + expenseForm(info) + '</section>' +
+        '<section class="panel module-panel"><h2>' + w('expensesList') + '</h2><div class="scroll"><table class="expenses">' + tableHead(['expNo', 'payDate', 'expHolder', 'expPaidTo', 'expCategory', 'payAmount', 'payNote', 'userActions']) +
+        '<tbody data-exp-rows>' + expenseRows() + '</tbody></table></div></section>' +
+        '<section class="panel module-panel stack"><h2>' + w('addTransfer') + '</h2>' + transferForm() + '</section>' +
+        '<section class="panel module-panel"><h2>' + w('transfersList') + '</h2><div class="scroll"><table class="transfers">' + tableHead(['trfNo', 'payDate', 'trfFrom', 'trfTo', 'payAmount', 'payNote', 'userActions']) +
+        '<tbody data-trf-rows>' + transferRows() + '</tbody></table></div></section>' +
+        (isAdmin() ? '<section class="panel module-panel stack" data-category-panel>' + categoryPanel() + '</section>' : '')) + '</div></main>';
+  }
+
+  function paintMoneyRows() {
+    const pay = app.querySelector('[data-pay-rows]');
+    if (pay) pay.innerHTML = paymentRows();
+    const exp = app.querySelector('[data-exp-rows]');
+    if (exp) exp.innerHTML = expenseRows();
+    const transfers = app.querySelector('[data-trf-rows]');
+    if (transfers) transfers.innerHTML = transferRows();
+    app.querySelectorAll('[data-pick-holder]').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.holder === state.expHolder)));
+    const select = app.querySelector('[data-exp-holder]');
+    if (select) select.value = state.expHolder;
+  }
+
   function ledgerScreen() {
     if (!state.ledger) return '<main class="content"><h1>' + w('ledger') + '</h1><div>' + button('retry', 'refresh', 'outline') + '</div></main>';
     const { rows } = state.ledger;
     const set = rows.filter(row => row.bal != null).length;
-    const total = rows.reduce((sum, row) => sum + (row.bal ?? 0) + (row.billed ?? 0), 0);
+    const total = rows.reduce((sum, row) => sum + (row.bal ?? 0) + (row.billed ?? 0) - (row.paid ?? 0), 0);
     const pending = rows.reduce((sum, row) => sum + (row.pend ?? 0), 0);
     return '<main class="content section-page theme-ledger" aria-label="' + w('ledger') + '">' +
       '<div class="summary ledger-toolbar">' + backButton() + metric('balance', money(total)) + metric('pending', money(pending)) + metric('clients', quantity(rows.length), '<small>' + w('openingFilled', { a: set, b: rows.length }) + '</small>') +
       '<label class="ledger-search">' + w('search') + '<input class="search" type="search" data-search placeholder="' + w('search') + '" value="' + h(state.search) + '"></label></div>' +
       '<div class="banner" data-nas-warning role="status" ' + (state.offline ? '' : 'hidden') + '>' + w('offline') + '</div><section class="panel" aria-label="' + w('clients') + '"><div class="scroll"><table class="ledger">' +
-      tableHead(['client', 'opening', 'deliveredBills', 'balance', 'pending', 'folder', 'work']) + '<tbody id="ledger-rows">' + ledgerRows() + '</tbody></table></div><form class="add-client row" data-form="client">' +
+      tableHead(['client', 'opening', 'deliveredBills', 'paidIn', 'balance', 'pending', 'folder', 'work']) + '<tbody id="ledger-rows">' + ledgerRows() + '</tbody></table></div><form class="add-client row" data-form="client">' +
       '<div class="combo"><label>' + w('clientName') + '<input name="client" required data-title-case role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="client-options" autocomplete="off"></label><div class="options" id="client-options" role="listbox" hidden></div></div>' + submit('addClient') + '</form></section></main>';
   }
 
@@ -2458,6 +2756,7 @@ window.printCareWords = {
     const loc = state.locations;
     if (!loc) return '<section class="panel module-panel"><p role="status">' + w('loading') + '</p></section>';
     const exp = loc.export || {};
+    const nasOnly = loc.restricted === true || !exportAccess();
     const excel = '<section class="panel module-panel stack"><h2>' + w('locExcel') + '</h2><p>' + w('locExcelNote') + '</p><div class="row">' +
       '<button type="button" class="btn primary" data-action="export-xlsx"' + (state.exporting ? ' disabled' : '') + '>' + w(state.exporting ? 'exporting' : 'exportDownload') + '</button>' +
       (safeUrl(exp.url) ? '<a class="btn outline" href="' + h(safeUrl(exp.url)) + '" target="_blank" rel="noopener noreferrer">' + w('liveSheetOpen') + '</a>' : '') + '</div>' +
@@ -2473,7 +2772,7 @@ window.printCareWords = {
       (nas.root ? '<button type="button" class="btn outline compact" data-action="copy-path" data-path="' + h(nas.root) + '">' + w('copyPath') + '</button>' : '') + '</div>' +
       (nas.clientFolderRule ? '<p class="muted">' + w('nasRuleLine', { rule: nas.clientFolderRule }) + '</p>' : '') +
       (window.pcDesk ? '<div class="row">' + button('nasOpenFolder', 'nas-open-root', 'outline') + '</div><p class="muted">' + w('nasReadOnly') + '</p><div data-nas-browser>' + nasBrowserHtml() + '</div>' : '<p class="muted">' + w('nasWebOnly') + '</p>') + '</section>';
-    return excel + driveSection + nasSection;
+    return nasOnly ? nasSection : excel + driveSection + nasSection;
   }
 
   function nasBrowserHtml() {
@@ -2621,6 +2920,11 @@ window.printCareWords = {
     state.adminOverviewError = '';
     state.locations = null;
     state.locationsError = '';
+    state.money = null;
+    state.moneyError = '';
+    state.catDraft = null;
+    state.payClient = state.payMode = state.payHolder = state.expHolder = state.expCategory = '';
+    state.payShowCancelled = state.expShowCancelled = true;
     state.reset = null;
     state.nasRel = root;
     state.nasDirs.clear();
@@ -2685,10 +2989,11 @@ window.printCareWords = {
     await refreshLedger();
     if (state.page === 'readyStock') await refreshReady();
     if (state.page === 'taraFiles' && taraAccess()) await refreshTaraFiles();
+    if (['payments', 'expenses'].includes(state.page)) await refreshMoney();
   }
 
   async function refreshAdminOverview() {
-    if (!isAdmin()) return;
+    if (!canUsers()) return;
     state.adminOverviewError = '';
     try {
       const result = await api('apiAdminOverview', state.token);
@@ -3085,6 +3390,62 @@ window.printCareWords = {
           await api('apiBillAdjust', state.token, form.dataset.bill, Number(form.dataset.line), { discount, rate, total, narration });
           break;
         }
+        case 'payment-add': {
+          if (!hasPage('payments')) return;
+          const { client, amount, mode, holder, date, note, bills } = form.elements;
+          const value = Number(amount.value);
+          if (!(value > 0)) throw new Error(t('amountPositive'));
+          const name = holderValue(holder.value);
+          if (!name) throw new Error(t('holderRequired'));
+          const result = await api('apiPaymentAdd', state.token, { client: client.value, amount: value, mode: mode.value, holder: name, date: date.value, note: titleCase(note.value.trim()), bills: bills.value.trim() });
+          if (!result.ok) throw new Error(t('genericError'));
+          await refreshMoney();
+          await refreshLedgerSoft();
+          render();
+          notify(t('paymentSaved'));
+          return;
+        }
+        case 'expense-add': {
+          if (!hasPage('expenses')) return;
+          const { holder, amount, paidTo, category, date, note } = form.elements;
+          const value = Number(amount.value);
+          if (!(value > 0)) throw new Error(t('amountPositive'));
+          const name = holderValue(holder.value);
+          const kind = categoryValue(category.value);
+          if (!name) throw new Error(t('holderRequired'));
+          const result = await api('apiExpenseAdd', state.token, { holder: name, amount: value, date: date.value, paidTo: titleCase(paidTo.value.trim()), category: kind, note: titleCase(note.value.trim()) });
+          if (!result.ok) throw new Error(t('genericError'));
+          await refreshMoney();
+          render();
+          notify(t('expenseSaved'));
+          return;
+        }
+        case 'transfer-add': {
+          if (!hasPage('expenses')) return;
+          const { from, to, amount, date, note } = form.elements;
+          const value = Number(amount.value);
+          if (!(value > 0)) throw new Error(t('amountPositive'));
+          const source = holderValue(from.value);
+          const target = holderValue(to.value);
+          if (!source || !target) throw new Error(t('holderRequired'));
+          if (source.toLowerCase() === target.toLowerCase()) throw new Error(t('sameHolder'));
+          const result = await api('apiTransferAdd', state.token, { from: source, to: target, amount: value, date: date.value, note: titleCase(note.value.trim()) });
+          if (!result.ok) throw new Error(t('genericError'));
+          await refreshMoney();
+          render();
+          notify(t('transferSaved'));
+          return;
+        }
+        case 'add-category': {
+          if (!isAdmin() || !state.catDraft) return;
+          const name = categoryValue(form.elements.category.value);
+          if (!name) return;
+          if (state.catDraft.some(entry => entry.toLowerCase() === name.toLowerCase())) throw new Error(t('categoryDuplicate'));
+          state.catDraft.push(name);
+          paintCategories();
+          app.querySelector('[data-form="add-category"] input')?.focus();
+          return;
+        }
         case 'add-file-label': {
           if (!isAdmin()) return;
           const raw = form.elements.label.value.trim();
@@ -3117,7 +3478,7 @@ window.printCareWords = {
           return;
         }
         case 'new-user': {
-          if (!isAdmin()) return;
+          if (!canUsers()) return;
           const values = Object.fromEntries(new FormData(form));
           const fields = { username: values.username.trim(), name: titleCase(values.name.trim()), mobile: values.mobile.trim(), email: values.email.trim() };
           if (!(await api('apiAdminSaveUser', state.token, fields, true)).ok) throw new Error(t('genericError'));
@@ -3358,6 +3719,17 @@ window.printCareWords = {
       document.getElementById('delivery-rows').innerHTML = deliveryRows();
       return;
     }
+    if (input.matches('[data-pay-client], [data-pay-mode], [data-pay-holder], [data-pay-cancelled], [data-exp-holder], [data-exp-category], [data-exp-cancelled]')) {
+      if (input.matches('[data-pay-client]')) state.payClient = input.value;
+      if (input.matches('[data-pay-mode]')) state.payMode = input.value;
+      if (input.matches('[data-pay-holder]')) state.payHolder = input.value;
+      if (input.matches('[data-pay-cancelled]')) state.payShowCancelled = input.checked;
+      if (input.matches('[data-exp-holder]')) state.expHolder = input.value;
+      if (input.matches('[data-exp-category]')) state.expCategory = input.value;
+      if (input.matches('[data-exp-cancelled]')) state.expShowCancelled = input.checked;
+      paintMoneyRows();
+      return;
+    }
     if (input.matches('[data-register-client]')) {
       state.registerClient = input.value;
       render();
@@ -3387,6 +3759,13 @@ window.printCareWords = {
     if (form?.dataset.form === 'order' && ['itemCode', 'jobShortName'].includes(input.name)) {
       void updateOrderIdOptions(form, preferredJobIdStyle());
     }
+  });
+
+  document.addEventListener('focusout', event => {
+    const input = event.target;
+    if (!input.matches) return;
+    if (input.matches('[data-holder]')) input.value = holderValue(input.value);
+    if (input.matches('[data-category]')) input.value = categoryValue(input.value);
   });
 
   function paintTaraResults() {
@@ -3499,11 +3878,17 @@ window.printCareWords = {
       render();
       app.querySelector('main').setAttribute('tabindex', '-1');
       app.querySelector('main').focus();
-      if (isAdmin() && state.page === 'settings') void act(null, async () => { await refreshAdminOverview(); await readFileLabels(); await loadResetPlan(); });
+      if (state.page === 'settings' && canUsers()) void act(null, async () => { await refreshAdminOverview(); if (isAdmin()) { await readFileLabels(); await loadResetPlan(); } });
       if (state.page === 'locations') { state.locations = null; state.locationsError = ''; state.nasDirs.clear(); render(); }
       if (state.page === 'taraFiles') void refreshTaraFiles();
       if (['jobRegister', 'orderBooking'].includes(state.page)) void pollNas();
       if (state.page === 'readyStock') void act(null, async () => { await refreshReady(); if (state.page === 'readyStock') render(); });
+      if (['payments', 'expenses'].includes(state.page)) void act(null, openMoneyPage);
+      return;
+    }
+    if (action === 'pick-holder' && state.page === 'expenses') {
+      state.expHolder = state.expHolder === control.dataset.holder ? '' : control.dataset.holder;
+      paintMoneyRows();
       return;
     }
     if (action === 'lang') {
@@ -3517,6 +3902,17 @@ window.printCareWords = {
       return;
     }
     const row = state.ledger?.rows[control.dataset.row];
+    if (action === 'client-payments' && row && hasPage('payments')) {
+      pushView();
+      state.payClient = row.name;
+      state.payMode = state.payHolder = '';
+      state.menuOpen = false;
+      state.page = 'payments';
+      render();
+      focusView();
+      void act(null, openMoneyPage);
+      return;
+    }
     if (action === 'items' && row) {
       pushView();
       openItems(row, control.dataset.row);
@@ -3584,7 +3980,7 @@ window.printCareWords = {
         case 'tara-folder': {
           const desk = window.pcDesk;
           const item = findFileItem(control.dataset.code);
-          if (!desk || !item || !taraAccess()) return;
+          if (!desk || !item || !(taraAccess() || hasPage('jobRegister'))) return;
           const folder = fileFolder(item);
           if (action === 'tara-folder') { await desk.zbShow(folder); break; }
           const file = control.dataset.file;
@@ -3596,7 +3992,7 @@ window.printCareWords = {
         }
         case 'load-users': await refreshAdminOverview(); break;
         case 'copy-invite': {
-          const user = isAdmin() && state.adminOverview?.users.find(user => user.username === control.dataset.username);
+          const user = canUsers() && state.adminOverview?.users.find(user => user.username === control.dataset.username);
           if (!user?.inviteLink) return;
           try { await navigator.clipboard.writeText(user.inviteLink); notify(t('inviteCopied')); }
           catch { notify(t('inviteCopyFailed'), true); }
@@ -3604,7 +4000,7 @@ window.printCareWords = {
         }
         case 'reset-user':
         case 'block-user': {
-          const user = isAdmin() && state.adminOverview?.users.find(user => user.username === control.dataset.username);
+          const user = canUsers() && state.adminOverview?.users.find(user => user.username === control.dataset.username);
           if (!user || user.role === 'admin' || user.username === state.user.username) return;
           const reset = action === 'reset-user';
           const blocked = user.status !== 'blocked';
@@ -3691,6 +4087,41 @@ window.printCareWords = {
           if (await syncAfterSave()) notify(t('orderCompleted'));
           break;
         }
+        case 'load-money':
+          await refreshMoney();
+          render();
+          break;
+        case 'cancel-payment':
+        case 'cancel-expense':
+        case 'cancel-transfer': {
+          const kind = action.slice(7);
+          const allowed = kind === 'payment' ? hasPage('payments') : hasPage('expenses');
+          const list = state.money?.[kind === 'payment' ? 'payments' : kind === 'expense' ? 'expenses' : 'transfers'] || [];
+          const record = list.find(entry => entry.no === control.dataset.no);
+          if (!allowed || !record || isCancelledRecord(record)) return;
+          const reason = await askInput(t('cancelRecordTitle-' + kind), t('cancelRecordConfirm-' + kind, { no: record.no }),
+            { label: t('cancelReasonLabel'), multiline: true, confirmKey: 'cancelRecord', danger: true });
+          if (reason === null) return;
+          const result = await api(kind === 'payment' ? 'apiPaymentCancel' : kind === 'expense' ? 'apiExpenseCancel' : 'apiTransferCancel', state.token, record.no, reason.trim());
+          if (!result.ok) throw new Error(t('genericError'));
+          await refreshMoney();
+          await refreshLedgerSoft();
+          render();
+          notify(t('recordCancelled'));
+          break;
+        }
+        case 'remove-category':
+          if (isAdmin() && state.catDraft) { state.catDraft.splice(Number(control.dataset.index), 1); paintCategories(); }
+          break;
+        case 'save-categories': {
+          if (!isAdmin() || !state.catDraft) return;
+          const result = await api('apiCategorySave', state.token, state.catDraft);
+          if (!result.ok) throw new Error(t('genericError'));
+          await refreshMoney();
+          render();
+          notify(t('saved'));
+          break;
+        }
         case 'load-locations':
           state.locationsError = '';
           state.locations = null;
@@ -3698,7 +4129,7 @@ window.printCareWords = {
           await loadLocations();
           break;
         case 'export-xlsx': {
-          if (!locationsAccess()) return;
+          if (!exportAccess()) return;
           state.exporting = true;
           paintLocations();
           try {
