@@ -917,7 +917,7 @@ window.printCareWords = {
   ruleFilesTitle: ['फ़ाइलें और लेबल', 'Files and Labels'],
   ruleFiles: ['आइटम की NAS फ़ाइलें उसी आइटम कोड के नीचे दिखती हैं। डेस्कटॉप खुले पैनल को सिंक करता है और वेब आखिरी सिंक दिखाता है। एडमिन अंग्रेज़ी लेबल जोड़, हटा और लगा सकता है। हटाया हुआ लेबल पहले से लगी फ़ाइल पर दिखता रहता है।', 'NAS files appear under their item code. The desktop app syncs open panels and the web app shows the last sync. Admins can add, remove and assign English labels. Removed labels remain visible on files already using them.'],
   ruleTaraFilesTitle: ['तारा की फाइलें', 'Tara’s Files'],
-  ruleTaraFiles: ['तारा के पन्ने में सिर्फ़ वही फ़ाइलें दिखती हैं जिनके लेबल पर एडमिन ने सेटिंग्स में "तारा के पन्ने में दिखे" का निशान लगाया है। आइटम की कैटेगरी से यह तय नहीं होता। तारा फ़ाइलों में कुछ बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है। Staff को इस पेज के लिए taraFiles की अनुमति चाहिए। फ़ाइलें तारा को Google Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।', 'The Tara page shows only files whose label the admin ticked as "Show on Tara page" in Settings. The item category does not decide this. Tara does not change files; she only views and prints them. Staff need the taraFiles permission for this page. Tara receives the files through a view-only Google Drive share of the PRINT CARE APP folder.'],
+  ruleTaraFiles: ['तारा के पन्ने में सिर्फ़ वही फ़ाइलें दिखती हैं जिन्हें एडमिन ने जॉब रजिस्टर में आइटम की फ़ाइलों की सूची में "तारा को दिखे: हाँ" चुना है। आइटम की कैटेगरी या लेबल से यह तय नहीं होता; नई फ़ाइल अपने-आप नहीं दिखती। तारा फ़ाइलों में कुछ बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है। Staff को इस पेज के लिए taraFiles की अनुमति चाहिए। फ़ाइलें तारा को Google Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।', 'The Tara page shows only files the admin set to "Show to Tara: Yes" in the item file list in Job Register. Neither the item category nor the label decides this, and a new file does not appear by itself. Tara does not change files; she only views and prints them. Staff need the taraFiles permission for this page. Tara receives the files through a view-only Google Drive share of the PRINT CARE APP folder.'],
   ruleDeliveryTitle: ['डिलीवरी', 'Delivery'],
   ruleNavigationTitle: ['ऐप के टैब', 'App Tabs'],
   ruleMaintenanceTitle: ['नियमों की देखभाल', 'Keeping Rules Current'],
@@ -1124,8 +1124,8 @@ window.printCareWords = {
   allCategories: ['सब श्रेणियाँ', 'All categories'],
   showCancelledRecords: ['रद्द दिखाएँ', 'Show cancelled'],
   cancelRecord: ['रद्द करें', 'Cancel'],
-  forTara: ['तारा के पन्ने में दिखे', 'Show on Tara page'],
-  forTaraHelp: ['जिस लेबल के आगे निशान लगेगा, उस लेबल की फ़ाइलें तारा के पन्ने में दिखेंगी। निशान बदलते ही सेव हो जाता है।', 'Files with a ticked label appear on the Tara page. A tick is saved as soon as you change it.'],
+  showToTara: ['तारा को दिखे', 'Show to Tara'],
+  taraYes: ['हाँ', 'Yes'], taraNo: ['नहीं', 'No'],
   readyFix: ['सुधारें', 'Correct'],
   readyCancel: ['रद्द करें', 'Cancel'],
   readyCancelDo: ['एंट्री रद्द करें', 'Cancel entry'],
@@ -1207,7 +1207,7 @@ window.printCareWords = {
     remember: storage.get('up_rem'), user: null, auth: 'welcome', invite: null, ledger: null,
     page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '', permissionUser: '',
     adminOverview: null, adminOverviewError: '',
-    tabs: [], taraItems: null, taraError: '', taraClient: '', taraSearch: '', fileLabels: null, taraLabels: [], labelDraft: [], fileLists: new Map(), openFiles: new Set(),
+    tabs: [], taraItems: null, taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
     deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
@@ -1590,17 +1590,18 @@ window.printCareWords = {
     const web = !window.pcDesk ? '<p class="muted">' + w('filesDesktopNote') + '</p>' : '';
     const warning = error ? '<p role="status">' + h(error) + '</p>' : '';
     if (!files?.length) return web + warning + '<p class="muted">' + w(files ? 'noItemFiles' : 'loading') + '</p>';
-    return web + warning + '<div class="scroll"><table class="item-file-table">' + tableHead(['fileName', 'fileSize', 'fileModified', 'fileLabel'].concat(window.pcDesk ? ['userActions'] : [])) + '<tbody>' + files.map(file => {
+    return web + warning + '<div class="scroll"><table class="item-file-table">' + tableHead(['fileName', 'fileSize', 'fileModified', 'fileLabel'].concat(isAdmin() ? ['showToTara'] : [], window.pcDesk ? ['userActions'] : [])) + '<tbody>' + files.map(file => {
       const current = file.label || '';
       const choices = [...new Set([...(state.fileLabels || []), ...(current ? [current] : [])])];
       const attrs = 'data-code="' + h(code) + '" data-file="' + h(file.name) + '"';
       const label = '<select data-item-file-label ' + attrs + ' aria-label="' + w('fileLabel') + '"' + (isAdmin() && state.fileLabels ? '' : ' disabled') + '><option value="">' + w('choose') + '</option>' +
         choices.map(value => '<option value="' + h(value) + '"' + (value === current ? ' selected' : '') + '>' + h(value) + '</option>').join('') + '</select>';
+      const taraCell = isAdmin() ? '<td><select data-item-file-tara ' + attrs + ' aria-label="' + w('showToTara') + '"><option value="no"' + (file.tara ? '' : ' selected') + '>' + w('taraNo') + '</option><option value="yes"' + (file.tara ? ' selected' : '') + '>' + w('taraYes') + '</option></select></td>' : '';
       const missing = file.present === false;
       const actions = window.pcDesk ? '<td>' + (!missing && safeFileName(file.name) ? '<div class="row">' + button('openNasFile', 'open-nas-file', 'outline compact', attrs) +
         button('showNasFile', 'show-nas-file', 'outline compact', attrs) + '</div>' : dash) + '</td>' : '';
       return '<tr><td>' + nameText(file.name) + (missing ? ' <span class="tag warn">' + w('fileMissing') + '</span>' : '') + '</td><td>' + h(fileSize(file.size)) +
-        '</td><td>' + h(dateText(file.modified)) + '</td><td>' + label + '</td>' + actions + '</tr>';
+        '</td><td>' + h(dateText(file.modified)) + '</td><td>' + label + '</td>' + taraCell + actions + '</tr>';
     }).join('') + '</tbody></table></div>';
   }
 
@@ -2100,9 +2101,8 @@ window.printCareWords = {
   function labelSettings() {
     const start = '<h2>' + w('fileLabelsHeading') + '</h2>';
     if (!state.fileLabels) return start + '<div>' + button('loadFileLabels', 'load-file-labels', 'outline') + '</div>';
-    return start + '<p class="muted">' + w('forTaraHelp') + '</p><ul class="file-label-list">' + state.labelDraft.map((label, index) => '<li class="row spread"><span>' + h(label) + '</span><span class="row">' +
-      (state.fileLabels.includes(label) ? '<label class="row"><input type="checkbox" data-tara-label="' + h(label) + '"' + (state.taraLabels.includes(label) ? ' checked' : '') + '> ' + w('forTara') + '</label>' : '') +
-      button('remove', 'remove-file-label', 'outline compact', 'data-index="' + index + '"') + '</span></li>').join('') + '</ul>' +
+    return start + '<ul class="file-label-list">' + state.labelDraft.map((label, index) => '<li class="row spread"><span>' + h(label) + '</span>' +
+      button('remove', 'remove-file-label', 'outline compact', 'data-index="' + index + '"') + '</li>').join('') + '</ul>' +
       '<form class="row file-label-form" data-form="add-file-label">' + field('fileLabel', 'label', 'required maxlength="80"') + submit('addFileLabel', 'outline') + '</form>' +
       '<div>' + button('save', 'save-file-labels', 'primary') + '</div>';
   }
@@ -2111,11 +2111,6 @@ window.printCareWords = {
     const token = state.token;
     const result = await api('apiFileLabels', token);
     if (!result.ok) throw new Error(t('genericError'));
-    if (token !== state.token) return;
-    if (isAdmin()) {
-      const flags = await api('apiTaraLabels', token);
-      if (flags.ok) state.taraLabels = flags.forTara;
-    }
     if (token !== state.token) return;
     if (state.fileLabels === null) state.labelDraft = [...result.labels];
     state.fileLabels = result.labels;
@@ -3620,19 +3615,7 @@ window.printCareWords = {
   }
 
   app.addEventListener('change', event => {
-    const taraBox = event.target.closest?.('[data-tara-label]');
-    if (taraBox) {
-      if (!isAdmin()) return;
-      const label = taraBox.dataset.taraLabel, next = new Set(state.taraLabels);
-      if (taraBox.checked) next.add(label); else next.delete(label);
-      void act(taraBox, async () => {
-        const result = await api('apiTaraLabelsSave', state.token, [...next]);
-        if (!result.ok) throw new Error(t('genericError'));
-        state.taraLabels = result.forTara;
-        notify(t('saved'));
-      }).then(paintLabelSettings);
-      return;
-    }
+
     const check = event.target.closest('[data-ready-check]');
     if (!check) return;
     const pick = check.closest('[data-ready-pick]');
@@ -3862,6 +3845,26 @@ window.printCareWords = {
   }
 
   document.addEventListener('change', event => {
+    const taraSelect = event.target;
+    if (taraSelect.matches?.('[data-item-file-tara]') && isAdmin()) {
+      const { code, file } = taraSelect.dataset;
+      const previous = (state.fileLists.get(code) || []).find(entry => entry.name === file);
+      if (!previous) return;
+      if (state.busy) { taraSelect.value = previous.tara ? 'yes' : 'no'; return; }
+      void act(taraSelect, async () => {
+        try {
+          await fileRequests.get(code);
+          const result = await api('apiItemFileTara', state.token, code, file, taraSelect.value === 'yes');
+          if (!result.ok) throw new Error(t('genericError'));
+          state.fileLists.set(code, (state.fileLists.get(code) || []).map(entry => entry.name === file ? result.file : entry));
+          notify(t('saved'));
+        } catch (error) {
+          taraSelect.value = previous.tara ? 'yes' : 'no';
+          throw error;
+        }
+      });
+      return;
+    }
     const select = event.target;
     if (!select.matches('[data-item-file-label]') || !isAdmin()) return;
     const { code, file } = select.dataset;
@@ -4059,8 +4062,6 @@ window.printCareWords = {
           if (!result.ok) throw new Error(t('genericError'));
           state.fileLabels = result.labels;
           state.labelDraft = [...result.labels];
-          const flagsAfter = await api('apiTaraLabels', state.token);
-          if (flagsAfter.ok) state.taraLabels = flagsAfter.forTara;
           paintLabelSettings();
           notify(t('saved'));
           break;
