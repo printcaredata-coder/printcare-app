@@ -3379,6 +3379,7 @@ window.printCareWords = {
         case 'ready-add':
           await api('apiReadyAdd', state.token, form.dataset.job, Number(form.elements.qty.value), titleCase(form.elements.note.value));
           await refreshReady();
+          if (hasPage('billing')) await refreshLedger();
           render();
           notify(t('saved'));
           return;
