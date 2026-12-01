@@ -326,8 +326,6 @@ body { background: radial-gradient(ellipse at 75% 0, #ece7fa, transparent 48%), 
 .rules-list dt { font-weight: 750; margin-bottom: 5px; }
 .rules-list dd { margin: 0; color: #46546a; }
 .module-panel { padding: 16px; display: grid; gap: 16px; }
-.booking-picker { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-.booking-picker .btn { justify-self: start; }
 @media (max-width: 1120px) { .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 375px) { .module-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .module-card { transition: none; } .module-card:hover { transform: none; } }
@@ -520,6 +518,13 @@ body { background: radial-gradient(ellipse at 75% 0, #ece7fa, transparent 48%), 
 .master-shell .theme-ledger { --module-color: #6117a9; --module-tint: #eee5ff; }
 .master-shell .theme-settings { --module-color: #154e8a; --module-tint: #e7f3ff; }
 .master-shell .theme-deliveries { --module-color: #00665c; --module-tint: #e4f8f1; }
+.master-shell .theme-taraFiles { --module-color: #185c69; --module-tint: #e7f7fa; }
+.file-label-list { display: grid; gap: 5px; padding: 0; margin: 0; max-width: 520px; }
+.file-label-list li { padding: 5px 8px; background: var(--module-tint); border-radius: 7px; }
+.file-label-form { align-items: end; }
+.item-file-table { min-width: 590px; }
+.tara-item { border-top: 1px solid var(--line); padding-top: 10px; }
+.tara-item [data-file-section] { margin-top: 8px; }
 .master-shell .home .module-card { min-height: 230px; border-radius: 22px; padding: 19px clamp(15px, 1.65vw, 30px);
   border-color: color-mix(in srgb, var(--module-color) 30%, white); background: linear-gradient(125deg, #fff, var(--module-tint) 55%); box-shadow: inset 0 0 0 3px #ffffffba, var(--master-shadow); }
 .master-shell .home .module-card:is(:hover, :focus-visible) { transform: translateY(-2px); box-shadow: inset 0 0 0 3px #ffffffba, 0 12px 25px #243e7d3b; }
@@ -572,6 +577,61 @@ body { background: radial-gradient(ellipse at 75% 0, #ece7fa, transparent 48%), 
   .master-shell .home .module-card { min-height: 195px; }
 }
 @media (prefers-reduced-motion: reduce) { .master-shell .home .module-card:is(:hover, :focus-visible, :active) { transform: none; transition: none; } }
+
+.master-shell .theme-readyStock { --module-color: #00796c; --module-tint: #e8faf5; }
+.ready-card, .bill-line, .print-invoice { min-width: 0; overflow-wrap: anywhere; }
+.bill-line { margin: 0; }
+.bill-line input, .ready-card input:not([type="checkbox"]), .module-panel textarea { width: 100%; min-width: 0; }
+.ready-card input[type="checkbox"] { width: auto; min-height: 0; }
+.invoice-address { white-space: pre-wrap; }
+.bill-list { display: grid; gap: .75rem; padding-inline-start: 1.2rem; }
+@media (max-width: 550px) {
+  .bill-line, .ready-card .grid-form, [data-form="bill-state"] { grid-template-columns: minmax(0, 1fr); }
+  [data-form="bill-state"] .row { flex-wrap: wrap; }
+}
+@page { size: A4; margin: 14mm; }
+@media print {
+  body:has(.print-invoice) { background: white; color: black; }
+  body:has(.print-invoice) :is(body, #app, .master-shell, .workspace, main, section:has(> .print-invoice)) > :not(.print-invoice):not(:has(.print-invoice)) {
+    display: none !important;
+  }
+  body:has(.print-invoice) :is(#app, .master-shell, .workspace, main, section:has(> .print-invoice)) {
+    display: block; min-height: 0; max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; background: white;
+  }
+  body:has(.print-invoice) .print-invoice { display: block; width: 100%; color: black; }
+  .print-invoice .scroll { overflow: visible; }
+  .print-invoice table { width: 100%; min-width: 0; font-size: 9pt; }
+  .print-invoice th, .print-invoice td { padding: 4pt; color: black; white-space: normal; }
+  .print-invoice tr { break-inside: avoid; }
+}
+
+
+.master-shell .section-page { padding: 12px clamp(10px, 1.2vw, 20px) 24px; gap: 12px; }
+.master-shell .section-heading { padding: 8px 12px; gap: 12px; flex-wrap: wrap; }
+.master-shell .section-heading h1 { font-size: clamp(1.25rem, 2.1vw, 1.75rem); }
+.master-shell .section-heading .section-art,
+.master-shell .section-heading .section-symbol { width: 46px; height: 46px; flex: 0 0 46px; }
+.section-controls { display: flex; align-items: end; flex: 1 1 320px; flex-wrap: wrap; gap: 6px 10px; min-width: 0; padding-inline-start: 8px; }
+.section-controls label { flex: 1 1 125px; min-width: 0; max-width: 280px; }
+.section-controls select, .section-controls input { width: 100%; min-width: 0; }
+.section-hint { margin: 0; padding-inline: 12px; }
+.master-shell .ledger-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(150px, 1fr); align-items: stretch; }
+.ledger-toolbar .metric { padding: 8px 12px; }
+.ledger-search { align-self: center; min-width: 0; }
+.ledger-search .search { width: 100%; min-width: 0; max-width: none; }
+@media (max-width: 680px) {
+  .master-shell .section-page { padding: 8px 10px 20px; gap: 8px; }
+  .master-shell .section-heading { gap: 6px 10px; }
+  .section-controls { flex-basis: 100%; padding-inline-start: 0; }
+  .section-controls label { max-width: none; }
+  .master-shell .ledger-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.delivery-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 8px 12px; flex: 1; min-width: 0; }
+.delivery-filters { display: flex; flex-wrap: wrap; gap: 6px 10px; flex: 1 1 360px; min-width: 0; }
+.pending-bills-count, .pending-bills-menu > summary { display: block; padding: 8px 10px; font-weight: 700; overflow-wrap: anywhere; }
+.pending-bills-menu > summary { display: list-item; cursor: pointer; }
+.pending-bills-menu[open] { flex-basis: 100%; }
+.pending-bills-list { padding: 6px 0; }
 
 </style>
 
@@ -660,17 +720,18 @@ window.printCareWords = {
   changed: ['बदला गया', 'Edited'], new: ['नया', 'New'], folder: ['NAS फ़ोल्डर', 'NAS folder'],
   createFolder: ['फ़ोल्डर बनाएँ', 'Create folder'], openFolder: ['फ़ोल्डर खोलें', 'Open folder'],
   work: ['काम', 'Work'], items: ['आइटम', 'Items'], orders: ['ऑर्डर', 'Orders'],
-  remove: ['क्लाइंट हटाएँ', 'Remove client'],
+  removeClient: ['क्लाइंट हटाएँ', 'Remove client'],
+  removeConfirm: ['“{name}” को लेजर से हटाएँ?', 'Remove “{name}” from the ledger?'],
+  removeBalance: ['इसकी ओपनिंग रकम {amount} भी हट जाएगी।', 'Its opening balance of {amount} will also be cleared.'],
+  remove: ['हटाएँ', 'Remove'],
   addClient: ['क्लाइंट जोड़ें', 'Add client'], clientName: ['क्लाइंट का नाम', 'Client name'],
   noMatches: ['कोई क्लाइंट नहीं मिला।', 'No matching clients.'], noRows: ['लेजर में अभी कोई क्लाइंट नहीं है।', 'The ledger has no clients yet.'],
-  allDone: ['सब डिलीवर', 'All delivered'], breakdown: ['ओपनिंग {a} + ऑर्डर {b}', 'Opening {a} + orders {b}'],
+  allDone: ['सब डिलीवर', 'All delivered'], breakdown: ['ओपनिंग {a} + डिलीवर्ड बिल {b}', 'Opening {a} + delivered bills {b}'],
   offline: ['NAS (Z:) अभी नहीं मिल रही। फ़ोल्डर की स्थिति पुरानी हो सकती है।', 'NAS (Z:) is unavailable. Folder status may be out of date.'],
   desktopOnly: ['NAS फ़ोल्डर के लिए Print Care डेस्कटॉप ऐप खोलें।', 'Open the Print Care desktop app to use NAS folders.'],
   nasRoot: ['NAS पर PRINT CARE APP फ़ोल्डर बनाएँ?', 'Create the PRINT CARE APP folder on the NAS?'],
   itemFolderNotCreated: ['आइटम का फ़ोल्डर अभी नहीं बना। आइटम की सूची से फिर कोशिश करें।', 'The item folder has not been created. Retry from the item list.'],
   newClientConfirm: ['“{name}” ALL CLIENT सूची में नहीं है। इसे नया क्लाइंट जोड़ें?', '“{name}” is outside the ALL CLIENT list. Add it as a new client?'],
-  removeConfirm: ['“{name}” को लेजर से हटाएँ?', 'Remove “{name}” from the ledger?'],
-  removeBalance: ['इसकी ओपनिंग रकम {amount} भी हट जाएगी।', 'Its opening balance of {amount} will also be cleared.'],
   openingConfirm: ['पुरानी रकम {old}। नई रकम {next}।', 'Previous balance {old}. New balance {next}.'],
   invalidAmount: ['कृपया सही रकम लिखें।', 'Enter a valid amount.'],
   item: ['आइटम', 'Item'], itemName: ['आइटम का नाम', 'Item name'], itemCode: ['आइटम कोड', 'Item code'],
@@ -713,15 +774,13 @@ window.printCareWords = {
   single: ['सिंगल साइड', 'Single-sided'], double: ['फ्रंट-बैक', 'Double-sided'],
   gloss: ['ग्लॉस', 'Gloss'], matte: ['मैट', 'Matte'], size: ['साइज़', 'Size'], custom: ['कस्टम', 'Custom'],
   job: ['जॉब नं.', 'Job no.'], qty: ['मात्रा', 'Quantity'], amount: ['रकम', 'Amount'], delivered: ['डिलीवर', 'Delivered'],
-  left: ['बाकी', 'Remaining'], delivery: ['डिलीवरी / तैयार माल', 'Delivery / finished goods'], complete: ['पूरा', 'Complete'],
+  left: ['बाकी', 'Remaining'], complete: ['पूरा', 'Complete'],
   bookOrder: ['ऑर्डर बुक करें', 'Book order'], orderConfirm: ['{item} · मात्रा {qty} · कुल {total}', '{item} · Quantity {qty} · Total {total}'],
-  deliveryConfirm: ['जॉब {job} के लिए {qty} की डिलीवरी सेव करें?', 'Save a delivery of {qty} for job {job}?'],
   qtyError: ['सही मात्रा लिखें। अधिकतम 3 दशमलव अंक।', 'Enter a valid quantity with at most 3 decimal places.'],
-  deliveryLimit: ['डिलीवरी की मात्रा बाकी मात्रा से अधिक है।', 'Delivery quantity exceeds the remaining quantity.'],
   deliveries: ['डिलीवरी', 'Delivery'], deliveryBooked: ['बुक मात्रा', 'Booked Quantity'], deliveryTotal: ['कुल गया', 'Total Delivered'],
   deliveryObNumber: ['OB नंबर', 'OB Number'], deliveryJobId: ['जॉब ID', 'Job ID'],
   deliveryDate: ['डिलीवरी की तारीख', 'Delivery Date'], deliveryBy: ['किसने दर्ज किया', 'Recorded By'],
-  deliveryHistory: ['डिलीवरी इतिहास', 'Delivery History'], recordDelivery: ['डिलीवरी दर्ज करें', 'Record Delivery'],
+  deliveryHistory: ['डिलीवरी इतिहास', 'Delivery History'],
   'deliveryFilter-all': ['सब', 'All'], 'deliveryFilter-pending': ['बाकी', 'Pending'], 'deliveryFilter-complete': ['पूरे', 'Complete'],
   deliveryAllClients: ['सभी क्लाइंट', 'All Clients'], deliverySearch: ['OB नंबर, जॉब या आइटम खोजें', 'Search OB number, job or item'],
   deliveryNoMatches: ['इन फ़िल्टर से कोई ऑर्डर नहीं मिला।', 'No orders match these filters.'],
@@ -729,7 +788,6 @@ window.printCareWords = {
   deliveryLegacy: ['पुरानी डिलीवरी की मात्रा {qty} है। उसकी तारीख और दर्ज करने वाले का विवरण उपलब्ध नहीं है।', 'Earlier deliveries total {qty}. Their dates and recorded-by details are unavailable.'],
   deliveryOpenHistory: ['{order} का डिलीवरी इतिहास', 'Delivery history for {order}'],
   invalidDeliveryDate: ['आज या उससे पहले की तारीख चुनें।', 'Choose today or an earlier date.'],
-  deliveryConfirmDate: ['जॉब {job} के लिए {date} को {qty} की डिलीवरी सेव करें?', 'Save a delivery of {qty} for job {job} on {date}?'],
   sessionEnded: ['सेशन खत्म हो गया। फिर से लॉगिन करें।', 'Session expired. Sign in again.'],
   genericError: ['काम पूरा नहीं हुआ। फिर कोशिश करें।', 'The action could not be completed. Try again.'],
   home: ['होम', 'Home'], jobRegister: ['जॉब रजिस्टर', 'Job Register'], orderBooking: ['ऑर्डर बुकिंग', 'Order Booking'], billing: ['बिलिंग', 'Billing'],
@@ -750,6 +808,15 @@ window.printCareWords = {
   bookingNumber: ['बुकिंग नंबर', 'Booking number'], gstAmount: ['GST की रकम', 'GST amount'],
   registerBeforeBooking: ['ऑर्डर बुक करने से पहले इस क्लाइंट का आइटम जॉब रजिस्टर में जोड़ें।', 'Register an item for this client before booking an order.'],
   appRules: ['ऐप के मौजूदा नियम', 'App Rules'], orderJobName: ['जॉब का नाम', 'Job Name'],
+  itemFiles: ['फ़ाइलें', 'Files'], fileName: ['फ़ाइल का नाम', 'File Name'], fileSize: ['साइज़', 'Size'],
+  fileModified: ['बदलने की तारीख', 'Modified Date'], fileLabel: ['फ़ाइल का लेबल', 'File Label'],
+  openNasFile: ['खोलें', 'Open'], showNasFile: ['फ़ोल्डर में दिखाएँ', 'Show in Folder'],
+  filesDesktopNote: ['ताज़ा सूची डेस्कटॉप सॉफ़्टवेयर में दिखती है।', 'The latest list is available in the desktop app.'],
+  fileMissing: ['NAS में नहीं मिली', 'Missing from NAS'], noItemFiles: ['इस आइटम की कोई फ़ाइल नहीं मिली।', 'No files found for this item.'],
+  fileLabelsHeading: ['फ़ाइल के नाम (ड्रॉप-डाउन)', 'File Labels (Dropdown)'], addFileLabel: ['नाम जोड़ें', 'Add Label'], loadFileLabels: ['लेबल लोड करें', 'Load Labels'],
+  fileLabelEnglish: ['लेबल का नाम अंग्रेज़ी में लिखें।', 'Enter the label name in English.'], fileLabelDuplicate: ['यह लेबल पहले से मौजूद है।', 'This label already exists.'],
+  taraFiles: ['तारा की फाइलें', 'Tara’s Files'], taraSearch: ['क्लाइंट, आइटम कोड या नाम खोजें', 'Search client, item code or name'],
+  taraNoItems: ['इन फ़िल्टर से तारा का कोई आइटम नहीं मिला।', 'No Tara items match these filters.'],
   myAccount: ['मेरा खाता', 'My Account'], accountName: ['नाम', 'Name'], accountRole: ['भूमिका', 'Role'],
   changePassword: ['पासवर्ड बदलें', 'Change Password'], oldPassword: ['पुराना पासवर्ड', 'Current Password'],
   newPassword: ['नया पासवर्ड', 'New Password'], passwordChanged: ['पासवर्ड बदल गया।', 'Password changed.'],
@@ -766,7 +833,7 @@ window.printCareWords = {
   ruleTitleCaseTitle: ['Title Case', 'Title Case'],
   ruleTitleCase: ['क्लाइंट, आइटम, जॉब, नई कैटेगरी और कमेंट फ़ील्ड छोड़ते समय और सेव करते समय Title Case में होंगे। इम्पोर्ट की गई सूचियों पर भी यही नियम लागू है। हिंदी, पासवर्ड, ID, कोड और संख्याएँ अपनी मूल वैल्यू में रहती हैं।', 'Client names, item names, job names, new categories and comments use Title Case on field exit and on save. Imports follow the same rule. Hindi text, passwords, IDs, codes and numbers retain their original values.'],
   ruleClientsTitle: ['पार्टी सूची', 'Client List'],
-  ruleClients: ['पार्टी सूची में आपकी दी हुई पार्टियाँ और आपके जोड़े हुए क्लाइंट दिखते हैं। नए क्लाइंट का ओपनिंग बैलेंस खाली रहता है।', 'The client list shows the supplied parties and the clients you add. New clients start with a blank opening balance.'],
+  ruleClients: ['पार्टी सूची में आपकी दी हुई पार्टियाँ और आपके जोड़े हुए क्लाइंट दिखते हैं। नए क्लाइंट का ओपनिंग बैलेंस खाली रहता है। लेजर से क्लाइंट हटाने के लिए पुष्टि चाहिए। उसकी ओपनिंग रकम भी हटती है।', 'The client list shows the supplied parties and the clients you add. New clients start with a blank opening balance. Removing a client from the ledger requires confirmation and clears their opening balance.'],
   ruleRegisterTitle: ['जॉब रजिस्टर', 'Job Register'],
   ruleRegister: ['पहले क्लाइंट चुनें, फिर आइटम का नाम और कैटेगरी दर्ज करें। HSN, GST प्रतिशत और नोट्स वैकल्पिक हैं। नया आइटम कोड क्लाइंट - नंबर के रूप में बनता है, जैसे Aabid Sir - 1। हर क्लाइंट की अपनी गिनती 1 से शुरू होती है। पुराने कोड सुरक्षित रहते हैं।', 'Choose the client first, then enter the item name and category. HSN, GST percentage and notes are optional. New item codes use Client - Number, for example Aabid Sir - 1. Each client has their own sequence starting at 1. Existing codes are preserved.'],
   ruleTypesTitle: ['कैटेगरी', 'Categories'],
@@ -781,17 +848,76 @@ window.printCareWords = {
   ruleJobId: ['जॉब ID में क्लाइंट कोड, जॉब का नाम और उसी क्लाइंट का अपना क्रमांक है। हर क्लाइंट की गिनती 001 से शुरू होती है। सेव से पहले पूरा, छोटा या पहले अक्षर चुनें। ब्राउज़र उस यूज़र की पिछली पसंद याद रखता है। प्रीव्यू में नंबर जारी नहीं होता। सेव होने के बाद जॉब ID स्थायी है।', 'A job ID contains the client code, job name and that client’s own sequence. Each client starts at 001. Before saving, choose Full, Short or Initials. The browser remembers the last choice for that user. Previewing an ID does not issue a number. Saved job IDs are permanent.'],
   'jobStyle-full': ['पूरा नाम', 'Full name'], 'jobStyle-short': ['छोटा नाम', 'Short name'], 'jobStyle-initials': ['पहले अक्षर', 'Initials'],
   ruleBillingTitle: ['बिलिंग', 'Billing'],
-  ruleBilling: ['बुकिंग सेव होते ही बिलिंग टेबल में मात्रा × रेट, GST और कुल रकम दिखती है। एक जॉब का एक बिल नंबर होता है।', 'As soon as a booking is saved, Billing shows quantity × rate, GST and total. Each job has one bill number.'],
   ruleLedgerTitle: ['लेजर', 'Ledger'],
+  ruleFilesTitle: ['फ़ाइलें और लेबल', 'Files and Labels'],
+  ruleFiles: ['आइटम की NAS फ़ाइलें उसी आइटम कोड के नीचे दिखती हैं। डेस्कटॉप खुले पैनल को सिंक करता है और वेब आखिरी सिंक दिखाता है। एडमिन अंग्रेज़ी लेबल जोड़, हटा और लगा सकता है। हटाया हुआ लेबल पहले से लगी फ़ाइल पर दिखता रहता है।', 'NAS files appear under their item code. The desktop app syncs open panels and the web app shows the last sync. Admins can add, remove and assign English labels. Removed labels remain visible on files already using them.'],
+  ruleTaraFilesTitle: ['तारा की फाइलें', 'Tara’s Files'],
+  ruleTaraFiles: ['तारा को केवल डिजिटल बुक, नोट्स, पैम्पलेट और ब्लैक एंड व्हाइट पैम्पलेट के आइटम दिखते हैं। Staff को इस पेज के लिए taraFiles की अनुमति चाहिए। तारा फ़ाइल लेबल पढ़ सकती है। लेबल बदलना एडमिन के लिए है।', 'Tara can see only digital Book, Notes, Pamphlet and Black-and-White Pamphlet items. Staff need the taraFiles permission for this page. Tara can read file labels. Admins can change them.'],
   ruleDeliveryTitle: ['डिलीवरी', 'Delivery'],
-  ruleDelivery: ['ऑर्डर बुक होते ही डिलीवरी पेज पर दिखता है। बाकी मात्रा तक डिलीवरी दर्ज करें। तारीख अपने आप आज की भरती है। आज या उससे पहले की तारीख चुन सकते हैं। इतिहास में तारीख, मात्रा, दर्ज करने वाला और कुल गया दिखता है। Order Booking से भी डिलीवरी दर्ज कर सकते हैं।', 'Booked orders appear on the Delivery page immediately. Record deliveries up to the remaining quantity. The date defaults to today and can be set to today or earlier. History shows date, quantity, recorder and total delivered. Deliveries can also be recorded from Order Booking.'],
-  ruleLedger: ['लेजर में ओपनिंग बैलेंस, बुक किए काम की रकम और बाकी काम दिखता है। डिलीवरी दर्ज होने पर पेंडिंग वर्क अपडेट होता है।', 'Ledger shows opening balances, booked amounts and pending work. Recording a delivery updates pending work.'],
   ruleNavigationTitle: ['ऐप के टैब', 'App Tabs'],
-  ruleNavigation: ['होम पर जॉब रजिस्टर, ऑर्डर बुकिंग, बिलिंग और लेजर इसी क्रम में हैं। नेविगेशन में डिलीवरी, बिलिंग और लेजर के बीच है। सेटिंग्स के पास ऐप के मौजूदा नियम का अलग पन्ना है।', 'Home shows Job Register, Order Booking, Billing and Ledger in that order. Delivery is between Billing and Ledger in the navigation. App Rules has its own page next to Settings.'],
+  ruleNavigation: ['होम पर जॉब रजिस्टर, ऑर्डर बुकिंग, रेडी स्टॉक, बिलिंग और लेजर इसी क्रम में हैं। डिलीवरी, बिलिंग और लेजर के बीच है। तारा की फाइलें अनुमति वाले यूज़रों को दिखती हैं। सेटिंग्स के पास ऐप के मौजूदा नियम का अलग पन्ना है।', 'Home shows Job Register, Order Booking, Ready Stock, Billing and Ledger in that order. Delivery is between Billing and Ledger. Tara’s Files is available to authorized users. App Rules has its own page next to Settings.'],
   ruleMaintenanceTitle: ['नियमों की देखभाल', 'Keeping Rules Current'],
   ruleUsersTitle: ['यूज़र और इनवाइट', 'Users and Invitations'],
   ruleUsers: ['नया यूज़र इनवाइट लिंक से अपना पासवर्ड खुद बनाता है। लिंक 7 दिन चलता है। यूज़र को हटाने की जगह एडमिन उसे ब्लॉक या अनब्लॉक कर सकता है। एडमिन खातों पर ये कार्रवाइयाँ उपलब्ध नहीं हैं।', 'A new user sets their own password from an invitation link. The link is valid for 7 days. Admins can block or unblock users. User deletion is unavailable. These actions are unavailable for admin accounts.'],
   ruleMaintenance: ['जब ऐप में कुछ जुड़ता या बदलता है, उसी UPDATE में संबंधित नियम हिंदी और अंग्रेज़ी में अपडेट करें और रिपोर्ट के हिस्से 5 में दर्ज करें। पुराने नियम और उनसे जुड़े बेकार फ़ील्ड, बटन या टैब हटाएँ।', 'When the app gains or changes a feature, update the relevant rules in Hindi and English in the same UPDATE and record them in section 5 of the report. Remove superseded rules and related obsolete fields, buttons or tabs.'],
+  readyStock: ["रेडी स्टॉक", "Ready Stock"],
+  readyStockSummary: ["रेडी माल देखें और बिल के लिए चुनें।", "Track ready quantities and select stock for billing."],
+  deliveredBills: ["बिल की रकम (डिलीवर्ड)", "Delivered Bill Amount"],
+  billedQuantity: ["बिल में गया", "Billed"],
+  readyQty: ["आज इतना रेडी", "Ready Today"],
+  billPick: ["बिल के लिए चुनें", "Select for Billing"],
+  billPickQty: ["बिल के लिए मात्रा", "Quantity to Bill"],
+  sendBilling: ["बिलिंग के लिए भेजो", "Send to Billing"],
+  billSelect: ["बिल के लिए रेडी माल चुनें।", "Select ready stock to bill."],
+  oneBillClient: ["एक बिल एक क्लाइंट का।", "Select only one client per bill."],
+  address: ["पता", "Address"],
+  gstin: ["GSTIN", "GSTIN"],
+  discount: ["डिस्काउंट", "Discount"],
+  discountLimit: ["डिस्काउंट कुल रकम से अधिक नहीं हो सकता।", "Discount cannot exceed the line amount."],
+  narration: ["कारण", "Narration"],
+  freight: ["फ्रेट (भाड़ा)", "Freight"],
+  subtotalNet: ["डिस्काउंट घटाकर योग", "Net Subtotal"],
+  billPreview: ["बिल प्रीव्यू", "Bill Preview"],
+  taxPending: ["GST की गिनती: फ़ैसला बाकी / सिर्फ़ प्रीव्यू। फ्रेट पर GST नहीं।", "GST calculation: Decision Pending / Preview Only. Freight has no GST."],
+  itemTaxUpdate: ["बिल बनाने पर जॉब रजिस्टर में HSN और GST भी अपडेट होंगे।", "Creating the bill also updates HSN and GST in Job Register."],
+  markDelivered: ["डिलीवर्ड करो", "Mark Delivered"],
+  printDeliver: ["प्रिंट एंड डिलीवर्ड", "Print & Delivered"],
+  pendingBills: ["बिल बन चुके, डिलीवरी बाकी", "Bills Awaiting Delivery"],
+  billDate: ['बिल की तारीख', 'Bill Date'], printFormatPending: ['अंतिम बिल प्रिंट फ़ॉर्मेट: फ़ैसला बाकी।', 'Final invoice print format: Decision Pending.'], staffAccessPending: ['रेडी स्टॉक की अंतिम स्टाफ़ पहुँच: फ़ैसला बाकी।', 'Final Ready Stock staff access: Decision Pending.'],
+  noBills: ["कोई बिल नहीं।", "No bills."],
+  printBill: ["प्रिंट", "Print"],
+  onlyPrint: ["ओनली प्रिंट", "Only Print"],
+  billCorrection: ["बिल की पंक्ति सुधारें", "Correct Bill Line"],
+  correctionHistory: ["सुधार का रिकॉर्ड", "Correction History"],
+  bills: ["बने हुए बिल", "Generated Bills"],
+  openBill: ["बिल खोलें", "Open Bill"],
+  bookedWork: ["बुक हुआ काम", "Booked Work"],
+  'billState-generated': ["बना", "Generated"],
+  'billState-printed': ["छपा", "Printed"],
+  'billState-delivered': ["डिलीवर्ड", "Delivered"],
+  editPencil: ["✏ बदलो", "✏ Edit"],
+  directRate: ["सीधे रेट बदलें", "Override Rate"],
+  renameUnavailable: ["नाम बदलने के लिए डेस्कटॉप सॉफ़्टवेयर और जुड़ा हुआ NAS चाहिए।", "Renaming requires the desktop app and a connected NAS."],
+  itemDetailsSavedRateFailed: ['आइटम का विवरण सेव हुआ। रेट बदलने में त्रुटि हुई।', 'Item details saved. The rate change failed.'],
+  renameRollbackFailed: ["NAS फ़ोल्डर वापस नहीं हो सका।", "The NAS folder could not be rolled back."],
+  protectedRate: ["इस काम का माल बिल में जा चुका है या डिलीवर्ड है। कारण और अवधि चुनें।", "This work has billed or delivered stock. Select a scope and give a reason."],
+  rateReason: ["रेट बदलने का कारण", "Reason for Rate Change"],
+  rateScope: ["यह रेट कब के लिए वैध है", "When Does This Rate Apply"],
+  past: ["जा चुके माल पर भी", "Past Stock Too"],
+  today: ["सिर्फ़ आज के लिए", "Today Only"],
+  forward: ["आगे के लिए", "Going Forward"],
+  rateHistory: ["रेट बदलने का रिकॉर्ड", "Rate History"],
+  ruleWorkflowTitle: ["काम का क्रम", "Workflow"],
+  ruleWorkflow: ["क्लाइंट और ओपनिंग बैलेंस जोड़ें। आइटम रजिस्टर करें, ऑर्डर बुक करें, रेडी माल दर्ज करें, बिल बनाएँ, फिर बिल से डिलीवरी करें।", "Add the client and opening balance. Register the item, book the order, record ready stock, generate a bill and deliver from that bill."],
+  ruleEditingTitle: ["आइटम और ऑर्डर बदलना", "Editing Items and Orders"],
+  ruleEditing: ["आइटम कोड, OB नंबर और जॉब ID स्थायी हैं। आइटम का नाम सिर्फ़ NAS से जुड़े डेस्कटॉप पर बदलें। ऑर्डर की मात्रा रेडी, बिल या डिलीवर्ड मात्रा से कम नहीं हो सकती। कुल रकम सीधे भरने पर रेट चार दशमलव तक निकलेगा।", "Item codes, OB numbers and job IDs are permanent. Rename items in the desktop app with NAS connected. Order quantity cannot be below ready, billed or delivered quantity. Entering a total derives a rate to four decimals."],
+  ruleRatesTitle: ["रेट बदलने का दायरा", "Rate Change Scope"],
+  ruleRates: ["बिल या डिलीवरी के बाद कारण और दायरा चुनें। पुराने माल के लिए बिल और लेजर सुधरते हैं, आज का रेट अस्थायी है, आगे का रेट पुराने बिलों को सुरक्षित रखता है। बाद की तारीख पर रेट बदलने का रिकॉर्ड रहता है।", "Once billed or delivered, give a reason and select a scope. Past updates bills and ledger, Today is temporary, and Forward preserves old bills. Later-date changes are recorded."],
+  ruleReadyTitle: ["रेडी स्टॉक", "Ready Stock"],
+  ruleReady: ["स्टाफ़ रेडी माल, स्वचालित तारीख और वैकल्पिक नोट दर्ज कर सकता है। रेट और बिल सिर्फ़ एडमिन को दिखते हैं। एक क्लाइंट के बिना बिल वाले रेडी माल से बिल प्रीव्यू बनता है। स्टाफ़ की अंतिम पहुँच पर फ़ैसला बाकी है।", "Staff record ready quantities with an automatic date and optional note. Rates and bills are admin-only. Preview one client’s unbilled ready stock at a time. Final staff access is decision pending."],
+  ruleBilling: ["बुक राशि बिलिंग में दिखती है। कई आइटम एक बिल में आ सकते हैं। नंबर सिर्फ़ बिल बनाने पर जारी होता है। HSN और GST आइटम में भी सेव होते हैं। फ्रेट अलग है। GST गणना प्रीव्यू है, फ़ैसला बाकी। कम रेट, डिस्काउंट और सुधार के लिए कारण दें।", "Booked amounts appear in Billing. One bill can contain multiple items, and its number is issued on creation. HSN and GST also save to the item. Freight is separate. GST calculation is preview only and decision pending. Reductions, discounts and corrections require narration."],
+  ruleDelivery: ["डिलीवरी बिल से दर्ज होती है। ओनली प्रिंट से डिलीवरी या लेजर नहीं बदलते। प्रिंट एंड डिलीवर्ड या डिलीवर्ड करो से आज या पुरानी तारीख पर माल दर्ज होता है। इतिहास में बिल नंबर भी रहता है।", "Delivery is recorded from a bill. Only Print leaves deliveries and ledger unchanged. Print & Delivered or Mark Delivered records stock dated today or earlier. History includes the bill number."],
+  ruleLedger: ["लेजर बैलेंस ओपनिंग बैलेंस और डिलीवर्ड बिलों का योग है, जिसमें GST और फ्रेट जुड़ते हैं और डिस्काउंट घटता है। पेंडिंग काम बाकी मात्रा × रेट है। डिलीवर्ड बिल के सुधार का अंतर लेजर में लगता है।", "Ledger balance adds opening balance to delivered bills, including GST and freight and less discounts. Pending work is undelivered quantity × rate. Delivered bill corrections update the ledger by the difference."],
 };
 
 </script>
@@ -818,11 +944,12 @@ window.printCareWords = {
   const state = {
     lang: storage.get('up_lang2') === 'en' ? 'en' : 'hi', token: storage.get('up_token'),
     remember: storage.get('up_rem'), user: null, auth: 'welcome', invite: null, ledger: null,
-    page: 'home', bookingClient: '', registerClient: '',
+    page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '',
     adminOverview: null, adminOverviewError: '',
+    tabs: [], taraItems: null, taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
     deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
-    search: '', expanded: null, editing: null, delivery: null, nas: new Map(), offline: false, busy: false, loading: true,
+    search: '', expanded: null, editing: null, nas: new Map(), offline: false, busy: false, loading: true,
   };
   const root = 'PRINT CARE APP';
   const logoOptions = ['official', 'monogram', 'register', 'fold'];
@@ -831,18 +958,20 @@ window.printCareWords = {
   const savedLogo = storage.get('pc_brand_v3');
   let selectedLogo = logoOptions.includes(savedLogo) ? savedLogo : logoOptions[0];
   const logoPath = logo => imagePath('print-care-' + logo + (logo === 'official' ? '.png' : '.svg'));
-  const sections = ['jobRegister', 'orderBooking', 'billing', 'ledger'];
-  const pages = ['home', 'jobRegister', 'orderBooking', 'billing', 'deliveries', 'ledger', 'settings', 'appRules'];
+  const sections = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'ledger'];
+  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'taraFiles', 'settings', 'appRules'];
   const sectionImages = { jobRegister: 'job-register', orderBooking: 'order-booking', billing: 'billing', ledger: 'ledger' };
   const ruleKeys = ['ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
-    'ruleBooking', 'ruleJobId', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
+    'ruleBooking', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleTaraFiles', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
   const pageIcons = {
     home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
     jobRegister: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h4"/>',
     orderBooking: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
     billing: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6m-6 4h3"/>',
     ledger: '<path d="M12 6C9 4 6 3.8 3 5v14c3-1.2 6-1 9 1 3-2 6-2.2 9-1V5c-3-1.2-6-1-9 1Zm0 0v14"/>',
+    readyStock: '<path d="M3 7h18v14H3zM3 7l3-4h12l3 4M8 13l3 3 5-5"/>',
     deliveries: '<path d="M3 6h11v12H3zm11 4h4l3 4v4h-7"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="18" cy="18" r="2" fill="currentColor"/>',
+    taraFiles: '<path d="M3 7h7l2 2h9v11H3zM3 7V5h8l2 2h7"/>',
     settings: '<path d="m10 3-.8 2.5-2 .9-2.4-.8-2 3.5 1.6 1.8v2.2L2.8 15l2 3.5 2.4-.8 2 .9L10 21h4l.8-2.4 2-.9 2.4.8 2-3.5-1.6-1.9v-2.2l1.6-1.8-2-3.5-2.4.8-2-.9L14 3z"/><circle cx="12" cy="12" r="3"/>',
     appRules: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 9 1.5 1.5L11 8m2 2h4m-10 5 1.5 1.5L11 14m2 2h4"/>',
     date: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/>',
@@ -854,10 +983,12 @@ window.printCareWords = {
   const h = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
   const w = (key, values) => h(t(key, values));
   const dash = '—';
-  const money = value => value == null ? dash : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+  const money = (value, digits = 2) => value == null ? dash : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2, maximumFractionDigits: digits }).format(value);
   const quantity = value => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 }).format(value);
   const nameText = value => '<span translate="no">' + h(value) + '</span>';
   const admin = () => String(state.user?.role || '').toLowerCase() === 'admin';
+  const taraAccess = () => admin() || state.tabs.includes('taraFiles');
+  const visiblePages = () => admin() ? pages : [...(state.tabs.includes('readyStock') ? ['readyStock'] : []), ...(taraAccess() ? ['taraFiles'] : []), 'settings'];
   const button = (key, action, cls = '', extra = '') => '<button type="button" class="btn ' + cls + '" data-action="' + action + '" ' + extra + '>' + w(key) + '</button>';
   const submit = (key, cls = 'primary') => '<button class="btn ' + cls + '" type="submit">' + w(key) + '</button>';
   function brand() {
@@ -942,22 +1073,22 @@ window.printCareWords = {
 
   function ledgerRows() {
     const matches = clientsMatching();
-    if (!matches.length) return '<tr><td colspan="5">' + w(state.search ? 'noMatches' : 'noRows') + '</td></tr>';
+    if (!matches.length) return '<tr><td colspan="7">' + w(state.search ? 'noMatches' : 'noRows') + '</td></tr>';
     return matches.map(({ row, index }) => {
       const items = related(state.ledger.items, row.name);
       const orders = related(state.ledger.orders, row.name);
       const expanded = state.expanded?.name === row.name ? state.expanded.kind : '';
       const attr = 'data-row="' + index + '"';
-      const total = (row.bal ?? 0) + (row.booked ?? 0);
-      const hasBalance = row.bal != null || orders.length || row.booked;
+      const total = (row.bal ?? 0) + (row.billed ?? 0);
+      const hasBalance = row.bal != null || (row.billed ?? 0) !== 0;
       const pending = row.pend > 0 || orders.some(order => order.pending > 0);
       return '<tr class="client-row"><td class="client-title"><span class="client-name" translate="no">' + h(row.name) + '</span>' + (row.src === 'NEW' ? '<span class="tag">' + w('new') + '</span>' : '') + '</td><td class="opening" data-label="' + w('opening') + '">' + openingMarkup(row, index) +
-        '</td><td data-label="' + w('balance') + '"><div class="balance-details"><strong class="money">' + h(hasBalance ? money(total) : dash) + '</strong>' +
-        (hasBalance ? '<small>' + w('breakdown', { a: money(row.bal), b: money(row.booked ?? 0) }) + '</small>' : '') +
+        '</td><td data-label="' + w('deliveredBills') + '">' + h(money(row.billed ?? 0)) + '</td><td data-label="' + w('balance') + '"><div class="balance-details"><strong class="money">' + h(hasBalance ? money(total) : dash) + '</strong>' +
+        (hasBalance ? '<small>' + w('breakdown', { a: money(row.bal), b: money(row.billed ?? 0) }) + '</small>' : '') +
         (pending ? '<span class="tag warn">' + h(money(row.pend)) + ' · ' + w('pending') + '</span>' : orders.length ? '<span class="tag">' + w('allDone') + '</span>' : '') +
-        '</div></td><td>' + nasButton(row.name, null, index) + '</td><td class="row-controls"><div class="row">' + disclosure('items', items.length, expanded, attr) + disclosure('orders', orders.length, expanded, attr) +
-        '<button type="button" class="btn compact icon danger" data-action="remove" ' + attr + ' title="' + w('remove') + '" aria-label="' + w('remove') + '">×</button></div></td></tr>' +
-        (expanded ? '<tr class="detail-row"><td colspan="5">' + orderPanel(items, orders, index) + '</td></tr>' : '');
+        '</div></td><td data-label="' + w('pending') + '">' + h(money(row.pend ?? 0)) + '</td><td>' + nasButton(row.name, null, index) + '</td><td class="row-controls"><div class="row">' + disclosure('items', items.length, expanded, attr) + disclosure('orders', orders.length, expanded, attr) + button('removeClient', 'remove-client', 'danger outline compact', attr) +
+        '</div></td></tr>' +
+        (expanded ? '<tr class="detail-row"><td colspan="7">' + orderPanel(items, orders, index) + '</td></tr>' : '');
     }).join('');
   }
 
@@ -969,18 +1100,20 @@ window.printCareWords = {
     return '<label>' + w(key) + '<select name="' + name + '"' + (required ? ' required' : '') + '>' + (blank ? '<option value="">' + w('choose') + '</option>' : '') + options.map(option => '<option value="' + h(option[0]) + '">' + h(option[1] ?? t(option[0])) + '</option>').join('') + '</select></label>';
   }
 
-  function itemRegistration(row, index) {
+  function itemRegistration(row, index, edit = null, rename = false) {
     const items = related(state.ledger.items, row.name);
     const presets = ['pamphlet', 'sheetPrinting', 'offsetBookPrinting', 'brochure', 'catalogue', 'bwPamphlet', 'colourPamphlet'];
     const customCategories = [...new Set(state.ledger.items.filter(item => !item.categoryPreset).map(item => item.categoryName).filter(Boolean))];
     const categories = [['book'], ['notes'], ['spiral'], ['other'], ...presets.map(key => ['custom:preset:' + key, t(key)]),
       ...customCategories.map(name => ['custom:name:' + name, name]), ['custom']];
-    const table = items.length ? '<div class="scroll"><table>' + tableHead(['itemCode', 'itemName', 'hsn', 'gstPercent', 'category', 'printingMethod', 'rate', 'itemNotes', 'folder']) + '<tbody>' + items.map(item =>
+    const table = items.length ? '<div class="scroll"><table>' + tableHead(['itemCode', 'itemName', 'hsn', 'gstPercent', 'category', 'printingMethod', 'rate', 'itemNotes', 'folder', 'itemFiles', 'editPencil']) + '<tbody>' + items.map(item =>
       '<tr><td>' + nameText(item.code) + '</td><td>' + nameText(item.name) + '</td><td>' + h(item.hsn ?? dash) + '</td><td>' + h(item.gst == null ? dash : item.gst + '%') +
       '</td><td>' + (presets.includes(item.categoryPreset) ? w(item.categoryPreset) : item.categoryName ? h(item.categoryName) : item.category ? w(item.category) : dash) +
-      '</td><td>' + (item.printingMethod === 'digital' || item.printingMethod === 'offset' ? w(item.printingMethod) : dash) + '</td><td class="money">' + h(money(item.rate)) + '</td><td class="item-note">' + h(item.notes || dash) + '</td><td>' + nasButton(row.name, item, index) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">' + w('noItems') + '</p>';
+      '</td><td>' + (item.printingMethod === 'digital' || item.printingMethod === 'offset' ? w(item.printingMethod) : dash) + '</td><td class="money">' + h(money(item.rate)) + '</td><td class="item-note">' + h(item.notes || dash) + '</td><td>' + nasButton(row.name, item, index) + '</td><td>' + fileButton(item.code) + '</td><td>' + button('editPencil', 'edit-item', 'outline compact', 'data-row="' + index + '" data-code="' + h(item.code) + '"') + '</td></tr>' +
+      '<tr data-file-section="' + h(item.code) + '"' + (state.openFiles.has(item.code) ? '' : ' hidden') + '><td colspan="11">' + filePanel(item.code) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">' + w('noItems') + '</p>';
     return '<form class="item-fields" data-form="item" data-row="' + index + '">' +
-      field('itemName', 'itemName', 'required data-title-case') + field('hsn', 'hsn', 'inputmode="numeric" pattern="[0-9]+"') +
+      (edit ? (window.pcDesk ? inputValue('itemName', 'itemName', edit.name, 'required data-title-case' + (rename ? '' : ' disabled')) + (rename ? '' : '<p>' + w('renameUnavailable') + '</p>') : '') :
+        field('itemName', 'itemName', 'required data-title-case')) + field('hsn', 'hsn', 'inputmode="numeric" pattern="[0-9]+"') +
       field('gstPercent', 'gst', 'type="number" min="0" max="100" step="0.01"') +
       '<div class="item-fields wide">' + selectField('category', 'category', categories, true, true) +
       selectField('printingMethod', 'printingMethod', [['digital'], ['offset']]) + '</div>' +
@@ -1001,7 +1134,8 @@ window.printCareWords = {
       '</div><div><button type="button" class="btn outline compact" data-add-charge>' + w('addCharge') + '</button></div></fieldset>' +
       '<label class="wide" data-item-total hidden>' + w('itemCost') + '<output name="itemTotal"></output></label>' +
       '<label class="wide">' + w('itemNotes') + '<textarea name="notes" rows="3" data-title-case placeholder="' + w('optional') + '"></textarea></label>' +
-      '<p class="item-error" role="alert" hidden></p><div class="wide">' + submit('addItem') + '</div></form>' + table;
+      (edit ? field('directRate', 'directRate', decimal(2)) + rateScopeFields() : '') +
+      '<p class="item-error" role="alert" hidden></p><div class="wide">' + submit(edit ? 'save' : 'addItem') + '</div></form>' + (edit ? '' : table);
   }
 
   function openItems(row, index) {
@@ -1009,6 +1143,244 @@ window.printCareWords = {
       '</h2><form method="dialog"><button class="btn outline compact">' + w('close') + '</button></form></div>' + itemRegistration(row, index) + '</div>';
     updateItemFields(itemDialog.querySelector('[data-form="item"]'));
     itemDialog.showModal();
+    scanFilePanels(itemDialog);
+  }
+
+  function rateScopeFields() {
+    return '<fieldset class="grid-form wide" data-rate-scope hidden disabled><legend>' + w('protectedRate') + '</legend>' +
+      field('rateReason', 'reason', 'required') + selectField('rateScope', 'scope', [['past'], ['today'], ['forward']], true, true) + '</fieldset>';
+  }
+
+  function editDialog(title, content) {
+    const wasOpen = itemDialog.open;
+    itemDialog.innerHTML = '<div class="stack"><div class="row spread"><h2 id="item-dialog-title">' + title + '</h2><form method="dialog"><button class="btn outline compact">' + w('close') + '</button></form></div>' + content + '</div>';
+    if (!wasOpen) itemDialog.showModal();
+  }
+
+  function setFields(form, values) {
+    for (const [name, value] of Object.entries(values)) {
+      const input = form.elements.namedItem(name);
+      if (input && value != null) input.value = value;
+    }
+  }
+
+  async function openItemEdit(code, index) {
+    const item = state.ledger.items.find(entry => entry.code === code);
+    const row = state.ledger.rows[index];
+    const desk = window.pcDesk;
+    let rename = false;
+    try { rename = Boolean(desk && (await desk.zInfo()).ok); } catch {}
+    editDialog(nameText(item.code) + ' · ' + nameText(item.name), itemRegistration(row, index, item, rename));
+    const form = itemDialog.querySelector('[data-form="item"]');
+    form.dataset.editCode = item.code;
+    const pricing = item.pricing || {};
+    const category = item.categoryPreset ? 'custom:preset:' + item.categoryPreset : item.categoryName ? 'custom:name:' + item.categoryName : item.category;
+    setFields(form, {
+      hsn: item.hsn, gst: item.gst, category, printingMethod: item.printingMethod, notes: item.notes,
+      printCount: pricing.count, bindingRate: pricing.binding, printColor: pricing.color, printRate: pricing.unitRate,
+      paperGsm: pricing.paperGsm, coverGsm: pricing.coverGsm, insideSides: pricing.book?.insideSides, coverSides: pricing.book?.coverSides,
+      lamination: pricing.book?.lamination, bwPages: pricing.pages?.bw?.count, bwRate: pricing.pages?.bw?.unitRate,
+      colourPages: pricing.pages?.colour?.count, colourRate: pricing.pages?.colour?.unitRate,
+    });
+    if (pricing.charges?.length) {
+      const list = form.querySelector('[data-charge-list]');
+      list.innerHTML = pricing.charges.map(customChargeRow).join('');
+      list.querySelectorAll('[data-charge]').forEach((entry, at) => {
+        entry.querySelector('[name="chargeQty"]').value = pricing.charges[at].quantity;
+        entry.querySelector('[name="chargeRate"]').value = pricing.charges[at].rate;
+      });
+    }
+    form.dataset.originalCategory = form.elements.category.value;
+    form.dataset.originalInputs = itemCostSnapshot(form);
+    form.dataset.originalCost = String(itemPricing(form).rate);
+    form.elements.directRate.placeholder = item.rate ?? '';
+    updateItemFields(form);
+  }
+
+  function rateProtected(order) {
+    return order && (order.delivered > 0 || order.billedQty > 0);
+  }
+
+  function itemCostSnapshot(form) {
+    return JSON.stringify(Array.from(form.querySelectorAll('[data-print-fields] input, [data-print-fields] select, [data-custom-fields] input'), input => input.value));
+  }
+
+  function itemEditRate(form, item, calculated) {
+    const direct = parse(form.elements.directRate.value);
+    return direct ?? (String(calculated) === form.dataset.originalCost ? item.rate : calculated == null ? null : Number(calculated.toFixed(2)));
+  }
+
+  function updateScope(form, required) {
+    const scope = form.querySelector('[data-rate-scope]');
+    scope.hidden = scope.disabled = !required;
+  }
+
+  function orderRateChanged(order, qty, rate, total) {
+    return rate !== order.rate || Number(total.toFixed(2)) !== (qty === order.qty ? order.amount : Number((qty * order.rate).toFixed(2)));
+  }
+
+  function openOrderEdit(job) {
+    const order = state.ledger.orders.find(entry => entry.job === job);
+    const minimum = Math.max(0.001, order.ready || 0, order.billedQty || 0, order.delivered || 0);
+    editDialog(nameText(order.bookingNumber) + ' · ' + nameText(order.job), '<form class="stack" data-form="edit-order" data-job="' + h(job) + '">' +
+      '<div class="grid-form" data-order-amounts>' + inputValue('orderJobName', 'jobName', order.jobName || order.itemName, 'required data-title-case') +
+      inputValue('qty', 'qty', order.qty, 'required type="number" step="0.001" min="' + minimum + '"') +
+      inputValue('rate', 'rate', order.rate, 'required ' + decimal(4)) + inputValue('amount', 'total', order.amount, 'required ' + decimal(2)) + '</div>' +
+      rateScopeFields() + (order.rateHistory?.length ? '<h3>' + w('rateHistory') + '</h3><ul>' + order.rateHistory.map(entry =>
+        '<li>' + h(dateText(entry.date)) + ' · ' + nameText(entry.by) + ' · ' + h(money(entry.old)) + ' → ' + h(money(entry.new)) + ' · ' + h(entry.reason) + '</li>').join('') + '</ul>' : '') +
+      '<div>' + submit('save') + '</div></form>');
+  }
+
+  async function saveItemEdit(form, item, name, details, calculated) {
+    const next = itemEditRate(form, item, calculated);
+    const scope = form.elements.scope.value || 'forward';
+    if (next === null && scope !== 'forward') throw new Error(t('invalidAmount'));
+    const reason = form.elements.reason.value;
+    if (next !== item.rate && !form.querySelector('[data-rate-scope]').disabled && !reason.trim()) throw new Error(t('rateReason'));
+    let rollback;
+    if (name !== item.name) {
+      const desk = window.pcDesk;
+      if (!desk || !(await desk.zInfo()).ok) throw new Error(t('renameUnavailable'));
+      if (await lookUp(desk, itemPath(item))) {
+        if (typeof desk.zbRenameItem !== 'function') throw new Error(t('renameUnavailable'));
+        const parent = root + '/' + item.client;
+        const oldName = item.code + '.' + item.name;
+        const newName = item.code + '.' + name;
+        const moved = await desk.zbRenameItem(parent, oldName, newName, state.user.username);
+        if (!moved.ok) throw new Error(moved.error || t('renameUnavailable'));
+        rollback = () => desk.zbRenameItem(parent, newName, oldName, state.user.username);
+      }
+      details.name = name;
+    }
+    try {
+      const result = await api('apiItemEdit', state.token, item.code, details);
+      if (!result.ok) throw new Error(result.error || t('genericError'));
+    } catch (error) {
+      if (rollback) {
+        try { if (!(await rollback()).ok) throw new Error(t('renameUnavailable')); }
+        catch { throw new Error(message(error) + ' ' + t('renameRollbackFailed')); }
+      }
+      throw error;
+    }
+    if (next !== item.rate) {
+      try { await api('apiItemRateChange', state.token, item.code, next, scope, reason); }
+      catch (error) {
+        itemDialog.close();
+        await syncAfterSave();
+        notify(t('itemDetailsSavedRateFailed') + ' ' + message(error), true);
+        return;
+      }
+    }
+    itemDialog.close();
+    if (await syncAfterSave()) notify(t('saved'));
+  }
+
+  function fileButton(code) {
+    const count = state.fileLists.get(code)?.filter(file => file.present !== false).length;
+    return '<button type="button" class="btn outline compact" data-action="item-files" data-code="' + h(code) + '" aria-expanded="' + state.openFiles.has(code) + '">' +
+      w('itemFiles') + ' (' + h(count ?? dash) + ')</button>';
+  }
+
+  function safeFileName(name) {
+    return typeof name === 'string' && name && !/[\\/\u0000-\u001f]/.test(name) && !/^~\$|^(thumbs\.db|desktop\.ini|\.{1,2})$|\.tmp$/i.test(name);
+  }
+
+  function fileSize(size) {
+    if (!Number.isFinite(size)) return dash;
+    if (size < 1024) return quantity(size) + ' B';
+    return size < 1024 ** 2 ? quantity(Math.round(size / 102.4) / 10) + ' KB' : quantity(Math.round(size / (1024 ** 2 / 10)) / 10) + ' MB';
+  }
+
+  function filePanel(code, error = '') {
+    if (!state.openFiles.has(code)) return '';
+    const files = state.fileLists.get(code);
+    const web = !window.pcDesk ? '<p class="muted">' + w('filesDesktopNote') + '</p>' : '';
+    const warning = error ? '<p role="status">' + h(error) + '</p>' : '';
+    if (!files?.length) return web + warning + '<p class="muted">' + w(files ? 'noItemFiles' : 'loading') + '</p>';
+    return web + warning + '<div class="scroll"><table class="item-file-table">' + tableHead(['fileName', 'fileSize', 'fileModified', 'fileLabel'].concat(window.pcDesk ? ['userActions'] : [])) + '<tbody>' + files.map(file => {
+      const current = file.label || '';
+      const choices = [...new Set([...(state.fileLabels || []), ...(current ? [current] : [])])];
+      const attrs = 'data-code="' + h(code) + '" data-file="' + h(file.name) + '"';
+      const label = '<select data-item-file-label ' + attrs + ' aria-label="' + w('fileLabel') + '"' + (admin() && state.fileLabels ? '' : ' disabled') + '><option value="">' + w('choose') + '</option>' +
+        choices.map(value => '<option value="' + h(value) + '"' + (value === current ? ' selected' : '') + '>' + h(value) + '</option>').join('') + '</select>';
+      const missing = file.present === false;
+      const actions = window.pcDesk ? '<td>' + (!missing && safeFileName(file.name) ? '<div class="row">' + button('openNasFile', 'open-nas-file', 'outline compact', attrs) +
+        button('showNasFile', 'show-nas-file', 'outline compact', attrs) + '</div>' : dash) + '</td>' : '';
+      return '<tr><td>' + nameText(file.name) + (missing ? ' <span class="tag warn">' + w('fileMissing') + '</span>' : '') + '</td><td>' + h(fileSize(file.size)) +
+        '</td><td>' + h(dateText(file.modified)) + '</td><td>' + label + '</td>' + actions + '</tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+
+  const fileRequests = new Map();
+  const findFileItem = code => (state.taraItems || []).find(item => item.code === code) || state.ledger?.items.find(item => item.code === code);
+  const fileFolder = item => item.path || itemPath(item);
+  const fileElements = root => [...root.querySelectorAll('[data-file-section], [data-action="item-files"]')];
+
+  function paintFilePanels(code, error = '') {
+    for (const root of [app, ...(itemDialog.open ? [itemDialog] : [])]) {
+      for (const element of fileElements(root)) {
+        if (element.dataset.fileSection === code) {
+          const panel = element.tagName === 'TR' ? element.firstElementChild : element;
+          if (!panel.contains(document.activeElement)) panel.innerHTML = filePanel(code, error);
+        } else if (element.dataset.code === code) {
+          const count = state.fileLists.get(code)?.filter(file => file.present !== false).length;
+          element.textContent = t('itemFiles') + ' (' + (count ?? dash) + ')';
+        }
+      }
+    }
+  }
+
+  function modifiedFileDate(value) {
+    if (typeof value === 'string') return value;
+    if (!Number.isFinite(value) || value <= 0) return '';
+    const date = new Date(value < 1e12 ? value * 1000 : value);
+    return Number.isFinite(date.valueOf()) ? new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(date).replace(/ /g, '-') : '';
+  }
+
+  function loadItemFiles(code, sync = false) {
+    if (fileRequests.has(code)) return fileRequests.get(code);
+    const item = findFileItem(code);
+    const token = state.token;
+    if (!item || !token) return;
+    const request = (async () => {
+      let warning = '';
+      try {
+        let result;
+        if (sync && window.pcDesk) {
+          try {
+            const { ents } = await window.pcDesk.zDir(fileFolder(item));
+            if (!state.openFiles.has(code) || token !== state.token || !visibleFilePanel(code)) return;
+            const files = ents.filter(entry => entry.d === false && safeFileName(entry.n)).map(entry => ({ name: entry.n, size: Number(entry.s) || 0, modified: modifiedFileDate(entry.m) }));
+            result = await api('apiItemFilesSync', token, code, files);
+          } catch (error) { warning = message(error); }
+        }
+        if (!result) result = await api('apiItemFiles', token, code);
+        if (!result.ok) throw new Error(t('genericError'));
+        if (admin() && state.fileLabels === null && state.openFiles.has(code)) {
+          try { await readFileLabels(); } catch (error) { warning ||= message(error); }
+        }
+        if (token !== state.token) return;
+        state.fileLists.set(code, result.files);
+        paintFilePanels(code, warning);
+      } catch (error) {
+        if (token === state.token && state.openFiles.has(code)) paintFilePanels(code, message(error));
+      }
+    })();
+    fileRequests.set(code, request);
+    void request.finally(() => { if (fileRequests.get(code) === request) fileRequests.delete(code); });
+    return request;
+  }
+
+  function visibleFilePanel(code) {
+    return [app, ...(itemDialog.open ? [itemDialog] : [])].some(root => fileElements(root).some(element => element.dataset.fileSection === code && !element.hidden));
+  }
+
+  function scanFilePanels(root) {
+    for (const element of fileElements(root)) {
+      const code = element.dataset.code;
+      if (code && !state.fileLists.has(code)) void loadItemFiles(code);
+      if (element.dataset.fileSection && !element.hidden) void loadItemFiles(element.dataset.fileSection, true);
+    }
   }
 
   function customChargeRow() {
@@ -1090,29 +1462,30 @@ window.printCareWords = {
     removeButtons.forEach(button => { button.disabled = removeButtons.length === 1; });
     form.querySelector('[data-item-total]').hidden = print.hidden && custom.hidden;
     const { rate } = itemPricing(form);
+    if (form.dataset.editCode) {
+      const item = state.ledger.items.find(entry => entry.code === form.dataset.editCode);
+      if (!item.pricing) {
+        const legacy = selection === form.dataset.originalCategory && itemCostSnapshot(form) === form.dataset.originalInputs;
+        form.querySelectorAll('[data-print-fields] input, [data-print-fields] select, [data-custom-fields] input').forEach(input => {
+          if (input.required) input.dataset.costRequired = 'true';
+          if (input.dataset.costRequired) input.required = !legacy;
+        });
+      }
+    }
     form.elements.itemTotal.value = Number.isFinite(rate) ? money(rate) : dash;
-  }
-
-  function deliveryCell(order, index) {
-    if (order.pending <= 0) return '<span class="tag">✓ ' + w('complete') + '</span>';
-    if (state.delivery === order.job) return deliveryForm(order, true);
-    return button('delivery', 'delivery', 'outline compact', 'data-job="' + h(order.job) + '" data-row="' + index + '"');
+    if (form.dataset.editCode) {
+      const item = state.ledger.items.find(entry => entry.code === form.dataset.editCode);
+      updateScope(form, itemEditRate(form, item, rate) !== item.rate && state.ledger.orders.some(order => order.code === item.code && rateProtected(order)));
+    }
   }
 
   const deliveryToday = () => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date());
 
-  function deliveryForm(order, inline = false) {
-    const today = deliveryToday();
-    return '<form class="row delivery-form' + (inline ? ' delivery' : '') + '" data-form="delivery" data-job="' + h(order.job) + '">' +
-      field('qty', 'qty', 'required ' + decimal(3)) + field('deliveryDate', 'date', 'type="date" required max="' + today + '" value="' + today + '"') +
-      '<div class="row">' + submit(inline ? 'save' : 'recordDelivery', 'primary compact') + (inline ? button('cancel', 'cancel-delivery', 'compact') : '') + '</div></form>';
-  }
-
   function orderPanel(items, orders, index) {
-    const table = orders.length ? '<div class="scroll"><table>' + tableHead(['bookingNumber', 'client', 'orderJobName', 'job', 'item', 'qty', 'rate', 'amount', 'delivered', 'left', 'delivery']) + '<tbody>' +
+    const table = orders.length ? '<div class="scroll"><table>' + tableHead(['bookingNumber', 'client', 'orderJobName', 'job', 'item', 'qty', 'rate', 'amount', 'delivered', 'left', 'edit']) + '<tbody>' +
       orders.map(order => '<tr><td><strong>' + nameText(order.bookingNumber || dash) + '</strong></td><td>' + nameText(order.client) + '</td><td>' + nameText(order.jobName || order.itemName) +
         '</td><td><strong>' + nameText(order.job) + '</strong><br><small>' + h(dateText(order.date)) + '</small></td><td>' + nameText(order.itemName) + '<br><small>' + nameText(order.code) + '</small></td><td>' + quantity(order.qty) +
-        '</td><td class="money">' + h(money(order.rate)) + '</td><td class="money">' + h(money(order.amount)) + '</td><td>' + quantity(order.delivered) + '</td><td>' + quantity(order.pending) + '</td><td>' + deliveryCell(order, index) + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">' + w('noOrders') + '</p>';
+        '</td><td class="money">' + h(money(order.rate)) + '</td><td class="money">' + h(money(order.amount)) + '</td><td>' + quantity(order.delivered) + '</td><td>' + quantity(order.pending) + '</td><td>' + button('editPencil', 'edit-order', 'outline compact', 'data-job="' + h(order.job) + '"') + '</td></tr>').join('') + '</tbody></table></div>' : '<p class="muted">' + w('noOrders') + '</p>';
     return '<section class="subpanel"><h3>' + w('orders') + '</h3>' + orderForm(items, index) + table + '</section>';
   }
 
@@ -1126,11 +1499,17 @@ window.printCareWords = {
   }
 
   function sectionArt(key) {
+    if (!sectionImages[key]) return '<span class="section-symbol" aria-hidden="true">' + pageIcon(key) + '</span>';
     return '<span class="section-art art-' + key + '" data-image-path="master-assets/' + sectionImages[key] + '.png" aria-hidden="true"></span>';
   }
 
   function pageIcon(key) {
     return '<svg class="page-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + pageIcons[key] + '</svg>';
+  }
+
+  function sectionHeading(key, controls = '') {
+    return '<header class="section-heading">' + sectionArt(key) + '<h1>' + w(key) + '</h1>' +
+      (controls ? '<div class="section-controls">' + controls + '</div>' : '') + '</header>';
   }
 
   function workspaceScreen() {
@@ -1141,16 +1520,89 @@ window.printCareWords = {
     if (state.page === 'ledger') return ledgerScreen();
     if (state.page === 'settings') return settingsScreen();
     if (state.page === 'appRules') return rulesScreen();
+    if (state.page === 'taraFiles') return taraScreen();
+    if (state.page === 'readyStock') return '<main class="content section-page theme-readyStock">' + sectionHeading('readyStock') + readyScreen() + '</main>';
     if (!state.ledger) return '<main class="content"><h1>' + w(state.page) + '</h1>' + button('retry', 'refresh', 'outline') + '</main>';
     if (state.page === 'deliveries') return deliveriesScreen();
-    const screen = state.page === 'orderBooking' ? bookingScreen() : state.page === 'billing' ? billingScreen() : jobRegisterScreen();
-    return '<main class="content section-page theme-' + state.page + '"><header class="section-heading">' + sectionArt(state.page) + '<h1>' + w(state.page) + '</h1></header>' + screen + '</main>';
+    if (state.page === 'orderBooking') return bookingScreen();
+    if (state.page === 'jobRegister') return jobRegisterScreen();
+    return '<main class="content section-page theme-billing">' + sectionHeading('billing') + billingScreen() + '</main>';
   }
 
   function settingsScreen() {
-    return '<main class="content section-page theme-settings"><header class="section-heading"><span class="section-symbol">' + pageIcon('settings') + '</span><h1>' + w('settings') + '</h1></header>' +
-      accountSettings() + (admin() ? adminSettings() : '') +
+    return '<main class="content section-page theme-settings">' + sectionHeading('settings') +
+      accountSettings() + (admin() ? adminSettings() + '<section class="panel module-panel" data-label-settings>' + labelSettings() + '</section>' : '') +
       '<details class="panel module-panel settings-logo-options"><summary>' + w('logoChoices') + '</summary>' + logoChoices() + '</details></main>';
+  }
+
+  function labelSettings() {
+    const start = '<h2>' + w('fileLabelsHeading') + '</h2>';
+    if (!state.fileLabels) return start + '<div>' + button('loadFileLabels', 'load-file-labels', 'outline') + '</div>';
+    return start + '<ul class="file-label-list">' + state.labelDraft.map((label, index) => '<li class="row spread"><span>' + h(label) + '</span>' +
+      button('remove', 'remove-file-label', 'outline compact', 'data-index="' + index + '"') + '</li>').join('') + '</ul>' +
+      '<form class="row file-label-form" data-form="add-file-label">' + field('fileLabel', 'label', 'required maxlength="80"') + submit('addFileLabel', 'outline') + '</form>' +
+      '<div>' + button('save', 'save-file-labels', 'primary') + '</div>';
+  }
+
+  async function readFileLabels() {
+    const token = state.token;
+    const result = await api('apiFileLabels', token);
+    if (!result.ok) throw new Error(t('genericError'));
+    if (token !== state.token) return;
+    if (state.fileLabels === null) state.labelDraft = [...result.labels];
+    state.fileLabels = result.labels;
+    paintLabelSettings();
+  }
+
+  function paintLabelSettings() {
+    const panel = app.querySelector('[data-label-settings]');
+    if (panel) panel.innerHTML = labelSettings();
+  }
+
+  function taraScreen() {
+    const clients = [...new Set((state.taraItems || []).map(item => item.client))].sort((a, b) => a.localeCompare(b));
+    const controls = '<label>' + w('client') + '<select data-tara-client><option value="">' + w('deliveryAllClients') + '</option>' + clients.map(client =>
+        '<option value="' + h(client) + '"' + (client === state.taraClient ? ' selected' : '') + '>' + h(client) + '</option>').join('') + '</select></label>' +
+      '<label>' + w('search') + '<input type="search" data-tara-search value="' + h(state.taraSearch) + '" placeholder="' + w('taraSearch') + '"></label>';
+    return '<main class="content section-page theme-taraFiles">' + sectionHeading('taraFiles', controls) +
+      '<section class="panel module-panel"><div class="stack" data-tara-results>' + taraResults() + '</div></section></main>';
+  }
+
+  function taraResults() {
+    if (state.taraError) return '<p role="alert">' + h(state.taraError) + '</p><div>' + button('retry', 'load-tara', 'outline') + '</div>';
+    if (!state.taraItems) return '<p role="status">' + w('loading') + '</p>';
+    const query = state.taraSearch.trim().toLowerCase();
+    const groups = new Map();
+    for (const item of state.taraItems) {
+      if ((state.taraClient && item.client !== state.taraClient) || ![item.client, item.code, item.name].join(' ').toLowerCase().includes(query)) continue;
+      if (!groups.has(item.client)) groups.set(item.client, []);
+      groups.get(item.client).push(item);
+    }
+    if (!groups.size) return '<p>' + w('taraNoItems') + '</p>';
+    return [...groups.entries()].map(([client, items]) => '<section class="subpanel"><h2>' + nameText(client) + '</h2>' + items.map(item => {
+      const category = item.categoryPreset || item.category;
+      const categoryText = Object.hasOwn(words, category) ? w(category) : h(item.categoryName || category);
+      return '<div class="tara-item"><div class="row spread"><div><strong>' + nameText(item.code) + '</strong> · ' + nameText(item.name) + ' <span class="tag">' + categoryText + '</span></div><div class="row">' +
+        fileButton(item.code) + (window.pcDesk ? button('openFolder', 'tara-folder', 'outline compact', 'data-code="' + h(item.code) + '"') : '') + '</div></div>' +
+        '<div data-file-section="' + h(item.code) + '"' + (state.openFiles.has(item.code) ? '' : ' hidden') + '>' + filePanel(item.code) + '</div></div>';
+    }).join('') + '</section>').join('');
+  }
+
+  async function refreshTaraFiles() {
+    if (!taraAccess() || !state.user) return;
+    const token = state.token;
+    try {
+      const result = await api('apiTaraFiles', token);
+      if (!result.ok) throw new Error(t('genericError'));
+      if (token !== state.token) return;
+      state.taraItems = result.items;
+      state.taraError = '';
+      for (const item of result.items) state.fileLists.set(item.code, item.files);
+    } catch (error) {
+      if (token !== state.token) return;
+      state.taraError = message(error);
+    }
+    if (!state.loading && state.page === 'taraFiles') render();
   }
 
   function accountSettings() {
@@ -1184,19 +1636,18 @@ window.printCareWords = {
   }
 
   function rulesScreen() {
-    return '<main class="content section-page theme-settings"><header class="section-heading"><span class="section-symbol">' + pageIcon('appRules') + '</span><h1>' + w('appRules') + '</h1></header>' +
+    return '<main class="content section-page theme-settings">' + sectionHeading('appRules') +
       '<section class="panel module-panel"><p class="rules-note">' + w('ruleTitleCaseNote') + '</p><dl class="rules-list">' + ruleKeys.map(key =>
         '<div><dt>' + w(key + 'Title') + '</dt><dd>' + w(key) + '</dd></div>').join('') + '</dl></section></main>';
   }
 
   function deliveriesScreen() {
     const clients = [...new Set([...state.ledger.rows.map(row => row.name), ...state.ledger.orders.map(order => order.client)])];
-    return '<main class="content section-page theme-deliveries"><header class="section-heading"><span class="section-symbol">' + pageIcon('deliveries') + '</span><h1>' + w('deliveries') + '</h1></header>' +
-      '<section class="panel module-panel"><div class="grid-form">' +
-      '<label>' + w('userStatus') + '<select data-delivery-filter>' + ['all', 'pending', 'complete'].map(value => '<option value="' + value + '"' + (state.deliveryFilter === value ? ' selected' : '') + '>' + w('deliveryFilter-' + value) + '</option>').join('') + '</select></label>' +
+    const controls = '<label>' + w('userStatus') + '<select data-delivery-filter>' + ['all', 'pending', 'complete'].map(value => '<option value="' + value + '"' + (state.deliveryFilter === value ? ' selected' : '') + '>' + w('deliveryFilter-' + value) + '</option>').join('') + '</select></label>' +
       '<label>' + w('client') + '<select data-delivery-client><option value="">' + w('deliveryAllClients') + '</option>' + clients.map(client => '<option value="' + h(client) + '"' + (state.deliveryClient === client ? ' selected' : '') + '>' + h(client) + '</option>').join('') + '</select></label>' +
-      '<label>' + w('search') + '<input type="search" data-delivery-search value="' + h(state.deliverySearch) + '" placeholder="' + w('deliverySearch') + '"></label></div>' +
-      '<div class="scroll"><table class="delivery-orders">' + tableHead(['deliveryObNumber', 'client', 'orderJobName', 'deliveryJobId', 'item', 'deliveryBooked', 'deliveryTotal', 'left', 'userStatus']) +
+      '<label>' + w('search') + '<input type="search" data-delivery-search value="' + h(state.deliverySearch) + '" placeholder="' + w('deliverySearch') + '"></label>';
+    return '<main class="content section-page theme-deliveries">' + sectionHeading('deliveries', '<div class="delivery-toolbar">' + pendingBills() + '<div class="delivery-filters">' + controls + '</div></div>') +
+      '<section class="panel module-panel"><div class="scroll"><table class="delivery-orders">' + tableHead(['deliveryObNumber', 'client', 'orderJobName', 'deliveryJobId', 'item', 'deliveryBooked', 'readyStock', 'billedQuantity', 'deliveryTotal', 'left', 'userStatus']) +
       '<tbody id="delivery-rows">' + deliveryRows() + '</tbody></table></div></section></main>';
   }
 
@@ -1205,14 +1656,14 @@ window.printCareWords = {
     const orders = state.ledger.orders.filter(order => (!state.deliveryClient || order.client === state.deliveryClient) &&
       (state.deliveryFilter === 'all' || (order.pending > 0 ? 'pending' : 'complete') === state.deliveryFilter) &&
       [order.bookingNumber, order.client, order.jobName, order.job, order.itemName].join(' ').toLowerCase().includes(query));
-    if (!orders.length) return '<tr><td colspan="9">' + w(state.ledger.orders.length ? 'deliveryNoMatches' : 'noOrders') + '</td></tr>';
+    if (!orders.length) return '<tr><td colspan="11">' + w(state.ledger.orders.length ? 'deliveryNoMatches' : 'noOrders') + '</td></tr>';
     return orders.map(order => {
       const expanded = state.deliveryExpanded === order.job;
       return '<tr><td><button type="button" class="btn outline compact" data-action="delivery-history" data-job="' + h(order.job) + '" aria-expanded="' + expanded + '" aria-label="' + w('deliveryOpenHistory', { order: order.bookingNumber || order.job }) + '">' +
         nameText(order.bookingNumber || dash) + '<span aria-hidden="true">' + (expanded ? '▴' : '▾') + '</span></button></td><td>' + nameText(order.client) + '</td><td>' + nameText(order.jobName || order.itemName) +
-        '</td><td>' + nameText(order.job) + '</td><td>' + nameText(order.itemName) + '</td><td>' + quantity(order.qty) + '</td><td>' + quantity(order.delivered) + '</td><td>' + quantity(order.pending) +
+        '</td><td>' + nameText(order.job) + '</td><td>' + nameText(order.itemName) + '</td><td>' + quantity(order.qty) + '</td><td>' + quantity(order.ready || 0) + '</td><td>' + quantity(order.billedQty || 0) + '</td><td>' + quantity(order.delivered) + '</td><td>' + quantity(order.pending) +
         '</td><td><span class="tag' + (order.pending > 0 ? ' warn' : '') + '">' + w(order.pending > 0 ? 'deliveryFilter-pending' : 'complete') + '</span></td></tr>' +
-        (expanded ? '<tr class="delivery-detail"><td colspan="9">' + deliveryHistory(order) + '</td></tr>' : '');
+        (expanded ? '<tr class="delivery-detail"><td colspan="11">' + deliveryHistory(order) + '</td></tr>' : '');
     }).join('');
   }
 
@@ -1221,61 +1672,177 @@ window.printCareWords = {
     const recorded = entries.reduce((total, entry) => total + entry.qty, 0);
     const legacy = Math.round((order.delivered - recorded) * 1000) / 1000;
     return '<section class="subpanel"><h2>' + w('deliveryHistory') + '</h2>' +
-      (entries.length ? '<table class="delivery-history">' + tableHead(['deliveryDate', 'qty', 'deliveryBy']) + '<tbody>' +
-        entries.map(entry => '<tr><td>' + h(dateText(entry.date)) + '</td><td>' + quantity(entry.qty) + '</td><td>' + nameText(entry.by) + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">' + w('noDeliveryHistory') + '</p>') +
+      (entries.length ? '<table class="delivery-history">' + tableHead(['deliveryDate', 'qty', 'deliveryBy', 'billNumber']) + '<tbody>' +
+        entries.map(entry => '<tr><td>' + h(dateText(entry.date)) + '</td><td>' + quantity(entry.qty) + '</td><td>' + nameText(entry.by) + '</td><td>' + nameText(entry.bill || dash) + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted">' + w('noDeliveryHistory') + '</p>') +
       (legacy > 0 ? '<p class="muted">' + w('deliveryLegacy', { qty: quantity(legacy) }) + '</p>' : '') +
-      '<p><strong>' + w('deliveryTotal') + ' · ' + quantity(order.delivered) + '</strong></p>' + (order.pending > 0 ? deliveryForm(order) : '') + '</section>';
+      '<p><strong>' + w('deliveryTotal') + ' · ' + quantity(order.delivered) + '</strong></p>' + '</section>';
+  }
+
+  function clientPicker(attribute, selected) {
+    return '<label>' + w('client') + '<select ' + attribute + '><option value="">' + w('choose') + '</option>' +
+      state.ledger.rows.map(row => '<option value="' + h(row.name) + '"' + (row.name === selected ? ' selected' : '') + '>' + h(row.name) + '</option>').join('') +
+      '</select></label>';
   }
 
   function bookingScreen() {
     const { rows, items, orders } = state.ledger;
     const index = rows.findIndex(row => row.name === state.bookingClient);
-    const picker = '<div class="booking-picker grid-form"><label>' + w('client') + '<select data-booking-client><option value="">' + w('choose') + '</option>' + rows.map(row =>
-      '<option value="' + h(row.name) + '"' + (row.name === state.bookingClient ? ' selected' : '') + '>' + h(row.name) + '</option>').join('') + '</select></label></div>';
-    if (index < 0) return '<section class="panel module-panel">' + picker + '</section>';
+    const header = '<main class="content section-page theme-orderBooking">' + sectionHeading('orderBooking', clientPicker('data-booking-client', state.bookingClient));
+    if (index < 0) return header + '</main>';
     const client = rows[index].name;
     const registeredItems = related(items, client);
     const registerButton = button('jobRegister', 'navigate', 'outline', 'data-page="jobRegister" data-register-current');
-    return '<section class="panel module-panel">' + picker + (registeredItems.length
+    return header + '<section class="panel module-panel">' + (registeredItems.length
       ? orderPanel(registeredItems, related(orders, client), index)
-      : '<p>' + w('registerBeforeBooking') + '</p><div>' + registerButton + '</div>') + '</section>';
+      : '<p>' + w('registerBeforeBooking') + '</p><div>' + registerButton + '</div>') + '</section></main>';
   }
 
   function jobRegisterScreen() {
     const { rows } = state.ledger;
     const index = rows.findIndex(row => row.name === state.registerClient);
-    const picker = '<div class="booking-picker grid-form"><label>' + w('client') + '<select data-register-client><option value="">' + w('choose') + '</option>' + rows.map(row =>
-      '<option value="' + h(row.name) + '"' + (row.name === state.registerClient ? ' selected' : '') + '>' + h(row.name) + '</option>').join('') + '</select></label>' +
-      (index < 0 ? '' : nasButton(rows[index].name, null, index)) + '</div>';
-    return '<section class="panel module-panel">' + picker + (index < 0 ? '<p class="muted">' + w('registerClientPrompt') + '</p>' :
-      '<div class="banner" data-nas-warning role="status" ' + (state.offline ? '' : 'hidden') + '>' + w('offline') + '</div>' + itemRegistration(rows[index], index)) + '</section>';
+    const controls = clientPicker('data-register-client', state.registerClient) + (index < 0 ? '' : nasButton(rows[index].name, null, index));
+    return '<main class="content section-page theme-jobRegister">' + sectionHeading('jobRegister', controls) +
+      (index < 0 ? '<p class="muted section-hint">' + w('registerClientPrompt') + '</p>' :
+        '<section class="panel module-panel"><div class="banner" data-nas-warning role="status" ' + (state.offline ? '' : 'hidden') + '>' +
+        w('offline') + '</div>' + itemRegistration(rows[index], index) + '</section>') + '</main>';
+  }
+
+  async function refreshReady() {
+    state.readyData = await api('apiReadyList', state.token);
+  }
+
+  function inputValue(key, name, value, attrs = '') {
+    return field(key, name, attrs + ' value="' + h(value ?? '') + '"');
+  }
+
+  function readyScreen() {
+    const { orders = [], ready = [] } = state.readyData || {};
+    const cards = orders.map(order => {
+      const left = Math.max(0, Number((order.qty - order.ready).toFixed(3)));
+      const entries = ready.filter(entry => entry.job === order.job);
+      return '<article class="panel module-panel ready-card"><h2>' + nameText(order.jobName || order.itemName) + '</h2><p>' + nameText(order.client) + ' · ' + nameText(order.itemName) + '</p><p>' +
+        w('deliveryBooked') + ' ' + quantity(order.qty) + ' · ' + w('readyStock') + ' ' + quantity(order.ready) + ' · ' + w('left') + ' ' + quantity(left) +
+        (admin() ? ' · ' + w('billedQuantity') + ' ' + quantity(order.billedQty) + ' · ' + w('deliveryTotal') + ' ' + quantity(order.delivered) : '') + '</p>' +
+        (admin() ? (order.available > 0 ? '<div class="grid-form" data-ready-pick data-job="' + h(order.job) + '" data-client="' + h(order.client) + '"><label><input type="checkbox" data-ready-check> ' + w('billPick') + '</label>' +
+          inputValue('billPickQty', 'pickQty', order.available, 'type="number" step="0.001" min="0.001" max="' + h(order.available) + '" disabled') + '</div>' : '') :
+          (left > 0 ? '<form class="grid-form" data-form="ready-add" data-job="' + h(order.job) + '">' + field('readyQty', 'qty', 'required type="number" step="0.001" min="0.001" max="' + h(left) + '"') +
+          field('itemNotes', 'note', 'data-title-case') + submit('save') + '</form>' : '')) +
+        (entries.length ? '<ul>' + entries.map(entry => '<li>' + h(dateText(entry.date)) + ' · ' + quantity(entry.qty) + ' · ' + nameText(entry.by) +
+          (entry.note ? ' · ' + h(entry.note) : '') + '</li>').join('') + '</ul>' : '') + '</article>';
+    }).join('');
+    return '<p class="muted">' + w('staffAccessPending') + '</p>' + (!orders.length ? '<p class="panel module-panel">' + w('noOrders') + '</p>' :
+      (admin() ? '<form class="stack" data-form="bill-picks">' + cards + '<div>' + submit('sendBilling') + '</div></form>' : '<div class="stack">' + cards + '</div>'));
+  }
+
+  function billLineFields(line, correction = false) {
+    const sourceRate = line.rate;
+    return '<fieldset class="grid-form bill-line" data-bill-line data-job="' + h(line.job) + '" data-reference-rate="' + h(sourceRate) + '"><legend>' + nameText(line.code) + ' · ' + nameText(line.itemName) + '</legend>' +
+      (correction ? '<input type="hidden" name="qty" value="' + h(line.qty) + '">' : inputValue('qty', 'qty', line.qty, 'required type="number" step="0.001" min="0.001" max="' + h(state.ledger.orders.find(order => order.job === line.job)?.available ?? line.qty) + '"')) +
+      inputValue('rate', 'rate', line.rate, 'required ' + decimal(4)) + inputValue('amount', 'total', line.total, 'required ' + decimal(2)) +
+      (correction ? '' : inputValue('hsn', 'hsn', line.hsn) + inputValue('gstPercent', 'gst', line.gst, decimal(2) + ' max="100"')) +
+      inputValue('discount', 'discount', line.discount, decimal(2)) + inputValue('narration', 'narration', correction ? '' : line.narration, correction ? 'required' : '') + '</fieldset>';
+  }
+
+  function billDraftPanel(draft) {
+    return '<section class="panel module-panel"><h2>' + w('billPreview') + ' · ' + nameText(draft.client) + '</h2><p>' + w('taxPending') + '</p><p>' + w('itemTaxUpdate') + '</p>' +
+      '<form class="stack" data-form="bill-create"><div class="grid-form"><label>' + w('address') + '<textarea name="address">' + h(draft.address) + '</textarea></label>' +
+      inputValue('gstin', 'gstin', draft.gstin) + inputValue('billDate', 'date', draft.date, 'required type="date" max="' + deliveryToday() + '"') + '</div>' +
+      draft.lines.map(line => billLineFields(line)).join('') + '<div class="grid-form">' + inputValue('freight', 'freight', draft.freight || '', decimal(2)) + '</div>' +
+      '<p><output data-bill-totals></output></p><div class="row">' + submit('createBill') + button('cancel', 'cancel-bill', 'outline') + '</div></form></section>';
+  }
+
+  const billId = bill => bill.no || bill.number;
+  const billState = bill => bill.status || 'generated';
+
+  function deliverForm(bill, print = false) {
+    return '<form class="grid-form" data-form="bill-state" data-bill="' + h(billId(bill)) + '">' +
+      inputValue('deliveryDate', 'date', deliveryToday(), 'required type="date" max="' + deliveryToday() + '"') +
+      '<div class="row"><button class="btn primary" name="mode" value="deliver">' + w('markDelivered') + '</button>' +
+      (print ? '<button class="btn primary" name="mode" value="print_deliver">' + w('printDeliver') + '</button>' : '') + '</div></form>';
+  }
+
+  function pendingBills() {
+    const bills = (state.ledger.bills || []).filter(bill => bill.lines && bill.status !== 'delivered');
+    const caption = w('pendingBills') + ' (' + quantity(bills.length) + ')';
+    if (!bills.length) return '<span class="pending-bills-count">' + caption + '</span>';
+    return '<details class="pending-bills-menu"><summary>' + caption + '</summary><div class="stack pending-bills-list">' + bills.map(bill =>
+      '<div class="subpanel"><strong>' + nameText(billId(bill)) + ' · ' + nameText(bill.client) + ' · ' + h(money(bill.total)) + '</strong>' +
+      deliverForm(bill) + '</div>').join('') + '</div></details>';
+  }
+
+  function billDetail(bill) {
+    const lines = bill.lines || [];
+    return '<section class="panel module-panel stack"><article class="print-invoice stack"><h2>Print Care · ' + nameText(billId(bill)) + '</h2><p>' + nameText(bill.client) +
+      ' · ' + h(dateText(bill.date)) + '</p><p class="invoice-address">' + h(bill.address || '') + '</p><p>' + w('gstin') + ' ' + h(bill.gstin || dash) + '</p><div class="scroll"><table>' +
+      tableHead(['item', 'hsn', 'qty', 'rate', 'amount', 'discount', 'gstPercent', 'gstAmount']) + '<tbody>' + lines.map(line =>
+        '<tr><td>' + nameText(line.code) + ' · ' + nameText(line.itemName) + (line.narration ? '<br><small>' + h(line.narration) + '</small>' : '') + '</td><td>' + h(line.hsn ?? dash) + '</td><td>' + quantity(line.qty) + '</td><td>' + h(money(line.rate, 4)) +
+        '</td><td>' + h(money(line.total)) + '</td><td>' + h(money(line.discount)) + '</td><td>' + h(line.gst ?? dash) + '</td><td>' + h(money(line.tax)) + '</td></tr>').join('') +
+      '</tbody></table></div><p>' + w('freight') + ' ' + h(money(bill.freight || 0)) + ' · ' + w('billTotal') + ' <strong>' + h(money(bill.total)) + '</strong></p></article>' +
+      '<p>' + w('printFormatPending') + '</p><p>' + w('billState-' + billState(bill)) + (bill.deliveredOn ? ' · ' + h(dateText(bill.deliveredOn)) : '') + '</p><div class="row">' +
+      button('printBill', 'print-bill', 'outline') + (lines.length ? button('onlyPrint', 'only-print', 'outline', 'data-bill="' + h(billId(bill)) + '"') : '') + '</div>' +
+      (lines.length && bill.status !== 'delivered' ? deliverForm(bill, true) : '') + lines.map((line, index) =>
+        '<details><summary>' + w('billCorrection') + ' · ' + nameText(line.code) + '</summary><form class="stack" data-form="bill-adjust" data-bill="' + h(billId(bill)) + '" data-line="' + index + '">' +
+        billLineFields(line, true) + '<div>' + submit('save') + '</div></form></details>').join('') +
+      (bill.corrections?.length ? '<h3>' + w('correctionHistory') + '</h3><ul>' + bill.corrections.map(entry =>
+        '<li>' + h(dateText(entry.date)) + ' · ' + nameText(entry.by) + ' · ' + h(money(entry.old.total - entry.old.discount)) + ' → ' + h(money(entry.new.total - entry.new.discount)) + ' · ' + h(entry.reason) + '</li>').join('') + '</ul>' : '') + '</section>';
   }
 
   function billingScreen() {
     const { orders, bills = [] } = state.ledger;
-    const byJob = new Map(bills.map(bill => [bill.job, bill]));
-    return orders.length ? '<section class="panel scroll"><table class="billing-grid">' + tableHead(['bookingNumber', 'job', 'client', 'item', 'qty', 'rate', 'amount', 'gstPercent', 'gstAmount', 'billTotal', 'billNumber']) + '<tbody>' + orders.map(order => {
-      const bill = byJob.get(order.job);
-      const amounts = bill || order.billing || { subtotal: order.amount, total: order.amount };
-      return '<tr><td>' + nameText(order.bookingNumber || dash) + '</td><td>' + nameText(order.job) + '</td><td>' + nameText(order.client) + '</td><td>' + nameText(order.itemName) +
-        '</td><td class="money">' + h(quantity(order.qty)) + '</td><td class="money">' + h(money(order.rate)) + '</td><td class="money">' + h(money(amounts.subtotal)) +
-        '</td><td>' + (amounts.gst == null ? dash : h(amounts.gst + '%')) + '</td><td class="money">' + h(money(amounts.tax)) + '</td><td class="money">' + h(money(amounts.total)) + '</td><td>' + (bill
-          ? '<strong>' + nameText(bill.number) + '</strong><br><small>' + h(dateText(bill.date)) + '</small>'
-          : button('createBill', 'create-bill', 'primary compact', 'data-job="' + h(order.job) + '"')) + '</td></tr>';
-    }).join('') + '</tbody></table></section>' : '<p class="panel module-panel">' + w('noOrders') + '</p>';
+    const bill = bills.find(entry => billId(entry) === state.billNo);
+    return (state.billDraft ? billDraftPanel(state.billDraft) : '') + (bill ? billDetail(bill) : '') +
+      '<section class="panel module-panel"><h2>' + w('bills') + '</h2>' + (bills.length ? '<ul class="bill-list">' + bills.map(entry =>
+        '<li>' + button('openBill', 'open-bill', 'outline compact', 'data-bill="' + h(billId(entry)) + '"') + ' <strong>' + nameText(billId(entry)) + '</strong> · ' + h(dateText(entry.date)) +
+        ' · ' + nameText(entry.client) + ' · ' + h(money(entry.total)) + ' · ' + w('billState-' + billState(entry)) + '</li>').join('') + '</ul>' : '<p>' + w('noBills') + '</p>') + '</section>' +
+      '<section class="panel module-panel"><h2>' + w('bookedWork') + '</h2>' + (orders.length ? '<div class="scroll"><table>' +
+      tableHead(['bookingNumber', 'client', 'orderJobName', 'item', 'qty', 'rate', 'amount', 'readyStock', 'billedQuantity', 'deliveryTotal']) + '<tbody>' + orders.map(order =>
+        '<tr><td>' + nameText(order.bookingNumber || dash) + '</td><td>' + nameText(order.client) + '</td><td>' + nameText(order.jobName || order.itemName) + '</td><td>' + nameText(order.itemName) +
+        '</td><td>' + quantity(order.qty) + '</td><td>' + h(money(order.rate)) + '</td><td>' + h(money(order.amount)) + '</td><td>' + quantity(order.ready || 0) +
+        '</td><td>' + quantity(order.billedQty || 0) + '</td><td>' + quantity(order.delivered) + '</td></tr>').join('') + '</tbody></table></div>' : '<p>' + w('noOrders') + '</p>') + '</section>';
+  }
+
+  function lineValues(line) {
+    const value = name => line.querySelector('[name="' + name + '"]')?.value;
+    return { job: line.dataset.job, qty: Number(value('qty')), rate: Number(value('rate')), total: Number(value('total')), discount: Number(value('discount')),
+      gst: parse(value('gst') || ''), hsn: value('hsn') || null, narration: value('narration') };
+  }
+
+  function updateBillTotals(form) {
+    const output = form.querySelector('[data-bill-totals]');
+    if (!output) return;
+    let net = 0, tax = 0;
+    for (const line of form.querySelectorAll('[data-bill-line]')) {
+      const { qty, rate, total, gst, discount } = lineValues(line);
+      const amount = Math.round((total - discount + Number.EPSILON) * 100) / 100;
+      net += amount;
+      tax += Number((amount * (gst || 0) / 100).toFixed(2));
+      line.querySelector('[name="narration"]').required = discount > 0 || rate < Number(line.dataset.referenceRate) || total + 0.005 < qty * Number(line.dataset.referenceRate);
+      const discountInput = line.querySelector('[name="discount"]');
+      discountInput.setCustomValidity(discount > total ? t('discountLimit') : '');
+    }
+    const freight = Number(form.elements.freight.value);
+    output.textContent = t('subtotalNet') + ' ' + money(net) + ' · ' + t('gstAmount') + ' ' + money(tax) + ' · ' + t('freight') + ' ' + money(freight) + ' · ' + t('billTotal') + ' ' + money(net + tax + freight);
+  }
+
+  function updateAmounts(input, container) {
+    if (!container || !['qty', 'rate', 'total'].includes(input.name)) return;
+    const fieldFor = name => container.querySelector('[name="' + name + '"]');
+    const qty = Number(fieldFor('qty').value);
+    if (input.name === 'total' && qty > 0) fieldFor('rate').value = Number((Number(input.value) / qty).toFixed(4));
+    if (input.name !== 'total') fieldFor('total').value = (qty * Number(fieldFor('rate').value)).toFixed(2);
   }
 
   function ledgerScreen() {
     if (!state.ledger) return '<main class="content"><h1>' + w('ledger') + '</h1><div>' + button('retry', 'refresh', 'outline') + '</div></main>';
     const { rows } = state.ledger;
     const set = rows.filter(row => row.bal != null).length;
-    const total = rows.reduce((sum, row) => sum + (row.bal ?? 0) + (row.booked ?? 0), 0);
+    const total = rows.reduce((sum, row) => sum + (row.bal ?? 0) + (row.billed ?? 0), 0);
     const pending = rows.reduce((sum, row) => sum + (row.pend ?? 0), 0);
     return '<main class="content section-page theme-ledger" aria-label="' + w('ledger') + '">' +
-      '<div class="summary">' + metric('balance', money(total)) + metric('pending', money(pending)) + metric('clients', quantity(rows.length), '<small>' + w('openingFilled', { a: set, b: rows.length }) + '</small>') + '</div>' +
-      '<div class="banner" data-nas-warning role="status" ' + (state.offline ? '' : 'hidden') + '>' + w('offline') + '</div><section class="panel"><div class="panel-head row spread"><h2>' + w('clients') +
-      '</h2><input class="search" type="search" data-search aria-label="' + w('search') + '" placeholder="' + w('search') + '" value="' + h(state.search) + '"></div><div class="scroll"><table class="ledger">' +
-      tableHead(['client', 'opening', 'balance', 'folder', 'work']) + '<tbody id="ledger-rows">' + ledgerRows() + '</tbody></table></div><form class="add-client row" data-form="client">' +
+      '<div class="summary ledger-toolbar">' + metric('balance', money(total)) + metric('pending', money(pending)) + metric('clients', quantity(rows.length), '<small>' + w('openingFilled', { a: set, b: rows.length }) + '</small>') +
+      '<label class="ledger-search">' + w('search') + '<input class="search" type="search" data-search placeholder="' + w('search') + '" value="' + h(state.search) + '"></label></div>' +
+      '<div class="banner" data-nas-warning role="status" ' + (state.offline ? '' : 'hidden') + '>' + w('offline') + '</div><section class="panel" aria-label="' + w('clients') + '"><div class="scroll"><table class="ledger">' +
+      tableHead(['client', 'opening', 'deliveredBills', 'balance', 'pending', 'folder', 'work']) + '<tbody id="ledger-rows">' + ledgerRows() + '</tbody></table></div><form class="add-client row" data-form="client">' +
       '<div class="combo"><label>' + w('clientName') + '<input name="client" required data-title-case role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="client-options" autocomplete="off"></label><div class="options" id="client-options" role="listbox" hidden></div></div>' + submit('addClient') + '</form></section></main>';
   }
 
@@ -1292,7 +1859,7 @@ window.printCareWords = {
     }
     const initials = String(state.user.name || state.user.username || '').trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('');
     const today = admin() ? state.ledger?.today : null;
-    const navigation = '<nav id="workspace-navigation" class="workspace-nav" aria-label="' + w('home') + '">' + (admin() ? pages : ['settings']).map(key =>
+    const navigation = '<nav id="workspace-navigation" class="workspace-nav" aria-label="' + w('home') + '">' + visiblePages().map(key =>
       '<button type="button" class="btn nav-link theme-' + key + '" data-action="navigate" data-page="' + key + '"' +
       (state.page === key ? ' aria-current="page"' : '') + '>' + pageIcon(key) + w(key) + '</button>').join('') + '</nav>';
     app.innerHTML = '<div class="shell master-shell"><aside class="sidebar' + (state.menuOpen ? ' menu-open' : '') + '" data-image-path="master-assets/sidebar-wave.png"><div class="sidebar-header">' + brand() +
@@ -1300,12 +1867,15 @@ window.printCareWords = {
       '</aside><div class="workspace"><header class="topbar row spread"><div class="identity"><span class="avatar" aria-hidden="true">' + h(initials) + '</span><span class="identity-copy">' + nameText(state.user.name || state.user.username) +
       '<small class="role-tag">' + w(admin() ? 'dashboardAdmin' : 'dashboardStaff') + '</small></span></div>' +
       '<div class="row topbar-actions">' + (today ? '<time class="date">' + pageIcon('date') + h(dateText(today, 'long')) + '</time>' : '') + language() +
-      '<button type="button" class="btn outline compact" data-action="logout">' + pageIcon('signout') + w('logout') + '</button></div></header>' + (admin() ? workspaceScreen() : settingsScreen()) + '</div></div>';
+      '<button type="button" class="btn outline compact" data-action="logout">' + pageIcon('signout') + w('logout') + '</button></div></header>' + (workspaceScreen()) + '</div></div>';
     for (const element of app.querySelectorAll('[data-image-path]')) {
       const path = element.dataset.imagePath;
       const resolved = imagePath(path);
       if (resolved !== path) element.style.setProperty('--master-art', 'url(' + JSON.stringify(resolved) + ')');
     }
+    const draftForm = app.querySelector('[data-form="bill-create"]');
+    if (draftForm) updateBillTotals(draftForm);
+    scanFilePanels(app);
   }
 
   function notify(message, error = false) {
@@ -1351,6 +1921,7 @@ window.printCareWords = {
 
   function storeSession(result, remember = true) {
     state.user = result.user;
+    state.tabs = Array.isArray(result.tabs) ? result.tabs : [];
     state.token = result.token;
     state.remember = remember ? result.remember || '' : '';
     storage.set('up_token', state.token);
@@ -1362,7 +1933,16 @@ window.printCareWords = {
     state.token = '';
     state.remember = '';
     state.user = null;
-    state.ledger = null;
+    state.tabs = [];
+    state.taraItems = state.fileLabels = null;
+    state.taraError = state.taraClient = state.taraSearch = '';
+    state.labelDraft = [];
+    state.fileLists.clear();
+    state.openFiles.clear();
+    fileRequests.clear();
+    state.ledger = state.readyData = state.billDraft = null;
+    state.billNo = '';
+    state.billNo = '';
     state.adminOverview = null;
     state.adminOverviewError = '';
     state.page = 'home';
@@ -1370,7 +1950,7 @@ window.printCareWords = {
     state.registerClient = '';
     state.auth = 'welcome';
     state.menuOpen = false;
-    state.expanded = state.editing = state.delivery = null;
+    state.expanded = state.editing = null;
     state.deliveryExpanded = null;
     state.deliveryFilter = 'all';
     state.deliveryClient = state.deliverySearch = '';
@@ -1417,8 +1997,10 @@ window.printCareWords = {
   async function entered(announce = true) {
     if (announce) post({ pc: 'loggedIn' });
     postBar();
-    if (!admin()) state.page = 'settings';
+    if (!admin()) state.page = state.tabs.includes('readyStock') ? 'readyStock' : taraAccess() ? 'taraFiles' : 'settings';
     await refreshLedger();
+    if (state.page === 'readyStock') await refreshReady();
+    if (state.page === 'taraFiles' && taraAccess()) await refreshTaraFiles();
   }
 
   async function refreshAdminOverview() {
@@ -1438,7 +2020,11 @@ window.printCareWords = {
   async function boot() {
     try {
       if (state.token) {
-        try { state.user = (await api('apiMyTabs', state.token)).user; }
+        try {
+          const session = await api('apiMyTabs', state.token);
+          state.user = session.user;
+          state.tabs = Array.isArray(session.tabs) ? session.tabs : [];
+        }
         catch (error) { if (!message(error).includes('SESSION_EXPIRED')) throw error; }
       }
       if (!state.user && (state.token || state.remember) && !await resume()) resetSession();
@@ -1659,9 +2245,11 @@ window.printCareWords = {
   }
 
   async function submitItem(form, row) {
-    const name = titleCase(form.elements.itemName.value.trim());
+    const editing = state.ledger.items.find(item => item.code === form.dataset.editCode);
+    const name = form.elements.itemName && !form.elements.itemName.disabled ? titleCase(form.elements.itemName.value.trim()) : editing?.name;
     if (!name) throw new Error(t('invalidItem'));
-    const { rate, pricing } = itemPricing(form);
+    const unchangedLegacyCost = editing && !editing.pricing && form.elements.category.value === form.dataset.originalCategory && itemCostSnapshot(form) === form.dataset.originalInputs;
+    const { rate, pricing } = unchangedLegacyCost ? { rate: itemPricing(form).rate, pricing: editing.pricing } : itemPricing(form);
     if (pricing && (!Number.isFinite(rate) || rate < 0)) throw new Error(t('invalidPricing'));
     const selection = form.elements.category.value;
     const category = selection.startsWith('custom:') ? 'custom' : selection;
@@ -1679,6 +2267,7 @@ window.printCareWords = {
       notes: titleCase(form.elements.notes.value.trim()),
       pricing,
     };
+    if (editing) return saveItemEdit(form, editing, name, details, rate);
     const result = await api('apiItemAdd', state.token, row.name, name, rate == null ? null : Number(rate.toFixed(2)), details);
     if (!result.ok) throw new Error(t('genericError'));
     if (itemDialog.contains(form)) itemDialog.close();
@@ -1715,19 +2304,6 @@ window.printCareWords = {
     if (await syncAfterSave()) notify(t('saved') + (result.order?.bookingNumber ? ' ' + result.order.bookingNumber : ''));
   }
 
-  async function submitDelivery(form) {
-    const order = state.ledger.orders.find(entry => entry.job === form.dataset.job);
-    const qty = parse(form.elements.qty.value);
-    if (!order || !Number.isFinite(qty) || qty <= 0) throw new Error(t('qtyError'));
-    if (qty > order.pending) throw new Error(t('deliveryLimit'));
-    const date = form.elements.date.value;
-    if (!date || date > deliveryToday()) throw new Error(t('invalidDeliveryDate'));
-    if (!await ask(t('delivery'), t('deliveryConfirmDate', { job: order.job, qty: quantity(qty), date: dateText(date) }))) return false;
-    if (!(await api('apiDeliveryAdd', state.token, order.job, qty, date)).ok) throw new Error(t('genericError'));
-    state.delivery = null;
-    return true;
-  }
-
   app.addEventListener('submit', event => {
     const form = event.target;
     if (!form.dataset.form || form.dataset.form === 'item') return;
@@ -1735,6 +2311,55 @@ window.printCareWords = {
     void act(event.submitter, async () => {
       const row = state.ledger?.rows[form.dataset.row];
       switch (form.dataset.form) {
+        case 'ready-add':
+          await api('apiReadyAdd', state.token, form.dataset.job, Number(form.elements.qty.value), titleCase(form.elements.note.value));
+          await refreshReady();
+          render();
+          notify(t('saved'));
+          return;
+        case 'bill-picks': {
+          const selected = Array.from(form.querySelectorAll('[data-ready-pick]')).filter(entry => entry.querySelector('[data-ready-check]').checked);
+          if (!selected.length) throw new Error(t('billSelect'));
+          const client = selected[0].dataset.client;
+          if (selected.some(entry => entry.dataset.client !== client)) throw new Error(t('oneBillClient'));
+          const picks = selected.map(entry => ({ job: entry.dataset.job, qty: Number(entry.querySelector('[name="pickQty"]').value) }));
+          const { draft } = await api('apiBillPreview', state.token, client, picks);
+          state.billDraft = draft;
+          state.billNo = null;
+          state.page = 'billing';
+          render();
+          return;
+        }
+        case 'bill-create': {
+          const { address, gstin, date, freight } = form.elements;
+          const lines = Array.from(form.querySelectorAll('[data-bill-line]'), lineValues);
+          const { bill } = await api('apiBillCreate', state.token, { client: state.billDraft.client, address: address.value, gstin: gstin.value, date: date.value, freight: Number(freight.value), lines });
+          state.billDraft = null;
+          state.billNo = bill.no;
+          break;
+        }
+        case 'bill-state': {
+          const mode = event.submitter?.value || 'deliver';
+          if (mode === 'print_deliver') window.print();
+          await api('apiBillSetState', state.token, form.dataset.bill, mode, form.elements.date.value);
+          break;
+        }
+        case 'bill-adjust': {
+          const { discount, rate, total, narration } = lineValues(form.querySelector('[data-bill-line]'));
+          await api('apiBillAdjust', state.token, form.dataset.bill, Number(form.dataset.line), { discount, rate, total, narration });
+          break;
+        }
+        case 'add-file-label': {
+          if (!admin()) return;
+          const raw = form.elements.label.value.trim();
+          if (!/^[\x20-\x7e]+$/.test(raw)) throw new Error(t('fileLabelEnglish'));
+          const label = state.fileLabels.find(entry => entry.toLowerCase() === raw.toLowerCase()) || titleCase(raw);
+          if (state.labelDraft.some(entry => entry.toLowerCase() === label.toLowerCase())) throw new Error(t('fileLabelDuplicate'));
+          state.labelDraft.push(label);
+          paintLabelSettings();
+          app.querySelector('[data-form="add-file-label"] input')?.focus();
+          return;
+        }
         case 'change-password': {
           const { oldPassword, newPassword, repeatPassword } = form.elements;
           if (newPassword.value !== repeatPassword.value) throw new Error(t('passMismatch'));
@@ -1760,7 +2385,6 @@ window.printCareWords = {
         case 'client': await addClient(titleCase(form.elements.client.value), form); return;
         case 'opening': if (!await submitOpening(form, row)) return; break;
         case 'order': await submitOrder(form, row); return;
-        case 'delivery': if (!await submitDelivery(form)) return; break;
         default: return;
       }
       if (await syncAfterSave()) notify(t('saved'));
@@ -1814,6 +2438,46 @@ window.printCareWords = {
       return null;
     }
   }
+
+  app.addEventListener('change', event => {
+    const check = event.target.closest('[data-ready-check]');
+    if (!check) return;
+    const pick = check.closest('[data-ready-pick]');
+    const others = Array.from(check.form.querySelectorAll('[data-ready-check]:checked'));
+    if (others.some(other => other.closest('[data-ready-pick]').dataset.client !== pick.dataset.client)) {
+      check.checked = false;
+      notify(t('oneBillClient'), true);
+    }
+    pick.querySelector('[name="pickQty"]').disabled = !check.checked;
+  });
+
+  document.addEventListener('input', event => {
+    const line = event.target.closest('[data-bill-line], [data-order-amounts]');
+    if (line) updateAmounts(event.target, line);
+    if (event.target.form?.dataset.form === 'edit-order') {
+      const form = event.target.form;
+      const order = state.ledger.orders.find(entry => entry.job === form.dataset.job);
+      updateScope(form, rateProtected(order) && orderRateChanged(order, Number(form.elements.qty.value), Number(form.elements.rate.value), Number(form.elements.total.value)));
+    }
+    if (event.target.form?.dataset.form === 'bill-create') {
+      const form = event.target.form;
+      if (event.target.name === 'date') {
+        for (const entry of form.querySelectorAll('[data-bill-line]')) {
+          const order = state.ledger.orders.find(order => order.job === entry.dataset.job);
+          const item = state.ledger.items.find(item => item.code === order.code);
+          const date = event.target.value;
+          const rate = order.todayRates?.[date] ?? item?.todayRates?.[date] ?? order.rate;
+          const rateInput = entry.querySelector('[name="rate"]');
+          if (Number(rateInput.value) === Number(entry.dataset.referenceRate) && rate !== Number(rateInput.value)) {
+            rateInput.value = rate;
+            updateAmounts(rateInput, entry);
+          }
+          entry.dataset.referenceRate = rate;
+        }
+      }
+      updateBillTotals(form);
+    }
+  });
 
   document.addEventListener('input', event => {
     const form = event.target.form;
@@ -1917,6 +2581,11 @@ window.printCareWords = {
 
   app.addEventListener('input', event => {
     const input = event.target;
+    if (input.matches('[data-tara-search]')) {
+      state.taraSearch = input.value;
+      paintTaraResults();
+      return;
+    }
     if (input.matches('[data-delivery-search]')) {
       state.deliverySearch = input.value;
       document.getElementById('delivery-rows').innerHTML = deliveryRows();
@@ -1934,6 +2603,11 @@ window.printCareWords = {
   });
   app.addEventListener('change', event => {
     const input = event.target;
+    if (input.matches('[data-tara-client]')) {
+      state.taraClient = input.value;
+      paintTaraResults();
+      return;
+    }
     if (input.matches('[data-delivery-filter], [data-delivery-client]')) {
       if (input.matches('[data-delivery-filter]')) state.deliveryFilter = input.value;
       else state.deliveryClient = input.value;
@@ -1969,6 +2643,33 @@ window.printCareWords = {
     }
   });
 
+  function paintTaraResults() {
+    const results = app.querySelector('[data-tara-results]');
+    if (results) { results.innerHTML = taraResults(); scanFilePanels(results); }
+  }
+
+  document.addEventListener('change', event => {
+    const select = event.target;
+    if (!select.matches('[data-item-file-label]') || !admin()) return;
+    const { code, file } = select.dataset;
+    const files = state.fileLists.get(code) || [];
+    const previous = files.find(entry => entry.name === file);
+    if (!previous) return;
+    if (state.busy) { select.value = previous.label || ''; return; }
+    void act(select, async () => {
+      try {
+        await fileRequests.get(code);
+        const result = await api('apiItemFileLabel', state.token, code, file, select.value);
+        if (!result.ok) throw new Error(t('genericError'));
+        state.fileLists.set(code, (state.fileLists.get(code) || []).map(entry => entry.name === file ? result.file : entry));
+        notify(t('saved'));
+      } catch (error) {
+        select.value = previous.label || '';
+        throw error;
+      }
+    });
+  });
+
   function repaintRows() {
     const rows = document.getElementById('ledger-rows');
     if (rows) rows.innerHTML = ledgerRows();
@@ -1985,6 +2686,23 @@ window.printCareWords = {
     const control = event.target.closest('[data-action]');
     if (!control || state.busy) return;
     const action = control.dataset.action;
+    if (action === 'item-files' && taraAccess()) {
+      const code = control.dataset.code;
+      const root = itemDialog.contains(control) ? itemDialog : app;
+      const opening = control.getAttribute('aria-expanded') !== 'true';
+      if (opening) state.openFiles.add(code); else state.openFiles.delete(code);
+      for (const element of fileElements(root)) {
+        if (element.dataset.fileSection === code) element.hidden = !opening;
+        if (element.dataset.code === code) element.setAttribute('aria-expanded', String(opening));
+      }
+      paintFilePanels(code);
+      if (opening) {
+        const pending = fileRequests.get(code);
+        if (pending) void pending.then(() => { if (state.openFiles.has(code) && visibleFilePanel(code)) void loadItemFiles(code, true); });
+        else void loadItemFiles(code, true);
+      }
+      return;
+    }
     if (action === 'delivery-history' && admin() && state.page === 'deliveries') {
       const job = control.dataset.job;
       state.deliveryExpanded = state.deliveryExpanded === job ? null : job;
@@ -2005,15 +2723,17 @@ window.printCareWords = {
       app.querySelector('[data-logo="' + selectedLogo + '"]')?.focus();
       return;
     }
-    if (action === 'navigate' && state.user && (admin() ? pages.includes(control.dataset.page) : control.dataset.page === 'settings')) {
+    if (action === 'navigate' && state.user && visiblePages().includes(control.dataset.page)) {
       state.menuOpen = false;
+      state.openFiles.clear();
       if ('registerCurrent' in control.dataset) state.registerClient = state.bookingClient;
       state.page = control.dataset.page;
-      state.delivery = null;
       render();
       app.querySelector('main').setAttribute('tabindex', '-1');
       app.querySelector('main').focus();
-      if (admin() && state.page === 'settings') void act(null, refreshAdminOverview);
+      if (admin() && state.page === 'settings') void act(null, async () => { await refreshAdminOverview(); await readFileLabels(); });
+      if (state.page === 'taraFiles') void refreshTaraFiles();
+      if (state.page === 'readyStock') void act(null, async () => { await refreshReady(); if (state.page === 'readyStock') render(); });
       return;
     }
     if (action === 'lang') {
@@ -2031,20 +2751,72 @@ window.printCareWords = {
       openItems(row, control.dataset.row);
       return;
     }
-    if (['orders', 'edit-opening', 'cancel-opening', 'delivery', 'cancel-delivery'].includes(action)) {
+    if (['orders', 'edit-opening', 'cancel-opening'].includes(action)) {
       if (action === 'orders') {
         state.expanded = state.expanded?.name === row.name && state.expanded?.kind === action ? null : { name: row.name, kind: action };
-        state.delivery = null;
-      }
+        }
       if (action === 'edit-opening' || action === 'cancel-opening') state.editing = action === 'edit-opening' ? row.name : null;
-      if (action === 'delivery' || action === 'cancel-delivery') state.delivery = action === 'delivery' ? control.dataset.job : null;
       repaintRows();
       if (action === 'edit-opening') app.querySelector('[data-form="opening"][data-row="' + control.dataset.row + '"] input')?.focus();
-      if (action === 'delivery') app.querySelector('[data-form="delivery"] input')?.focus();
       return;
     }
     void act(control, async () => {
       switch (action) {
+        case 'edit-item':
+          await openItemEdit(control.dataset.code, Number(control.dataset.row));
+          break;
+        case 'edit-order':
+          openOrderEdit(control.dataset.job);
+          break;
+        case 'open-bill':
+          state.billNo = control.dataset.bill;
+          state.billDraft = null;
+          render();
+          app.querySelector('.print-invoice')?.scrollIntoView({ block: 'start' });
+          break;
+        case 'cancel-bill':
+          state.billDraft = null;
+          render();
+          break;
+        case 'print-bill':
+          window.print();
+          break;
+        case 'only-print':
+          window.print();
+          await api('apiBillSetState', state.token, control.dataset.bill, 'print_only');
+          await syncAfterSave();
+          break;
+
+        case 'load-tara': await refreshTaraFiles(); break;
+        case 'load-file-labels': if (admin()) await readFileLabels(); break;
+        case 'remove-file-label':
+          if (admin()) { state.labelDraft.splice(Number(control.dataset.index), 1); paintLabelSettings(); }
+          break;
+        case 'save-file-labels': {
+          if (!admin()) return;
+          const result = await api('apiFileLabelSave', state.token, state.labelDraft);
+          if (!result.ok) throw new Error(t('genericError'));
+          state.fileLabels = result.labels;
+          state.labelDraft = [...result.labels];
+          paintLabelSettings();
+          notify(t('saved'));
+          break;
+        }
+        case 'open-nas-file':
+        case 'show-nas-file':
+        case 'tara-folder': {
+          const desk = window.pcDesk;
+          const item = findFileItem(control.dataset.code);
+          if (!desk || !item || !taraAccess()) return;
+          const folder = fileFolder(item);
+          if (action === 'tara-folder') { await desk.zbShow(folder); break; }
+          const file = control.dataset.file;
+          if (!safeFileName(file) || !state.fileLists.get(item.code)?.some(entry => entry.name === file && entry.present !== false)) return;
+          const path = folder + '/' + file;
+          if (action === 'open-nas-file' && typeof desk.zbOpen === 'function') await desk.zbOpen(path);
+          else await desk.zbShow(path);
+          break;
+        }
         case 'load-users': await refreshAdminOverview(); break;
         case 'copy-invite': {
           const user = admin() && state.adminOverview?.users.find(user => user.username === control.dataset.username);
@@ -2081,23 +2853,24 @@ window.printCareWords = {
           render();
           void pollNas();
           break;
-        case 'create-bill': {
-          const result = await api('apiBillCreate', state.token, control.dataset.job);
+        case 'remove-client': {
+          if (!admin() || !row) return;
+          const confirmation = t('removeConfirm', { name: row.name }) +
+            (row.bal == null ? '' : '\n' + t('removeBalance', { amount: money(row.bal) }));
+          if (!await ask(t('removeClient'), confirmation)) return;
+          const result = await api('apiClientRemove', state.token, row.name);
           if (!result.ok) throw new Error(t('genericError'));
-          if (await syncAfterSave()) notify(t('saved') + ' ' + result.bill.number);
+          if (state.expanded?.name === row.name) state.expanded = null;
+          if (state.editing === row.name) state.editing = null;
+          if (state.bookingClient === row.name) state.bookingClient = '';
+          if (state.registerClient === row.name) state.registerClient = '';
+          if (await syncAfterSave()) notify(t('saved'));
           break;
         }
         case 'choose-client': {
           const form = control.closest('form');
           hideOptions(form.elements.client);
           await addClient(control.dataset.name, form);
-          break;
-        }
-        case 'remove': {
-          const explanation = t('removeConfirm', { name: row.name }) + (row.bal == null ? '' : '\n' + t('removeBalance', { amount: money(row.bal) }));
-          if (!await ask(t('remove'), explanation)) return;
-          if (!(await api('apiClientRemove', state.token, row.name)).ok) throw new Error(t('genericError'));
-          if (await syncAfterSave()) notify(t('saved'));
           break;
         }
         case 'nas': {
@@ -2109,6 +2882,19 @@ window.printCareWords = {
     });
   }
   app.addEventListener('click', handleClick);
+  itemDialog.addEventListener('submit', event => {
+    const form = event.target;
+    if (form.dataset.form !== 'edit-order') return;
+    event.preventDefault();
+    void act(event.submitter, async () => {
+      const { jobName, qty, rate, total, reason, scope } = form.elements;
+      await api('apiOrderEdit', state.token, form.dataset.job, { jobName: titleCase(jobName.value.trim()), qty: Number(qty.value),
+        rate: Number(rate.value), total: Number(total.value), reason: reason.value, scope: scope.value || 'forward' });
+      itemDialog.close();
+      if (await syncAfterSave()) notify(t('saved'));
+    });
+  });
+
   itemDialog.addEventListener('click', handleClick);
 
   window.addEventListener('message', event => {
@@ -2121,6 +2907,10 @@ window.printCareWords = {
   });
   window.addEventListener('focus', pollNas);
   window.setInterval(pollNas, 8000);
+  window.setInterval(() => {
+    if (!window.pcDesk || !state.user || state.busy) return;
+    for (const code of state.openFiles) if (visibleFilePanel(code)) void loadItemFiles(code, true);
+  }, 8000);
   render();
   void boot();
 })();
