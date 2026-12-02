@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Print Care — नया रूप</title>
+<meta name="description" content="Print Care">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Print Care">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  html, body { margin: 0; height: 100%; background: #eef2f9; overflow: hidden; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #ld { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        font: 16px "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; color: #1e3a8a; background: #eef2f9; z-index: 2; transition: opacity .3s; }
+  #ld.hide { opacity: 0; pointer-events: none; }
+  /* 🟦 इंस्टॉल ऐप की ऊपर वाली नीली पट्टी (window-controls-overlay): नाम · हिंदी/English · लॉगआउट */
+  #tbar { display: none; position: fixed; left: env(titlebar-area-x, 0); top: env(titlebar-area-y, 0); width: env(titlebar-area-width, 100%); height: env(titlebar-area-height, 32px); background: #13265a; color: #fff; -webkit-app-region: drag; app-region: drag; align-items: center; justify-content: space-between; padding: 0 8px; box-sizing: border-box; z-index: 5; font: 600 13px "Segoe UI", Roboto, sans-serif; }
+  #tbar .tb-l { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; }
+  #tbar .tb-l img { width: 18px; height: 18px; }
+  #tbar .tb-r { display: flex; align-items: center; gap: 6px; }
+  #tbar .tb-r > * { -webkit-app-region: no-drag; app-region: no-drag; }
+  #tbar button, #tbar select { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 6px; padding: 2px 8px; font: inherit; cursor: pointer; height: 24px; }
+  #tbar select option { color: #000; }
+  body.wco #tbar { display: flex; }
+  body.wco #app { top: env(titlebar-area-height, 32px); height: calc(100% - env(titlebar-area-height, 32px)); }
+</style>
+</head>
+<body>
+<div id="ld"><img src="../logo.webp" alt="Print Care" style="width:260px;height:auto"><div>ऑर्डर से डिलीवरी तक, हर काम का हिसाब</div></div>
+<div id="tbar"><span class="tb-l"><img src="../favicon-32.png" alt="">Print Care <b id="tbU"></b></span><span class="tb-r"><select id="tbLang" title="भाषा"><option value="hi">हिंदी</option><option value="en">English</option></select><button type="button" id="tbOut">लॉगआउट</button></span></div>
+<iframe id="app" title="Print Care" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen; geolocation"></iframe>
+<script>
+  /* Print Care ऐप-पेज: असली ऐप (Google Apps Script) इसी पेज के अंदर खुलता है — इससे Google वाली पट्टी नहीं आती,
+     और ये पेज फ़ोन / कंप्यूटर पर "Install" होकर अपना ऐप बन जाता है। पासवर्ड वाला लिंक (?i=कोड) अंदर तक जाता है।
+     30-Nov-2026: इंस्टॉल / सॉफ़्टवेयर डाउनलोड / सूचना के चिप और फ़ाइल-फ़ोल्डर बटन हटाए (मालिक का आदेश) — नया ऐप खाली है। */
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwOA8oQ9Cq9nKfYfm6KgetKPgE0RRQZA8ebET8BNUyl082-ON2chwgsCZUiBpSy3CmzmQ/exec';
+  var p = new URLSearchParams(location.search), code = (p.get('i') || p.get('invite') || '').replace(/[^A-Za-z0-9]/g, '');
+  var src = EXEC + '?app=1' + (code ? '&i=' + encodeURIComponent(code) : '');
+  var f = document.getElementById('app'), ld = document.getElementById('ld');
+  f.addEventListener('load', function () { setTimeout(function () { ld.className = 'hide'; }, 600); });
+  setTimeout(function () { ld.className = 'hide'; }, 15000);
+  f.src = src;
+  if (code && history.replaceState) history.replaceState(null, '', location.pathname);
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  /* 🟦 ऊपर की पट्टी: अंदर वाला ऐप नाम / भाषा भेजता है, बटन दबाने पर उसे बताते हैं */
+  (function () {
+    var BAR = { src: null, org: '' }, $ = function (id) { return document.getElementById(id); };
+    function on() { var w = navigator.windowControlsOverlay; return !!(w && w.visible); }
+    function tell(m) { if (BAR.src) { try { BAR.src.postMessage(m, BAR.org); } catch (x) {} } }
+    function sync() { document.body.classList.toggle('wco', on()); tell({ pc: 'barOn', on: on() }); }
+    if (navigator.windowControlsOverlay) navigator.windowControlsOverlay.addEventListener('geometrychange', sync);
+    sync();
+    window.addEventListener('message', function (e) {
+      var o = String(e.origin || ''), m = e.data || {};
+      if (!/\.googleusercontent\.com$/.test(o) || m.pc !== 'bar') return;
+      BAR.src = e.source; BAR.org = o;
+      $('tbU').textContent = m.user ? '· ' + m.user : '';
+      $('tbOut').style.display = m.user ? '' : 'none';
+      $('tbLang').value = m.lang === 'en' ? 'en' : 'hi';
+      tell({ pc: 'barOn', on: on() });
+    });
+    $('tbLang').onchange = function () { tell({ pc: 'barCmd', cmd: 'lang', v: $('tbLang').value }); };
+    $('tbOut').onclick = function () { tell({ pc: 'barCmd', cmd: 'logout' }); };
+  })();
+  /* ◁ फ़ोन का Back: पेज पर एक इतिहास-कदम हमेशा रखा रहता है। Back दबने पर ऐप को "back" भेजते हैं; ऐप "exitOk" भेजे तभी पेज पीछे जाता है। सिर्फ़ फ़ोन पर। */
+  (function () {
+    if (!isPhone) return;
+    var exiting = false;
+    try { history.pushState({ pcb: 1 }, ''); } catch (x) { return; }
+    window.addEventListener('popstate', function () {
+      if (exiting) return;
+      try { history.pushState({ pcb: 1 }, ''); } catch (x) {}
+      try { f.contentWindow.postMessage({ pc: 'back' }, '*'); } catch (x) {}
+    });
+    window.addEventListener('message', function (e) {
+      var o = String(e.origin || ''), m = e.data || {};
+      if (m.pc !== 'exitOk' || !(/\.googleusercontent\.com$/.test(o) || o === 'https://script.google.com')) return;
+      exiting = true; try { history.back(); } catch (x) {}
+    });
+  })();
+</script>
+</body>
+</html>
