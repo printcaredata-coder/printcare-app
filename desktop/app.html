@@ -793,6 +793,11 @@ body.is-busy { cursor: progress; }
 .asof-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px clamp(15px, 2.5vw, 45px); background: #fff3cd; color: #5c4400; border-bottom: 2px solid #e0b100; flex: none; }
 body:has(.asof-banner) main :is(form[data-form]:not([data-form="bk-entry"]) button[type="submit"], [data-action="complete-order"]) { opacity: .4; pointer-events: none; }
 .bk-actions { white-space: nowrap; text-align: right; }
+.master-shell .sidebar .app-version { margin: 4px 0 8px; text-align: center; font-size: .8rem; font-weight: 600; color: #cfe0ff; letter-spacing: .02em; }
+.master-shell .sidebar .app-version p { margin: 0; }
+.master-shell .sidebar .app-version { display: grid; gap: 4px; justify-items: center; }
+.master-shell .sidebar .app-version small { color: #cfe0ff; text-align: center; padding: 0 8px; }
+.master-shell .sidebar .app-version .btn { width: calc(100% - 24px); white-space: normal; line-height: 1.25; }
 
 
 .pc-boot-hide { visibility: hidden; }
@@ -1397,6 +1402,18 @@ window.printCareWords = {
   deliveredRef: ['बिल / नंबर', 'Bill / ref'],
   ruleDeliveredTitle: ['डिलीवर्ड (बिना बिल भी)', 'Delivered (also without a bill)'],
   ruleDelivered: ['डिलीवरी पन्ने पर ‘डिलीवरी के लिए तैयार माल’ की हर लाइन के आगे ‘डिलीवर्ड (बिना बिल)’ बटन है: दबाने पर उतना माल (टिक वाली मात्रा, नहीं तो पूरा उपलब्ध) डिलीवर्ड माना जाता है और उसकी रकम (मात्रा × उस ऑर्डर का रेट, GST और भाड़े के बिना) पार्टी के लेजर के मुख्य अकाउंट में जुड़ती है, पेंडिंग घटता है और वह माल दोबारा बिल में नहीं जा सकता। बिल ऐप से बना हो या नहीं, डिलीवर्ड दबाया जा सकता है। ‘डिलीवर्ड’ टैब में बिल से और बिना बिल, सारी डिलीवरी सबसे नई ऊपर दिखती है। बिना बिल की डिलीवरी ग़लत हो तो कारण लिखकर रद्द की जा सकती है (मिटती नहीं, रद्द दिखती है और लेजर पहले जैसा हो जाता है)। लेजर बैलेंस = ओपनिंग + डिलीवर्ड बिल + बिना बिल डिलीवर्ड − आई पेमेंट। बिल से डिलीवरी (बिल डन) पहले की तरह चलती है।', 'On the Delivery page each line of Stock ready for delivery has a Delivered (no bill) button: it counts that stock (the ticked quantity, otherwise all available) as delivered and adds its amount (quantity × that order’s rate, without GST and freight) to the party ledger main account, pending goes down and that stock can no longer be billed. Delivered can be pressed whether or not the bill was made in the app. The Delivered tab lists every delivery, from bills and without bills, newest first. A wrong no-bill delivery can be cancelled with a reason (it is not deleted, it shows as cancelled and the ledger returns to what it was). Ledger balance = opening + delivered bills + no-bill deliveries − payments. Delivery from a bill (Bill Done) works as before.'],
+  verDesktop: ['संस्करण {v}', 'Version {v}'],
+  verDesktopLoading: ['संस्करण…', 'Version…'],
+  verWeb: ['वेब ऐप', 'Web app'],
+  updCheck: ['अपडेट जाँचो', 'Check for update'],
+  updChecking: ['जाँच रहे हैं…', 'Checking…'],
+  updApply: ['नया संस्करण {v} — अभी अपडेट करो', 'New version {v} — update now'],
+  updApplying: ['अपडेट लग रहा है… ऐप अपने-आप दोबारा खुलेगा', 'Updating… the app will reopen by itself'],
+  updUptodate: ['ऐप अपडेट है', 'App is up to date'],
+  updError: ['अपडेट अभी नहीं हो पाया (नेट देखें)', 'Could not update now (check internet)'],
+  updApplyConfirm: ['ऐप अभी बंद होकर कुछ सेकंड में अपने-आप दोबारा खुलेगा। भेजी न गई एंट्री सुरक्षित रहती हैं। जारी रखें?', 'The app will close now and reopen by itself in a few seconds. Entries not yet sent are kept safe. Continue?'],
+  updOldHint: ['अपडेट बटन पाने के लिए ऐप को एक बार बंद करके खोलिए', 'Close and reopen the app once to get the update button'],
+  verDesktopNoNum: ['डेस्कटॉप ऐप', 'Desktop app'],
   nasMap: ['NAS का नक्शा', 'NAS Map'],
   cmdTagApp: ['ऐप', 'App'],
   cmdTagNas: ['NAS', 'NAS'],
@@ -1469,7 +1486,7 @@ window.printCareWords = {
   ruleNasTitle: ['NAS का नक्शा और NAS आदेश', 'NAS Map and NAS Commands'],
   ruleBackup: ['सेटिंग में “बैकअप और टाइम-मशीन” (सिर्फ़ एडमिन)। ऐप हर दिन की एक कॉपी रखती है, हमेशा आख़िरी 30 दिन (पुरानी अपने-आप Drive के कूड़े में); दफ़्तर के कंप्यूटर पर चाहें तो वही कॉपी NAS या D: के फ़ोल्डर में भी उतरती है। तारीख़ चुनकर ऐप का उस दिन का रूप सिर्फ़ देखा जा सकता है (कुछ बदला नहीं जा सकता)। “ऐप को इस तारीख़ पर करो” के लिए RESTORE टाइप करना पड़ता है: पहले उसी पल की पूरी हालत “आगे की कॉपी” में रखी जाती है, फिर Google का डेटा उस तारीख़ जैसा होता है और सारे कंप्यूटर उसी पर आते हैं। जो एंट्री किसी कंप्यूटर से भेजी नहीं गई थी वह अलग सूची में रहती है। नंबर दोबारा इस्तेमाल नहीं होते। आगे की कॉपी या किसी दिन की कॉपी से पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर और ऑर्डर की एक-एक एंट्री भी वापस लाई जा सकती है; रेडी, डिलीवरी और बिल के लिए सिर्फ़ पूरी ऐप को तारीख़ पर करना चलता है।', 'Settings has Backup and Time Machine (admin only). The app keeps one copy a day, always the last 30 days (older ones go to the Drive trash automatically); on the office computer the same copy can also be saved to a NAS or D: folder. You can pick a date and only view the app as it was (nothing can be changed). Setting the app to a date needs typing RESTORE: first the full state at that moment is kept as a later copy, then the Google data becomes that date and all computers follow. Entries not yet sent from a computer stay in a separate list. Numbers are never reused. Single payments, expenses, transfers, clients, job register rows and orders can also be brought back from a later copy or a daily copy; for ready, delivery and bills only setting the whole app to a date works.'],
   ruleBackupTitle: ['बैकअप और टाइम-मशीन', 'Backup and Time Machine'],
-  ruleSystemMap: ['"सिस्टम का नक्शा" पन्ना दिखाता है कि आपका, भावना का और अंजलि का कंप्यूटर कैसे काम करता है: हर कंप्यूटर में ऐप की लोकल कॉपी और भेजने की कतार, पीछे से Google से अपने-आप सिंक, और फ़ाइलें NAS में। पन्ने पर नक्शे की आख़िरी अपडेट की तारीख़ लिखी रहती है; सिस्टम में कोई भी बदलाव होने पर नक्शा उसी बदलाव में अपडेट किया जाता है। पन्ना उन्हें दिखता है जिन्हें "डेटा लोकेशन" पन्ना दिखता है।', 'The System Map page shows how your, Bhavna’s and Anjali’s computers work: each computer keeps a local copy of the app data and a send queue, syncs with Google automatically in the background, and files live on the NAS. The page shows the date the map was last updated; whenever the system changes, the map is updated in the same change. The page is visible to the same people who see the Locations page.'],
+  ruleSystemMap: ['"सिस्टम का नक्शा" पन्ना दिखाता है कि आपका, भावना का और अंजलि का कंप्यूटर कैसे काम करता है: हर कंप्यूटर में ऐप की लोकल कॉपी और भेजने की कतार, पीछे से Google से अपने-आप सिंक, और फ़ाइलें NAS में। पन्ने पर नक्शे की आख़िरी अपडेट की तारीख़ लिखी रहती है; सिस्टम में कोई भी बदलाव होने पर नक्शा उसी बदलाव में अपडेट किया जाता है। पन्ना उन्हें दिखता है जिन्हें "डेटा लोकेशन" पन्ना दिखता है। साइडबार में लोगो और होम के बीच ऐप का संस्करण दिखता है (डेस्कटॉप ऐप में जैसे ‘संस्करण 1.0.25’, वेब में ‘वेब ऐप’), ताकि पता रहे कि ऐप अपडेट है या नहीं। डेस्कटॉप ऐप में उसके नीचे ‘अपडेट जाँचो’ बटन है; नया संस्करण मिले तो ‘अभी अपडेट करो’ दबाते ही ऐप थोड़ी देर में अपने-आप बंद होकर नए संस्करण में दोबारा खुलता है, बंद करके खोलने की ज़रूरत नहीं। भेजी न गई एंट्री डिस्क पर सुरक्षित रहती हैं। पुराना संस्करण (1.0.24 तक) एक बार बंद करके खोलने पर यह बटन पा लेता है।', 'The System Map page shows how your, Bhavna’s and Anjali’s computers work: each computer keeps a local copy of the app data and a send queue, syncs with Google automatically in the background, and files live on the NAS. The page shows the date the map was last updated; whenever the system changes, the map is updated in the same change. The page is visible to the same people who see the Data Location page. The sidebar shows the app version between the logo and Home (in the desktop app for example ‘Version 1.0.25’, on the web ‘Web app’), so you can tell whether the app is up to date. In the desktop app a Check for update button sits below it; when a new version is found, Update now closes the app and reopens it by itself in the new version within moments, no manual close and reopen needed. Entries not yet sent stay safe on disk. An older version (up to 1.0.24) gets this button after one close and reopen.'],
   locExcel: ['Excel एक्सपोर्ट', 'Excel Export'],
   locExcelNote: ['ऐप में हर सेव के बाद लाइव शीट अपने-आप अपडेट होती है। ऐप ख़राब हो जाए तब भी डेटा यहाँ सुरक्षित है।', 'The live sheet updates automatically after every save. Your data stays safe here even if the app fails.'],
   exportDownload: ['Excel डाउनलोड (सारी शीट)', 'Download Excel (all sheets)'],
@@ -1678,6 +1695,7 @@ window.printCareWords = {
 };
 
 window.printCareCommands = [
+  ['2-Dec-2026', 'doing', 'ऐप को बंद करके खोलने की ज़रूरत न रहे: ऐप में ही “अपडेट जाँचो / अभी अपडेट करो” बटन (सबके PC पर), और लोगो और होम के बीच संस्करण दिखे। कोड बना; संस्करण 1.0.25 बनाकर सबको देना बाकी।', 'No need to close and reopen the app: an Update button inside the app (on every PC) and the version shown between the logo and Home. Code built; releasing version 1.0.25 to everyone is pending.'],
   ['2-Dec-2026', 'doing', 'NAS का काम अब इसी चैट से (NAS चैट से हैंडओवर मिला): फ़ोल्डर बनाना / रखना / जाँचना मैं ख़ुद; हटाने से पहले सूची दिखाकर पूछना। NAS का सारा ब्योरा (क्या चल रहा, पेंडिंग, शेड्यूल, कब क्या हुआ) एक जगह: NAS STATUS शीट + ऐप में NAS का नक्शा; ऐप और NAS के आदेश एक ही सूची में टैग से।', 'NAS work now runs from this chat (handover received from the NAS chat): I create, place and check folders myself; before deleting I show the list and ask. All NAS detail (what runs, pending, schedule, what happened when) in one place: the NAS STATUS sheet + NAS Map in the app; app and NAS commands in one list with a tag.'],
   ['2-Dec-2026', 'doing', 'ऑर्डर बुकिंग में दो मात्राएँ: क्लाइंट का ऑर्डर और हमारा प्रोडक्शन (एक्स्ट्रा समेत); रेडी की सीमा प्रोडक्शन मात्रा; पुराने ऑर्डर में भी, और पूरी योजना में।', 'Two quantities when booking an order: the client’s order and our production (with extra); the ready limit is the production quantity; also for old orders and across the whole plan.'],
   ['2-Dec-2026', 'doing', 'सेटिंग में “डेटा लोकेशन” (पहले: फ़ाइलों की जगह) और “NAS का नक्शा” (हालत, शेड्यूल, लॉग); NAS के आदेश अलग नहीं, इसी आदेश-सूची में टैग “NAS” से।', 'In Settings: “Data Location” (formerly Files Locations) and “NAS Map” (state, schedule, log); NAS commands are not separate, they are in this command list tagged “NAS”.'],
@@ -1747,7 +1765,7 @@ window.printCareCommands = [
     page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '', permissionUser: '',
     adminOverview: null, adminOverviewError: '',
     tabs: [], taraItems: null, taraLog: [], taraManager: false, taraToday: '', taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
-    asOf: storage.get('pc_asof') || '', bk: { days: null, laters: null, loading: false, error: '', entry: null }, deliveryView: 'now', delivered: null, deliveredLoading: false, cmdFilter: 'all', cmdTag: 'all', nasStatus: null, nasLoading: false, nasError: '', deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
+    asOf: storage.get('pc_asof') || '', bk: { days: null, laters: null, loading: false, error: '', entry: null }, upd: { phase: 'idle', version: '' }, deliveryView: 'now', delivered: null, deliveredLoading: false, cmdFilter: 'all', cmdTag: 'all', nasStatus: null, nasLoading: false, nasError: '', deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
     showCancelled: true, reset: null, resetError: '', nasSeen: new Set(), madeSent: new Set(), goneAsked: new Set(),
@@ -3495,7 +3513,7 @@ window.printCareCommands = [
       return '<button type="button" class="btn nav-link theme-' + key + '" data-action="navigate" data-page="' + target + '"' + (current ? ' aria-current="page"' : '') + '>' + pageIcon(key) + w(key) + '</button>';
     }).join('') + '</nav>';
     app.innerHTML = '<div class="shell master-shell"><aside class="sidebar' + (state.menuOpen ? ' menu-open' : '') + '" data-image-path="master-assets/sidebar-wave.png"><div class="sidebar-header">' + brand() +
-      '<button type="button" class="btn outline compact mobile-menu" data-action="toggle-menu" aria-controls="workspace-navigation" aria-expanded="' + state.menuOpen + '">' + pageIcon('menu') + w('dashboardMenu') + '</button></div>' + navigation +
+      '<button type="button" class="btn outline compact mobile-menu" data-action="toggle-menu" aria-controls="workspace-navigation" aria-expanded="' + state.menuOpen + '">' + pageIcon('menu') + w('dashboardMenu') + '</button></div>' + versionLine() + navigation +
       '</aside><div class="workspace"><header class="topbar row spread"><div class="identity"><span class="avatar" aria-hidden="true">' + h(initials) + '</span><span class="identity-copy">' + nameText(state.user.name || state.user.username) +
       '<small class="role-tag">' + w(isAdmin() ? 'dashboardAdmin' : 'dashboardStaff') + '</small></span></div>' +
       '<div class="row topbar-actions">' + (today ? '<time class="date">' + pageIcon('date') + h(dateText(today, 'long')) + '</time>' : '') + language() +
@@ -3510,6 +3528,7 @@ window.printCareCommands = [
     rememberForms(app);
     scanFilePanels(app);
     engine.drawn = engineSig();
+    if (window.pcDesk && state.user) void loadDeskInfo();
     if (state.page === 'systemMap' && locationsAccess()) void loadDeskInfo();
     if ((state.page === 'nasMap' || state.page === 'commands') && isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
     if (state.page === 'backup' && isAdmin() && !state.bk.days && !state.bk.loading) void loadBackups();
@@ -3712,11 +3731,47 @@ window.printCareCommands = [
   }
 
   const MAP_UPDATED = '2-Dec-2026 (रात)';
+  const updApi = () => (window.pcDesk && typeof window.pcDesk.updateCheck === 'function' ? window.pcDesk : null);
+  const verLess = (x, y) => { const p = String(x).split('.').map(Number), q = String(y).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((p[i] || 0) < (q[i] || 0)) return true; if ((p[i] || 0) > (q[i] || 0)) return false; } return false; };
+
+  function versionLine() {
+    const d = window.pcDesk;
+    const text = d ? (state.deskVer?.v ? w('verDesktop', { v: state.deskVer.v }) : w(state.deskInfoLoaded ? 'verDesktopNoNum' : 'verDesktopLoading')) : w('verWeb');
+    let extra = '';
+    if (d && updApi()) {
+      const u = state.upd;
+      if (u.phase === 'applying') extra = '<small>' + w('updApplying') + '</small>';
+      else if (u.phase === 'ready') extra = '<button type="button" class="btn compact primary" data-action="upd-apply">' + w('updApply', { v: u.version === 'pending' ? '' : u.version }) + '</button>';
+      else if (u.phase === 'checking') extra = '<small>' + w('updChecking') + '</small>';
+      else extra = (u.phase === 'uptodate' ? '<small>✓ ' + w('updUptodate') + '</small>' : u.phase === 'error' ? '<small>' + w('updError') + '</small>' : '') + '<button type="button" class="btn compact outline" data-action="upd-check">' + w('updCheck') + '</button>';
+    } else if (d && state.deskVer?.v && verLess(state.deskVer.v, '1.0.25')) extra = '<small>' + w('updOldHint') + '</small>';
+    return '<div class="app-version" data-version><p>' + text + '</p>' + extra + '</div>';
+  }
+
+  function paintVersion() {
+    const tag = document.querySelector('[data-version]');
+    if (tag) tag.outerHTML = versionLine();
+  }
+
+  function applyUpdStatus(status) {
+    if (status && status.ready) state.upd = { phase: 'ready', version: status.readyVersion || '' };
+    else if (status && status.error && status.error !== 'NOT_PACKAGED') state.upd = { phase: 'error', version: '' };
+    else if (status && status.latest) state.upd = { phase: 'uptodate', version: '' };
+  }
+
   async function loadDeskInfo() {
     if (state.deskInfoLoaded) return;
     state.deskInfoLoaded = true;
     try { if (typeof window.pcDesk?.ver === 'function') state.deskVer = await window.pcDesk.ver(); } catch {}
     try { state.deskEngine = typeof window.pcDesk?.syncState === 'function' ? Boolean((await window.pcDesk.syncState())?.engine) : false; } catch { state.deskEngine = false; }
+    try {
+      const d = updApi();
+      if (d) {
+        applyUpdStatus(await d.updateStatus());
+        if (typeof d.onUpdReady === 'function') d.onUpdReady(v => { state.upd = { phase: 'ready', version: v }; paintVersion(); });
+      }
+    } catch {}
+    paintVersion();
     if (state.page === 'systemMap') render();
   }
 
@@ -5469,6 +5524,30 @@ window.printCareCommands = [
           if (!desk || !rel || rel.split('/')[0] !== root) return;
           await desk.zbShow(rel);
           break;
+        }
+        case 'upd-check': {
+          const d = updApi();
+          if (!d || state.upd.phase === 'checking' || state.upd.phase === 'applying') return;
+          state.upd = { phase: 'checking', version: '' };
+          paintVersion();
+          try { applyUpdStatus(await d.updateCheck()); if (state.upd.phase === 'checking') state.upd = { phase: 'uptodate', version: '' }; } catch { state.upd = { phase: 'error', version: '' }; }
+          paintVersion();
+          return;
+        }
+        case 'upd-apply': {
+          const d = updApi();
+          if (!d || state.upd.phase === 'applying') return;
+          if (!await ask(w('updApply', { v: state.upd.version === 'pending' ? '' : state.upd.version }), t('updApplyConfirm'))) return;
+          state.upd = { phase: 'applying', version: state.upd.version };
+          paintVersion();
+          let result = null;
+          try { result = await d.updateApply(); } catch { result = null; }
+          if (!result || !result.ok) {
+            state.upd = { phase: 'error', version: '' };
+            paintVersion();
+            notify(t('updError'), true);
+          }
+          return;
         }
         case 'delivery-view': {
           state.deliveryView = control.dataset.view === 'done' ? 'done' : 'now';
