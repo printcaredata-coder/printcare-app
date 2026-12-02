@@ -1253,7 +1253,7 @@ window.printCareWords = {
   ruleMaintenance: ['जब ऐप में कुछ जुड़ता या बदलता है, उसी UPDATE में संबंधित नियम हिंदी और अंग्रेज़ी में अपडेट करें और रिपोर्ट के हिस्से 5 में दर्ज करें। पुराने नियम और उनसे जुड़े बेकार फ़ील्ड, बटन या टैब हटाएँ।', 'When the app gains or changes a feature, update the relevant rules in Hindi and English in the same UPDATE and record them in section 5 of the report. Remove superseded rules and related obsolete fields, buttons or tabs.'],
   readyStock: ["रेडी स्टॉक", "Ready Stock"],
   readyStockSummary: ["रेडी माल देखें और बिल के लिए चुनें।", "Track ready quantities and select stock for billing."],
-  deliveredBills: ["बिल की रकम (डिलीवर्ड)", "Delivered Bill Amount"],
+  deliveredBills: ["डिलीवर्ड रकम (बिल + बिना बिल)", "Delivered Amount (bills + no bill)"],
   billedQuantity: ["बिल में गया", "Billed"],
   readyQty: ["आज इतना रेडी", "Ready Today"],
   billPick: ["बिल के लिए चुनें", "Select for Billing"],
@@ -1308,8 +1308,8 @@ window.printCareWords = {
   ruleRatesTitle: ["रेट बदलने का दायरा", "Rate Change Scope"],
   ruleRates: ["बिल या डिलीवरी के बाद कारण और दायरा चुनें। पुराने माल के लिए बिल और लेजर सुधरते हैं, आज का रेट अस्थायी है, आगे का रेट पुराने बिलों को सुरक्षित रखता है। बाद की तारीख पर रेट बदलने का रिकॉर्ड रहता है।", "Once billed or delivered, give a reason and select a scope. Past updates bills and ledger, Today is temporary, and Forward preserves old bills. Later-date changes are recorded."],
   ruleReadyTitle: ["रेडी स्टॉक", "Ready Stock"],
-  ruleDelivery: ["डिलीवरी पन्ने पर पहले ‘डिलीवरी के लिए तैयार माल’ की लाइनें दिखती हैं (रेडी में भरा, अभी बिल में न गया)। बिलिंग वाले जिन लाइनों का माल भेजना है उन पर टिक करके मात्रा लिखते हैं (रेडी से कम चलेगी, ज़्यादा नहीं; बचा माल यहीं पड़ा रहता है; एक बिल में एक ही क्लाइंट) और ‘बिलिंग के लिए भेजो’ से टिक की लाइनों का एक बिल बनता है। बिल बनने के बाद वह ‘बिल बन चुके, डिलीवरी बाकी’ में आता है, जहाँ ‘बिल डन — माल पहुँचा’ दबाने से उतना माल डिलीवर्ड माना जाता है और पार्टी के लेजर में पेंडिंग से मुख्य बैलेंस में जाता है। डिलीवरी बिल से दर्ज होती है। ओनली प्रिंट से डिलीवरी या लेजर नहीं बदलते। प्रिंट एंड डिलीवर्ड या डिलीवर्ड करो से आज या पुरानी तारीख पर माल दर्ज होता है। इतिहास में बिल नंबर और गाड़ी नंबर भी रहता है। गाड़ी नंबर वैकल्पिक है; डिलीवर्ड करते समय या बाद में बिल में बदला जा सकता है।", "The Delivery page first lists Stock ready for delivery (entered in Ready Stock, not yet billed). Billing users tick the lines they are sending and enter a quantity (less than ready is fine, more is not; the rest stays here; one client per bill), and Send to Billing makes one bill for the ticked lines. Once made, the bill appears under Bills Awaiting Delivery, where Bill Done — Delivered marks that stock delivered and moves it in the party ledger from pending to the main balance. Delivery is recorded from a bill. Only Print leaves deliveries and ledger unchanged. Print & Delivered or Bill Done records stock dated today or earlier. History includes the bill number and the vehicle number. The vehicle number is optional; set it when delivering or change it later on the bill."],
-  ruleLedger: ["लेजर बैलेंस = ओपनिंग बैलेंस + डिलीवर्ड बिल − आई पेमेंट। बिलों में GST और फ्रेट जुड़ते हैं और डिस्काउंट घटता है। पेमेंट ज़्यादा आई तो बैलेंस माइनस दिखता है और वह पार्टी का एडवांस है। पेंडिंग काम बाकी मात्रा × रेट है। डिलीवर्ड बिल के सुधार का अंतर और रद्द पेमेंट का असर लेजर में लगता है।", "Ledger balance = opening balance + delivered bills − payments received. Bills include GST and freight, less discounts. If more is paid than billed, the balance shows negative and is the client’s advance. Pending work is undelivered quantity × rate. Delivered bill corrections and cancelled payments update the ledger accordingly."],
+  ruleDelivery: ["डिलीवरी पन्ने पर पहले ‘डिलीवरी के लिए तैयार माल’ की लाइनें दिखती हैं (रेडी में भरा, अभी बिल में न गया)। बिलिंग वाले जिन लाइनों का माल भेजना है उन पर टिक करके मात्रा लिखते हैं (रेडी से कम चलेगी, ज़्यादा नहीं; बचा माल यहीं पड़ा रहता है; एक बिल में एक ही क्लाइंट) और ‘बिलिंग के लिए भेजो’ से टिक की लाइनों का एक बिल बनता है। बिल बनने के बाद वह ‘बिल बन चुके, डिलीवरी बाकी’ में आता है, जहाँ ‘बिल डन — माल पहुँचा’ दबाने से उतना माल डिलीवर्ड माना जाता है और पार्टी के लेजर में पेंडिंग से मुख्य बैलेंस में जाता है। डिलीवरी बिल से या ‘डिलीवर्ड (बिना बिल)’ से दर्ज होती है। ओनली प्रिंट से डिलीवरी या लेजर नहीं बदलते। प्रिंट एंड डिलीवर्ड या डिलीवर्ड करो से आज या पुरानी तारीख पर माल दर्ज होता है। इतिहास में बिल नंबर और गाड़ी नंबर भी रहता है। गाड़ी नंबर वैकल्पिक है; डिलीवर्ड करते समय या बाद में बिल में बदला जा सकता है।", "The Delivery page first lists Stock ready for delivery (entered in Ready Stock, not yet billed). Billing users tick the lines they are sending and enter a quantity (less than ready is fine, more is not; the rest stays here; one client per bill), and Send to Billing makes one bill for the ticked lines. Once made, the bill appears under Bills Awaiting Delivery, where Bill Done — Delivered marks that stock delivered and moves it in the party ledger from pending to the main balance. Delivery is recorded from a bill or with Delivered (no bill). Only Print leaves deliveries and ledger unchanged. Print & Delivered or Bill Done records stock dated today or earlier. History includes the bill number and the vehicle number. The vehicle number is optional; set it when delivering or change it later on the bill."],
+  ruleLedger: ["लेजर बैलेंस = ओपनिंग बैलेंस + डिलीवर्ड बिल + बिना बिल डिलीवर्ड − आई पेमेंट। बिलों में GST और फ्रेट जुड़ते हैं और डिस्काउंट घटता है। पेमेंट ज़्यादा आई तो बैलेंस माइनस दिखता है और वह पार्टी का एडवांस है। पेंडिंग काम बाकी मात्रा × रेट है। डिलीवर्ड बिल के सुधार का अंतर और रद्द पेमेंट का असर लेजर में लगता है।", "Ledger balance = opening balance + delivered bills + no-bill deliveries − payments received. Bills include GST and freight, less discounts. If more is paid than billed, the balance shows negative and is the client’s advance. Pending work is undelivered quantity × rate. Delivered bill corrections and cancelled payments update the ledger accordingly."],
   userPages: ["पन्नों की अनुमति", "Page Access"],
   addToLedger: ["लेजर में जोड़ें", "Add to Ledger"],
   fillOpening: ["ओपनिंग बैलेंस भरें", "Set Opening Balance"],
@@ -1322,7 +1322,7 @@ window.printCareWords = {
   ruleStaffPagesTitle: ["स्टाफ़ के पन्ने और अधिकार", "Staff Pages and Permissions"],
   ruleStaffPages: ["भावना को सभी काम के पन्ने, पेमेंट और ख़र्च समेत, और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। पेमेंट या ख़र्च का पन्ना किसी और को देने पर उसे सिर्फ़ वही दिखता है। एडमिन यूज़र पैनल से हर यूज़र के पन्ने बदल सकता है; \"यूज़र पैनल\" की अनुमति पाने वाला यूज़र पैनल में यूज़र बना और ब्लॉक कर सकता है पर अनुमतियाँ नहीं बदल सकता।", "Bhavna has all operational pages, including Payments and Expenses, and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, and other staff have Ready Stock. Granting the Payments or Expenses page shows only that page. Admins can change every user’s pages in the User Panel; a user granted the User Panel permission can create and block users but cannot change permissions."],
   ruleClients: ["जॉब रजिस्टर और ऑर्डर बुकिंग में सभी क्लाइंट दिखते हैं। फ़ोल्डर बनाएँ, लेजर में जोड़ें और ओपनिंग बैलेंस भरें के बटन अनुमति के अनुसार काम पूरा होने तक दिखते हैं। आइटम या ऑर्डर बनाने के लिए क्लाइंट लेजर में जुड़ा होना चाहिए। ओपनिंग बैलेंस वैकल्पिक है। क्लाइंट हटाने से पहले पुष्टि और ओपनिंग रकम की चेतावनी मिलती है।", "Job Register and Order Booking show all clients. Folder creation, ledger linking and opening balance controls appear as permitted until each step is complete. Link the client to Ledger before creating an item or order. An opening balance is optional. Removing a client requires confirmation and warns about clearing the opening balance."],
-  ruleReady: ["स्टाफ़ रेडी माल, स्वचालित तारीख और वैकल्पिक नोट दर्ज कर सकता है, ज़्यादा बना माल भी (ऑर्डर के दोगुने तक)। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। रेडी स्टॉक सिर्फ़ बना माल गिनने का पन्ना है: जो भरा वह डिलीवरी में रेडी माल बनकर जाता है और यहाँ सिर्फ़ अब तक बना, बाकी और एक्स्ट्रा बना माल का नोट दिखता है। रेडी एंट्री ग़लत भर गई हो तो एडमिन या बिलिंग वाले यूज़र कारण लिखकर उसकी मात्रा सुधार सकते हैं या उसे रद्द कर सकते हैं। पुरानी मात्रा रिकॉर्ड में रहती है। जिस माल का बिल बन चुका है, उससे कम रेडी नहीं हो सकती। ऑर्डर पूरा चिह्नित हो तो एंट्री नहीं बदलती। कुल रेडी बुक मात्रा से ऊपर जाए तो भरते समय पूछा जाता है। हर ऑर्डर की एक लाइन (Excel जैसी) दिखती है, नई लाइन ऊपर। ऑर्डर पूरा करने वाले (ऑर्डर बुकिंग का पन्ना) फ़ाइनल गिनती भरकर ‘ऑर्डर पूरा करें’ दबा सकते हैं; पूरी हुई लाइन ‘पूरे हुए’ में नीचे चली जाती है और उस पर आगे काम नहीं होता। कम या ज़्यादा बना माल, दोनों चलते हैं; ज़्यादा बने पर नोट दिखता है कि ऑर्डर इतने का था, इतना बना और इतना एक्स्ट्रा।", "Staff can record ready quantities with an automatic date and an optional note, including over-production up to twice the order. Completed or cancelled orders accept no ready stock. Ready Stock is only for counting made stock: what is entered goes to Delivery as ready stock, and here only the made-so-far, the remaining and a note for extra made stock are shown. If a ready entry was typed wrongly, admin or Billing users can correct its quantity or cancel it with a reason; the old quantity stays on record and a bill already made keeps its quantity. One Excel-like line per order is shown, newest on top. Users who can complete orders (the Order Booking page) enter the final count and press Complete Order; a completed line moves down to Completed and takes no more work. Making less or more than ordered both work; when more is made a note shows that the order was for so much, so much was made and so much is extra."],
+  ruleReady: ["स्टाफ़ रेडी माल और स्वचालित तारीख के साथ नोट दर्ज कर सकता है। कुल रेडी प्रोडक्शन मात्रा से ऊपर नहीं जा सकता, और ऑर्डर मात्रा से ऊपर जाए तो नोट लिखना ज़रूरी है। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। रेडी स्टॉक सिर्फ़ बना माल गिनने का पन्ना है: जो भरा वह डिलीवरी में रेडी माल बनकर जाता है और यहाँ सिर्फ़ अब तक बना, बाकी और एक्स्ट्रा बना माल का नोट दिखता है। रेडी एंट्री ग़लत भर गई हो तो एडमिन या बिलिंग वाले यूज़र कारण लिखकर उसकी मात्रा सुधार सकते हैं या उसे रद्द कर सकते हैं। पुरानी मात्रा रिकॉर्ड में रहती है। जिस माल का बिल बन चुका है, उससे कम रेडी नहीं हो सकती। ऑर्डर पूरा चिह्नित हो तो एंट्री नहीं बदलती। कुल रेडी ऑर्डर मात्रा से ऊपर जाए तो भरते समय पूछा जाता है और नोट लिखना पड़ता है। हर ऑर्डर की एक लाइन (Excel जैसी) दिखती है, नई लाइन ऊपर। ऑर्डर पूरा करने वाले (ऑर्डर बुकिंग का पन्ना) फ़ाइनल गिनती भरकर ‘ऑर्डर पूरा करें’ दबा सकते हैं; पूरी हुई लाइन ‘पूरे हुए’ में नीचे चली जाती है और उस पर आगे काम नहीं होता। कम या ज़्यादा बना माल, दोनों चलते हैं; ज़्यादा बने पर नोट दिखता है कि ऑर्डर इतने का था, इतना बना और इतना एक्स्ट्रा।", "Staff can record ready quantities with an automatic date and a note, The total ready can never exceed the production quantity, and a note is required when it goes above the ordered quantity. Completed or cancelled orders accept no ready stock. Ready Stock is only for counting made stock: what is entered goes to Delivery as ready stock, and here only the made-so-far, the remaining and a note for extra made stock are shown. If a ready entry was typed wrongly, admin or Billing users can correct its quantity or cancel it with a reason; the old quantity stays on record and a bill already made keeps its quantity. One Excel-like line per order is shown, newest on top. Users who can complete orders (the Order Booking page) enter the final count and press Complete Order; a completed line moves down to Completed and takes no more work. Making less or more than ordered both work; when more is made a note shows that the order was for so much, so much was made and so much is extra."],
   ruleBilling: ["बुक राशि बिलिंग में दिखती है। कई आइटम एक बिल में आ सकते हैं। नंबर सिर्फ़ बिल बनाने पर जारी होता है। HSN और GST आइटम में भी सेव होते हैं। फ्रेट अलग है और उस पर GST नहीं लगता। कम रेट, डिस्काउंट और सुधार के लिए कारण दें। बिल में गाड़ी नंबर (वैकल्पिक) लिख सकते हैं; वह बिल की छपाई और Excel में भी आता है।", "Booked amounts appear in Billing. One bill can contain multiple items. Its number is issued on creation. HSN and GST also save to the item. Freight is separate and has no GST. Reductions, discounts and corrections require narration. A bill can carry an optional vehicle number; it appears in the printout and the Excel export."],
   back: ['वापस', 'Back'],
   backConfirm: ['बिना सेव किए वापस जाएँ?', 'Go back without saving?'],
@@ -1335,7 +1335,7 @@ window.printCareWords = {
   accounts: ['अकाउंट्स', 'Accounts'],
   accountsSummary: ['लेजर, पेमेंट और ख़र्च एक जगह', 'Ledger, payments and expenses in one place'],
   ruleCommandsTitle: ['नियम और आदेशों की सूची', 'Rules and command list'],
-  ruleCommands: ['ऐप के नियम पन्ने पर ऐप के सारे नियम विषय के हिसाब से समूहों में एक ही जगह मिलते हैं। सेटिंग में अलग टैब ‘आदेश-सूची’ है: आपके दिए आदेश, हर एक की एक लाइन, तारीख़ और स्थिति के साथ। क्रम: पहले चल रहे (बाकी), फिर हमेशा के नियम, फिर बदले हुए, सबसे नीचे हो चुके; हर समूह में सबसे नया ऊपर। कोई आदेश बाद में बदले तो पुराने पर ‘बदला’ लगता है और उसी में लिखा रहता है कि अब क्या चल रहा है।', 'The App Rules page holds all the app rules in one place, grouped by topic. Settings has a separate Command List tab: the commands you gave, one line each, with a date and status. Order: in progress first, then standing rules, then changed ones, completed at the bottom; newest first within each group. If a command is changed later, the old one is marked Changed and says what applies now.'],
+  ruleCommands: ['ऐप के नियम पन्ने पर ऐप के सारे नियम विषय के हिसाब से समूहों में एक ही जगह मिलते हैं। सेटिंग में अलग टैब ‘आदेश-सूची’ है: आपके दिए आदेश (ऐप और NAS दोनों के), हर एक की एक लाइन, तारीख़, स्थिति और टैग (ऐप / NAS) के साथ। क्रम: पहले चल रहे (बाकी), फिर हमेशा के नियम, फिर बदले हुए, सबसे नीचे हो चुके; हर समूह में सबसे नया ऊपर। ‘ऐप’, ‘NAS’ या ‘सब’ दिखाने के बटन हैं। कोई आदेश बाद में बदले तो पुराने पर ‘बदला’ लगता है और उसी में लिखा रहता है कि अब क्या चल रहा है।', 'The App Rules page holds all the app rules in one place, grouped by topic. Settings has a separate Command List tab: the commands you gave (for both the app and the NAS), one line each, with date, status and a tag (App / NAS). Order: in progress first, then standing rules, then changed ones, completed at the bottom; newest first within each group. Buttons show App, NAS or All. If a command is changed later, the old one is marked Changed and says what applies now.'],
   rgGeneral: ['सामान्य और यूज़र', 'General and users'],
   rgOrders: ['क्लाइंट, जॉब और ऑर्डर', 'Clients, jobs and orders'],
   rgBilling: ['रेडी, बिल, डिलीवरी और लेजर', 'Ready stock, bills, delivery and ledger'],
@@ -1381,15 +1381,41 @@ window.printCareWords = {
   bkRestoreDo: ['ऐप को इस तारीख़ पर करो', 'Set the app to this date'],
   bkRestoreDone: ['हो गया। ऐप अब उस तारीख़ पर है।', 'Done. The app is now at that date.'],
   bkLaterSaved: ['आगे की कॉपी: {name}', 'Later copy: {name}'],
+  deliveringTab: ['डिलीवरी के लिए', 'To deliver'],
+  deliveredTab: ['डिलीवर्ड', 'Delivered'],
+  deliverNoBill: ['डिलीवर्ड (बिना बिल)', 'Delivered (no bill)'],
+  deliverNoBillConfirm: ['{item}: {qty} माल डिलीवर्ड माना जाएगा और ₹ रकम {amount} पार्टी के लेजर के मुख्य अकाउंट में जुड़ेगी (बिना बिल, मात्रा × रेट)। ठीक है?', '{item}: {qty} will count as delivered and {amount} will be added to the party ledger main account (no bill, quantity × rate). Continue?'],
+  deliverNoBillDone: ['डिलीवर्ड दर्ज हो गया।', 'Delivery recorded.'],
+  deliveredNote: ['जो माल जा चुका है: बिल से डिलीवर्ड और बिना बिल डिलीवर्ड, दोनों। सबसे नया ऊपर। बिना बिल वाली डिलीवरी में ग़लती हो तो कारण लिखकर रद्द कर सकते हैं; वह मिटती नहीं, रद्द दिखती है।', 'Everything that has gone: delivered from a bill and delivered without a bill. Newest first. A wrong no-bill delivery can be cancelled with a reason; it is not deleted, it shows as cancelled.'],
+  deliveredNone: ['अभी कोई डिलीवर्ड माल नहीं है।', 'Nothing has been delivered yet.'],
+  deliveredKindBill: ['बिल से', 'From bill'],
+  deliveredKindNobill: ['बिना बिल', 'No bill'],
+  deliveredCancelled: ['रद्द', 'Cancelled'],
+  deliveredCancel: ['डिलीवर्ड रद्द करो', 'Cancel delivery'],
+  deliveredCancelWarn: ['यह डिलीवरी रद्द दिखेगी, माल फिर बिल या डिलीवर्ड के लिए उपलब्ध होगा और लेजर की रकम घट जाएगी। कारण लिखना ज़रूरी है।', 'This delivery will show as cancelled, the stock becomes available again for a bill or delivery and the ledger amount goes down. A reason is required.'],
+  deliveredCancelDone: ['डिलीवरी रद्द हो गई।', 'Delivery cancelled.'],
+  deliveredRef: ['बिल / नंबर', 'Bill / ref'],
+  ruleDeliveredTitle: ['डिलीवर्ड (बिना बिल भी)', 'Delivered (also without a bill)'],
+  ruleDelivered: ['डिलीवरी पन्ने पर ‘डिलीवरी के लिए तैयार माल’ की हर लाइन के आगे ‘डिलीवर्ड (बिना बिल)’ बटन है: दबाने पर उतना माल (टिक वाली मात्रा, नहीं तो पूरा उपलब्ध) डिलीवर्ड माना जाता है और उसकी रकम (मात्रा × उस ऑर्डर का रेट, GST और भाड़े के बिना) पार्टी के लेजर के मुख्य अकाउंट में जुड़ती है, पेंडिंग घटता है और वह माल दोबारा बिल में नहीं जा सकता। बिल ऐप से बना हो या नहीं, डिलीवर्ड दबाया जा सकता है। ‘डिलीवर्ड’ टैब में बिल से और बिना बिल, सारी डिलीवरी सबसे नई ऊपर दिखती है। बिना बिल की डिलीवरी ग़लत हो तो कारण लिखकर रद्द की जा सकती है (मिटती नहीं, रद्द दिखती है और लेजर पहले जैसा हो जाता है)। लेजर बैलेंस = ओपनिंग + डिलीवर्ड बिल + बिना बिल डिलीवर्ड − आई पेमेंट। बिल से डिलीवरी (बिल डन) पहले की तरह चलती है।', 'On the Delivery page each line of Stock ready for delivery has a Delivered (no bill) button: it counts that stock (the ticked quantity, otherwise all available) as delivered and adds its amount (quantity × that order’s rate, without GST and freight) to the party ledger main account, pending goes down and that stock can no longer be billed. Delivered can be pressed whether or not the bill was made in the app. The Delivered tab lists every delivery, from bills and without bills, newest first. A wrong no-bill delivery can be cancelled with a reason (it is not deleted, it shows as cancelled and the ledger returns to what it was). Ledger balance = opening + delivered bills + no-bill deliveries − payments. Delivery from a bill (Bill Done) works as before.'],
   nasMap: ['NAS का नक्शा', 'NAS Map'],
-  nasCommands: ['NAS आदेश-सूची', 'NAS Commands'],
+  cmdTagApp: ['ऐप', 'App'],
+  cmdTagNas: ['NAS', 'NAS'],
+  nasScheduleHeading: ['NAS के नियमित और आने वाले काम (शेड्यूल)', 'NAS regular and upcoming jobs (schedule)'],
+  'nasSched-on': ['✓ चालू', '✓ On'],
+  'nasSched-off': ['○ बंद / बाक़ी', '○ Off / pending'],
+  'nasSched-warn': ['⚠ ध्यान', '⚠ Attention'],
+  nasSheetId: ['NAS STATUS शीट की ID', 'NAS STATUS sheet ID'],
+  nasSheetIdHint: ['शीट के लिंक में /d/ के बाद का लंबा हिस्सा', 'The long part of the sheet link after /d/'],
+  nasSheetIdSave: ['जोड़ो', 'Connect'],
+  nasSheetIdChange: ['शीट की ID बदलो', 'Change the sheet ID'],
+  nasSheetIdDone: ['NAS की शीट जुड़ गई।', 'The NAS sheet is connected.'],
   nasLoading: ['NAS की जानकारी आ रही है…', 'Loading NAS information…'],
   nasNotConnected: ['NAS की स्थिति वाली शीट अभी जुड़ी नहीं है, इसलिए यहाँ कुछ नहीं दिख रहा।', 'The NAS status sheet is not connected yet, so nothing shows here.'],
   nasMissing: ['शीट जुड़ी है, पर इन टैब की जानकारी नहीं मिली: {n}', 'The sheet is connected, but these tabs were not found: {n}'],
   nasConnected: ['NAS की जानकारी NAS वाली चैट से आती है; ऐप इसमें कुछ नहीं बदलती।', 'The NAS information comes from the NAS chat; the app never changes it.'],
   nasRefresh: ['ताज़ा करो', 'Refresh'],
   nasMapNote: ['NAS की हालत: कौन-सी चीज़ चालू है, कौन-सी दिक़्क़त में, कौन-सी बंद। नीचे NAS पर हुए काम का लॉग है।', 'The state of the NAS: what is working, what has trouble, what is off. Below is the log of work done on the NAS.'],
-  nasCommandsNote: ['NAS पर आपके दिए आदेश: क्या चल रहा है, क्या हो गया, क्या बदला। नया ऊपर।', 'Commands you gave for the NAS: what is in progress, what is done, what changed. Newest first.'],
+  nasCommandsNote_unused: ['NAS पर आपके दिए आदेश आदेश-सूची में ऐप के आदेशों के साथ हैं (टैग NAS)।', 'Commands you gave for the NAS: what is in progress, what is done, what changed. Newest first.'],
   nasMapEmpty: ['नक्शे में अभी कोई चीज़ नहीं लिखी गई।', 'Nothing has been written to the map yet.'],
   nasLogHeading: ['NAS पर हुआ काम', 'Work done on the NAS'],
   'nasState-ok': ['✓ चालू', '✓ Working'],
@@ -1439,7 +1465,7 @@ window.printCareWords = {
   mapNextHeading: ['जो बन रहा है (अभी लाइव नहीं)', 'In progress (not live yet)'],
   mapNextPeer: ['सीधा लोकल कनेक्शन: एक ही दफ़्तर-नेटवर्क के PC एंट्री एक-दूसरे को सेकंडों में सीधे भेजेंगे; Google मास्टर रहेगा और सीधा रास्ता टूटे तो Google वाला रास्ता चलेगा।', 'Direct local link: PCs on the same office network will send entries to each other within seconds; Google stays the master and the Google path takes over if the direct one breaks.'],
   mapNextBackup: ['बैकअप: रोज़ की कॉपी, आख़िरी 30 दिन, Drive और NAS पर; आगे ऐप को किसी तारीख़ पर देखना और रिस्टोर करना।', 'Backups: a daily copy, the last 30 days, on Drive and the NAS; later, viewing and restoring the app to a past date.'],
-  ruleNas: ['सेटिंग में “NAS का नक्शा” और “NAS आदेश-सूची” (सिर्फ़ एडमिन को) NAS की हालत, NAS पर आपके दिए आदेश और NAS पर हुए काम दिखाते हैं। यह जानकारी NAS वाली चैट एक Google शीट “NAS STATUS” (टैब Map, Commands, Log) में लिखती है; ऐप उसे सिर्फ़ पढ़ती है, उसमें कभी कुछ नहीं बदलती। शीट जुड़ी न हो तो पन्ने पर यही लिखा आता है। आदेश-सूची की तरह यहाँ भी क्रम है: चल रहे, हमेशा के नियम, बदले, हो चुके।', 'Settings has NAS Map and NAS Commands pages (admin only) showing the state of the NAS, the commands you gave for it and the work done on it. The NAS chat writes this into a Google sheet “NAS STATUS” (tabs Map, Commands, Log); the app only reads it and never changes it. If the sheet is not connected the page says so. As with the command list: in progress first, then standing, changed, completed.'],
+  ruleNas: ['सेटिंग में “NAS का नक्शा” (सिर्फ़ एडमिन को) NAS की हालत (चालू / दिक़्क़त / बंद), NAS के नियमित और आने वाले काम (शेड्यूल) और NAS पर हुए काम का लॉग दिखाता है। NAS के आदेश अलग पन्ने पर नहीं, आदेश-सूची में ऐप के आदेशों के साथ हैं, हर लाइन पर टैग “ऐप” या “NAS” और टैग का फ़िल्टर। यह सारी जानकारी Google शीट “NAS STATUS” (टैब Map, Commands, Log, Schedule) में रहती है, जिसे अब इसी चैट से भरा और बदला जाता है; ऐप उसे सिर्फ़ पढ़ती है। शीट की ID एडमिन NAS के नक्शे वाले पन्ने पर एक बार जोड़ता है। NAS पर फ़ोल्डर बनाना, रखना, जाँचना सब इसी चैट से होता है; हटाने से पहले ठीक-ठीक सूची दिखाकर पूछा जाता है, और NAS के सुरक्षित फ़ोल्डर नहीं छुए जाते।', 'Settings has NAS Map (admin only) showing the state of the NAS (working / trouble / off), its regular and upcoming jobs (schedule) and the log of work done on it. NAS commands are not on a separate page: they are in the Command List together with the app commands, each line tagged App or NAS, with a tag filter. All this lives in the Google sheet NAS STATUS (tabs Map, Commands, Log, Schedule), which is now filled and changed from this chat; the app only reads it. The admin adds the sheet ID once on the NAS Map page. Creating, placing and checking folders on the NAS is all done from this chat; before anything is deleted the exact list is shown and confirmed, and the protected NAS folders are never touched.'],
   ruleNasTitle: ['NAS का नक्शा और NAS आदेश', 'NAS Map and NAS Commands'],
   ruleBackup: ['सेटिंग में “बैकअप और टाइम-मशीन” (सिर्फ़ एडमिन)। ऐप हर दिन की एक कॉपी रखती है, हमेशा आख़िरी 30 दिन (पुरानी अपने-आप Drive के कूड़े में); दफ़्तर के कंप्यूटर पर चाहें तो वही कॉपी NAS या D: के फ़ोल्डर में भी उतरती है। तारीख़ चुनकर ऐप का उस दिन का रूप सिर्फ़ देखा जा सकता है (कुछ बदला नहीं जा सकता)। “ऐप को इस तारीख़ पर करो” के लिए RESTORE टाइप करना पड़ता है: पहले उसी पल की पूरी हालत “आगे की कॉपी” में रखी जाती है, फिर Google का डेटा उस तारीख़ जैसा होता है और सारे कंप्यूटर उसी पर आते हैं। जो एंट्री किसी कंप्यूटर से भेजी नहीं गई थी वह अलग सूची में रहती है। नंबर दोबारा इस्तेमाल नहीं होते। आगे की कॉपी या किसी दिन की कॉपी से पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर और ऑर्डर की एक-एक एंट्री भी वापस लाई जा सकती है; रेडी, डिलीवरी और बिल के लिए सिर्फ़ पूरी ऐप को तारीख़ पर करना चलता है।', 'Settings has Backup and Time Machine (admin only). The app keeps one copy a day, always the last 30 days (older ones go to the Drive trash automatically); on the office computer the same copy can also be saved to a NAS or D: folder. You can pick a date and only view the app as it was (nothing can be changed). Setting the app to a date needs typing RESTORE: first the full state at that moment is kept as a later copy, then the Google data becomes that date and all computers follow. Entries not yet sent from a computer stay in a separate list. Numbers are never reused. Single payments, expenses, transfers, clients, job register rows and orders can also be brought back from a later copy or a daily copy; for ready, delivery and bills only setting the whole app to a date works.'],
   ruleBackupTitle: ['बैकअप और टाइम-मशीन', 'Backup and Time Machine'],
@@ -1499,6 +1525,15 @@ window.printCareWords = {
   deliveryReadyNone: ['अभी बिल के लिए कोई तैयार माल नहीं है — रेडी स्टॉक में बना माल भरने पर वह यहाँ आएगा।', 'No stock is ready for billing right now — made stock entered in Ready Stock will appear here.'],
   deliveryReadyAvail: ['बिल के लिए तैयार', 'Ready to bill'],
   pendingBillsNone: ['कोई बिल डिलीवरी के लिए बाकी नहीं है।', 'No bill is waiting for delivery.'],
+  prodQty: ['प्रोडक्शन मात्रा', 'Production quantity'],
+  prodQtyShort: ['प्रोडक्शन', 'Production'],
+  prodQtySame: ['ख़ाली = ऑर्डर जितनी', 'Blank = same as order'],
+  prodQtyError: ['प्रोडक्शन मात्रा ऑर्डर की मात्रा से कम नहीं हो सकती।', 'The production quantity cannot be less than the ordered quantity.'],
+  prodQtyConfirm: ['प्रोडक्शन मात्रा: {prod}', 'Production quantity: {prod}'],
+  prodQtyShortLine: ['प्रोडक्शन {prod}', 'Production {prod}'],
+  readyNoteNeeded: ['रेडी ऑर्डर मात्रा से ज़्यादा हो रही है — नोट लिखना ज़रूरी है।', 'Ready is going above the ordered quantity — a note is required.'],
+  ruleProdTitle: ['ऑर्डर की दो मात्राएँ', 'Two quantities per order'],
+  ruleProd: ['ऑर्डर बुक करते समय दो मात्राएँ होती हैं: ऑर्डर मात्रा (क्लाइंट ने जितना माँगा; बिल और लेजर इसी पर चलते हैं) और प्रोडक्शन मात्रा (हम प्रिंटिंग में कितना डाल रहे हैं, यानी ऑर्डर और हमारा एक्स्ट्रा; ऑर्डर से कम नहीं हो सकती, ख़ाली छोड़ने पर ऑर्डर के बराबर)। रेडी स्टॉक में कुल रेडी प्रोडक्शन मात्रा से ऊपर कभी नहीं भरा जा सकता; ऑर्डर मात्रा से ऊपर भरने पर नोट लिखना ज़रूरी है। पुराने ऑर्डर में प्रोडक्शन मात्रा ख़ाली मानी जाती है (ऑर्डर के बराबर); उसे बढ़ाने के लिए ऑर्डर बदलो (✏) में प्रोडक्शन मात्रा बदलो। पूरे हो चुके ऑर्डर की प्रोडक्शन मात्रा नहीं बदलती।', 'Booking an order has two quantities: the ordered quantity (what the client asked for; bills and the ledger use it) and the production quantity (how much we put into printing, i.e. the order plus our extra; never below the order, blank means equal to the order). Ready Stock can never go above the production quantity; going above the ordered quantity needs a note. For old orders the production quantity counts as blank (equal to the order); change it from Edit Order (✏) to allow more. A completed order keeps its production quantity.'],
   readyEntries: ['एंट्रियाँ ({n})', 'Entries ({n})'],
   readyEntriesHead: ['एंट्रियाँ', 'Entries'],
   readyNoOpen: ['अभी कोई रेडी स्टॉक की लाइन खुली नहीं है — सब पूरी हो चुकी हैं।', 'No open ready-stock line right now — all are done.'],
@@ -1549,7 +1584,7 @@ window.printCareWords = {
   holderLabel: ['होल्डर', 'Holder'],
   moneyNoMatches: ['इन फ़िल्टर से कुछ नहीं मिला।', 'Nothing matches these filters.'],
   paidIn: ['आई पेमेंट', 'Payments Received'],
-  breakdownPaid: ['ओपनिंग {a} + डिलीवर्ड बिल {b} − आई पेमेंट {c}', 'Opening {a} + delivered bills {b} − payments {c}'],
+  breakdownPaid: ['ओपनिंग {a} + डिलीवर्ड {b} − आई पेमेंट {c}', 'Opening {a} + delivered {b} − payments {c}'],
   advance: ['एडवांस', 'Advance'],
   viewPayments: ['पेमेंट', 'Payments'],
   usersPermission: ['यूज़र पैनल', 'User Panel'],
@@ -1643,10 +1678,12 @@ window.printCareWords = {
 };
 
 window.printCareCommands = [
-  ['2-Dec-2026', 'doing', 'सेटिंग में “डेटा लोकेशन” (पहले: फ़ाइलों की जगह), और NAS का नक्शा + NAS आदेश-सूची के अलग टैब; NAS वाली चैट की जानकारी एक शीट से ऐप में दिखे; NAS चैट के लिए प्रॉम्प्ट मैं बनाऊँ, कमांड मैं ख़ुद नहीं दूँगा।', 'In Settings: “Data Location” (formerly Files Locations), plus separate NAS Map and NAS Commands tabs; the NAS chat’s information shows in the app from a sheet; I write the prompt for the NAS chat, I do not give it commands myself.'],
+  ['3-Dec-2026', 'doing', 'NAS का काम अब इसी चैट से (NAS चैट से हैंडओवर मिला): फ़ोल्डर बनाना / रखना / जाँचना मैं ख़ुद; हटाने से पहले सूची दिखाकर पूछना। NAS का सारा ब्योरा (क्या चल रहा, पेंडिंग, शेड्यूल, कब क्या हुआ) एक जगह: NAS STATUS शीट + ऐप में NAS का नक्शा; ऐप और NAS के आदेश एक ही सूची में टैग से।', 'NAS work now runs from this chat (handover received from the NAS chat): I create, place and check folders myself; before deleting I show the list and ask. All NAS detail (what runs, pending, schedule, what happened when) in one place: the NAS STATUS sheet + NAS Map in the app; app and NAS commands in one list with a tag.'],
+  ['3-Dec-2026', 'doing', 'ऑर्डर बुकिंग में दो मात्राएँ: क्लाइंट का ऑर्डर और हमारा प्रोडक्शन (एक्स्ट्रा समेत); रेडी की सीमा प्रोडक्शन मात्रा; पुराने ऑर्डर में भी, और पूरी योजना में।', 'Two quantities when booking an order: the client’s order and our production (with extra); the ready limit is the production quantity; also for old orders and across the whole plan.'],
+  ['2-Dec-2026', 'doing', 'सेटिंग में “डेटा लोकेशन” (पहले: फ़ाइलों की जगह) और “NAS का नक्शा” (हालत, शेड्यूल, लॉग); NAS के आदेश अलग नहीं, इसी आदेश-सूची में टैग “NAS” से।', 'In Settings: “Data Location” (formerly Files Locations) and “NAS Map” (state, schedule, log); NAS commands are not separate, they are in this command list tagged “NAS”.'],
   ['2-Dec-2026', 'doing', 'हर PC पर सीधा लोकल नेटवर्क कनेक्शन: भावना / अंजलि / मेरा PC एक-दूसरे को एंट्री सेकंडों में सीधे भेजें, Google पीछे से मास्टर; टूटे तो अपने-आप Google वाला रास्ता।', 'Direct local-network link between PCs: Bhavna, Anjali and my PC send entries to each other within seconds, Google stays the master in the background; if it breaks, fall back to Google automatically.'],
   ['2-Dec-2026', 'doing', 'बैकअप (सेटिंग में “बैकअप और टाइम-मशीन”, लोकल पर बन चुका, लाइव बाकी): रोज़ की कॉपी, हमेशा आख़िरी 30 दिन (अपने-आप सफ़ाई), Drive + NAS पर; ऐप को किसी तारीख़ पर देखना (सिर्फ़-देखना) और एडमिन उसे उसी तारीख़ पर कर सके (आगे का डेटा अलग कॉपी में, एंट्री-दर-एंट्री वापस)।', 'Backups: a daily copy, always the last 30 days (auto cleanup), on Drive + NAS; view the app on a past date (read-only) and let the admin set the app to that date (later data kept in a separate copy, restorable entry by entry).'],
-  ['2-Dec-2026', 'doing', 'बिल की लाइन पर “डिलीवर्ड” बटन (बिना बिल भी माल जा सके) और अलग “डिलीवर्ड” टैब; रेडी स्टॉक बुक से ज़्यादा नहीं, ज़्यादा पर नोट।', 'A “Delivered” button on a bill line (goods can go without a bill too) and a separate Delivered tab; Ready Stock never above the booked quantity, a note when more.'],
+  ['2-Dec-2026', 'doing', '“डिलीवर्ड” दबाते ही माल गया माना जाए और उसकी रकम लेजर के मुख्य अकाउंट में जुड़े (बिल ऐप से बना हो या नहीं); अलग “डिलीवर्ड” टैब; रेडी स्टॉक की सीमा = प्रोडक्शन मात्रा, ऑर्डर से ज़्यादा पर नोट।', 'Pressing “Delivered” counts the goods as gone and adds their amount to the ledger main account (whether or not the bill was made in the app); a separate Delivered tab; the Ready Stock limit = production quantity, a note above the ordered quantity.'],
   ['2-Dec-2026', 'doing', 'अकाउंट्स (और ऐसे पन्नों) में ऊपर का हिस्सा फिक्स, नीचे की चीज़ें स्क्रॉल।', 'On Accounts (and similar pages) the top part stays fixed, the rest scrolls.'],
   ['2-Dec-2026', 'doing', 'आदेशों की सूची सेटिंग की टैब-पट्टी में अलग “आदेश-सूची” टैब; क्रम: चल रहे, हमेशा के नियम, बदले, हो चुके।', 'The command list gets its own Command List tab in the Settings tab strip; order: in progress, standing, changed, completed.'],
   ['2-Dec-2026', 'doing', 'रेडी स्टॉक से लेजर तक का नया क्रम: रेडी में बना माल (कम / ज़्यादा, एक्स्ट्रा का नोट, कंप्लीट पर लाइन नीचे, नया ऊपर) → डिलीवरी में टिक + मात्रा → बिल → बिल डन → लेजर।', 'New order-to-ledger flow: Ready Stock takes the made count (less / more, extra noted, line moves down on complete, newest on top) → Delivery with tick + quantity → Bill → Bill Done → Ledger.'],
@@ -1710,7 +1747,7 @@ window.printCareCommands = [
     page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '', permissionUser: '',
     adminOverview: null, adminOverviewError: '',
     tabs: [], taraItems: null, taraLog: [], taraManager: false, taraToday: '', taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
-    asOf: storage.get('pc_asof') || '', bk: { days: null, laters: null, loading: false, error: '', entry: null }, cmdFilter: 'all', nasCmdFilter: 'all', nasStatus: null, nasLoading: false, nasError: '', deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
+    asOf: storage.get('pc_asof') || '', bk: { days: null, laters: null, loading: false, error: '', entry: null }, deliveryView: 'now', delivered: null, deliveredLoading: false, cmdFilter: 'all', cmdTag: 'all', nasStatus: null, nasLoading: false, nasError: '', deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
     showCancelled: true, reset: null, resetError: '', nasSeen: new Set(), madeSent: new Set(), goneAsked: new Set(),
@@ -1725,7 +1762,7 @@ window.printCareCommands = [
   let selectedLogo = logoOptions.includes(savedLogo) ? savedLogo : logoOptions[0];
   const logoPath = logo => imagePath('print-care-' + logo + (logo === 'official' ? '.png' : '.svg'));
   const sections = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'ledger', 'payments', 'expenses'];
-  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles', 'locations', 'systemMap', 'settings', 'appRules', 'commands', 'nasMap', 'nasCommands', 'backup'];
+  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles', 'locations', 'systemMap', 'settings', 'appRules', 'commands', 'nasMap', 'backup'];
   const sectionImages = { jobRegister: 'job-register', orderBooking: 'order-booking', billing: 'billing', ledger: 'ledger', accounts: 'ledger' };
   const ruleKeys = ['ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
     'ruleBooking', 'ruleBack', 'ruleStaffPages', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleTaraFiles',
@@ -1745,7 +1782,6 @@ window.printCareCommands = [
     accounts: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
     backup: '<path d="M12 8v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 9"/><path d="M3 4v5h5"/>',
     nasMap: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
-    nasCommands: '<path d="M5 6h14M5 12h14M5 18h9"/><path d="m17 16 2 2 3-4"/>',
     commands: '<path d="M5 6h14M5 12h14M5 18h9"/><path d="m17 16 2 2 3-4"/>',
     systemMap: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4m0 0-6 5.5m6-5.5 6 5.5"/>',
     settings: '<path d="m10 3-.8 2.5-2 .9-2.4-.8-2 3.5 1.6 1.8v2.2L2.8 15l2 3.5 2.4-.8 2 .9L10 21h4l.8-2.4 2-.9 2.4.8 2-3.5-1.6-1.9v-2.2l1.6-1.8-2-3.5-2.4.8-2-.9L14 3z"/><circle cx="12" cy="12" r="3"/>',
@@ -1787,7 +1823,7 @@ window.printCareCommands = [
   const canUsers = () => isAdmin() || hasPage('users');
   const stuckPages = () => engineOn() && (engStuck().length || state.page === 'syncIssues') ? ['syncIssues'] : [];
   const visiblePages = () => [...(isAdmin() ? pages : [...(navTabs().length >= 2 ? ['home'] : []), ...navTabs(), ...(locationsAccess() ? ['locations', 'systemMap'] : []), 'settings', 'appRules']), ...stuckPages()];
-  const navGroups = { accounts: ['ledger', 'payments', 'expenses'], settings: ['settings', 'appRules', 'commands', 'systemMap', 'nasMap', 'nasCommands', 'locations', 'backup'] };
+  const navGroups = { accounts: ['ledger', 'payments', 'expenses'], settings: ['settings', 'appRules', 'commands', 'systemMap', 'nasMap', 'locations', 'backup'] };
   const groupOf = page => Object.keys(navGroups).find(name => navGroups[name].includes(page)) || '';
   const groupPages = name => navGroups[name].filter(page => visiblePages().includes(page));
   const groupLast = {};
@@ -1801,7 +1837,6 @@ window.printCareCommands = [
     if (tabs.length < 2) return '';
     return '<nav class="group-tabs" aria-label="' + w(name) + '">' + tabs.map(key => '<button type="button" class="btn compact ' + (key === page ? 'primary' : 'outline') + '" data-action="navigate" data-page="' + key + '"' + (key === page ? ' aria-current="page"' : '') + '>' + w(key) + '</button>').join('') + '</nav>';
   }
-  const readyMaxRatio = 2;
   const ledgerAccess = () => ['jobRegister', 'orderBooking', 'billing', 'deliveries', 'ledger'].some(hasPage);
   const button = (key, action, cls = '', extra = '') => '<button type="button" class="btn ' + cls + '" data-action="' + action + '" ' + extra + '>' + w(key) + '</button>';
   const submit = (key, cls = 'primary') => '<button class="btn ' + cls + '" type="submit">' + w(key) + '</button>';
@@ -1893,12 +1928,13 @@ window.printCareCommands = [
       const orders = related(state.ledger.orders, row.name);
       const expanded = state.expanded?.name === row.name ? state.expanded.kind : '';
       const attr = 'data-row="' + index + '"';
-      const total = (row.bal ?? 0) + (row.billed ?? 0) - (row.paid ?? 0);
-      const hasBalance = row.bal != null || (row.billed ?? 0) !== 0 || (row.paid ?? 0) !== 0;
+      const shownBilled = (row.billed ?? 0) + (row.shipped ?? 0);
+      const total = (row.bal ?? 0) + shownBilled - (row.paid ?? 0);
+      const hasBalance = row.bal != null || shownBilled !== 0 || (row.paid ?? 0) !== 0;
       const pending = row.pend > 0 || activeOrders(orders).some(order => order.pending > 0);
       return '<tr class="client-row"><td class="client-title"><span class="client-name" translate="no">' + h(row.name) + '</span>' + (row.src === 'NEW' ? '<span class="tag">' + w('new') + '</span>' : '') + '</td><td class="opening" data-label="' + w('opening') + '">' + openingMarkup(row, index) +
-        '</td><td data-label="' + w('deliveredBills') + '">' + h(money(row.billed ?? 0)) + '</td><td data-label="' + w('paidIn') + '">' + h(money(row.paid ?? 0)) + '</td><td data-label="' + w('balance') + '"><div class="balance-details"><strong class="money">' + h(hasBalance ? money(total) : dash) + '</strong>' +
-        (hasBalance ? '<small>' + w('breakdownPaid', { a: money(row.bal), b: money(row.billed ?? 0), c: money(row.paid ?? 0) }) + '</small>' : '') +
+        '</td><td data-label="' + w('deliveredBills') + '">' + h(money(shownBilled)) + '</td><td data-label="' + w('paidIn') + '">' + h(money(row.paid ?? 0)) + '</td><td data-label="' + w('balance') + '"><div class="balance-details"><strong class="money">' + h(hasBalance ? money(total) : dash) + '</strong>' +
+        (hasBalance ? '<small>' + w('breakdownPaid', { a: money(row.bal), b: money(shownBilled), c: money(row.paid ?? 0) }) + '</small>' : '') +
         (hasBalance && total < 0 ? '<span class="tag done">' + w('advance') + '</span>' : '') +
         (pending ? '<span class="tag warn">' + h(money(row.pend)) + ' · ' + w('pending') + '</span>' : activeOrders(orders).length ? '<span class="tag">' + w('allDone') + '</span>' : '') +
         '</div></td><td data-label="' + w('pending') + '">' + h(money(row.pend ?? 0)) + '</td><td>' + nasButton(row.name, null, index) + '</td><td class="row-controls"><div class="row">' + disclosure('items', items.length, expanded, attr) + disclosure('orders', orders.length, expanded, attr) + (hasPage('payments') ? button('viewPayments', 'client-payments', 'outline compact', attr) : '') + button('removeClient', 'remove-client', 'danger outline compact', attr) +
@@ -2051,9 +2087,10 @@ window.printCareCommands = [
     const order = state.ledger.orders.find(entry => entry.job === job);
     const minimum = Math.max(0.001, order.qty >= (order.ready || 0) ? order.ready || 0 : 0, order.billedQty || 0, order.delivered || 0);
     const locked = order.status === 'completed';
-    editDialog(nameText(order.bookingNumber) + ' · ' + nameText(order.job), '<form class="stack" data-form="edit-order" data-job="' + h(job) + '" data-base="' + h(JSON.stringify({ jobName: order.jobName || '', qty: order.qty, rate: order.rate, amount: order.amount })) + '">' +
+    editDialog(nameText(order.bookingNumber) + ' · ' + nameText(order.job), '<form class="stack" data-form="edit-order" data-job="' + h(job) + '" data-base="' + h(JSON.stringify({ jobName: order.jobName || '', qty: order.qty, rate: order.rate, amount: order.amount, prodQty: order.prodQty ?? order.qty })) + '">' +
       '<div class="grid-form" data-order-amounts>' + inputValue('orderJobName', 'jobName', order.jobName || order.itemName, 'required data-title-case') +
       inputValue('qty', 'qty', order.qty, 'required type="number" step="0.001" min="' + minimum + '"' + (locked ? ' disabled' : '')) +
+      inputValue('prodQty', 'prodQty', order.prodQty ?? order.qty, 'required type="number" step="0.001" min="' + Math.max(order.qty, order.ready || 0) + '"' + (locked ? ' disabled' : '')) +
       inputValue('rate', 'rate', order.rate, 'required ' + decimal(4)) + inputValue('amount', 'total', order.amount, 'required ' + decimal(2)) + '</div>' +
       rateScopeFields() + (order.rateHistory?.length ? '<h3>' + w('rateHistory') + '</h3><ul>' + order.rateHistory.map(entry =>
         '<li>' + h(dateText(entry.date)) + ' · ' + nameText(entry.by) + ' · ' + h(money(entry.old)) + ' → ' + h(money(entry.new)) + ' · ' + h(entry.reason) + '</li>').join('') + '</ul>' : '') +
@@ -2329,6 +2366,7 @@ window.printCareCommands = [
     if (orderState(order) === 'completed' && order.bookedQty != null) {
       return w('bookedMade', { booked: quantity(order.bookedQty), made: quantity(order.qty) });
     }
+    if ((order.prodQty ?? order.qty) > order.qty && !(order.ready > order.qty)) return quantity(order.qty) + '<br><small class="muted">' + w('prodQtyShortLine', { prod: quantity(order.prodQty) }) + '</small>';
     if (order.extra > 0) return w('bookedMadeExtra', { booked: quantity(order.qty), made: quantity(order.ready || 0), extra: quantity(order.extra) });
     return quantity(order.qty);
   }
@@ -2375,7 +2413,7 @@ window.printCareCommands = [
 
   function orderForm(items, index) {
     return items.length ? '<form class="grid-form" data-form="order" data-row="' + index + '">' +
-      selectField('item', 'itemCode', items.map(item => [item.code, item.code + ' · ' + item.name])) + field('qty', 'qty', 'required ' + decimal(3)) + field('rate', 'rate', 'required ' + decimal(2)) +
+      selectField('item', 'itemCode', items.map(item => [item.code, item.code + ' · ' + item.name])) + field('qty', 'qty', 'required ' + decimal(3)) + field('prodQty', 'prodQty', decimal(3) + ' placeholder="' + w('prodQtySame') + '"') + field('rate', 'rate', 'required ' + decimal(2)) +
       field('jobShortName', 'jobShortName', 'maxlength="40" data-title-case placeholder="' + w('optional') + '" aria-describedby="job-id-help"') +
       '<label>' + w('jobIdOptions') + '<select name="jobIdStyle" aria-describedby="job-id-help" disabled><option>' + w('chooseItemForId') + '</option></select></label>' +
       '<small class="wide muted" id="job-id-help">' + w('jobIdHelp') + '</small>' +
@@ -2631,7 +2669,6 @@ window.printCareCommands = [
     if (state.page === 'commands' && isAdmin()) return commandsScreen();
     if (state.page === 'backup' && isAdmin()) return backupScreen();
     if (state.page === 'nasMap' && isAdmin()) return nasMapScreen();
-    if (state.page === 'nasCommands' && isAdmin()) return nasCommandsScreen();
     if (state.page === 'systemMap' && locationsAccess()) return systemMapScreen();
     if (state.page === 'payments' && hasPage('payments')) return paymentsScreen();
     if (state.page === 'expenses' && hasPage('expenses')) return expensesScreen();
@@ -2786,11 +2823,11 @@ window.printCareCommands = [
 
   const ruleGroups = [
     ['rgGeneral', ['ruleTitleCase', 'ruleBack', 'ruleNavigation', 'ruleStaffPages', 'ruleUsers', 'ruleMaintenance']],
-    ['rgOrders', ['ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders', 'ruleBooking', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra']],
-    ['rgBilling', ['ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger']],
+    ['rgOrders', ['ruleProd', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders', 'ruleBooking', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra']],
+    ['rgBilling', ['ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleDelivered', 'ruleLedger']],
     ['rgMoney', ['rulePayments', 'ruleExpenses']],
     ['rgFiles', ['ruleFiles', 'ruleTaraFiles', 'ruleDrive', 'ruleExport', 'ruleLocations']],
-    ['rgSystem', ['ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup']],
+    ['rgSystem', ['ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleProd', 'ruleDelivered']],
     ['rgReset', ['ruleReset']]
   ];
   const commandLog = window.printCareCommands || [];
@@ -2806,19 +2843,29 @@ window.printCareCommands = [
       (isAdmin() ? '<section class="panel module-panel"><p>' + w('cmdMoved') + ' <button type="button" class="btn outline compact" data-action="navigate" data-page="commands">' + w('commands') + '</button></p></section>' : '') + '</main>';
   }
 
-  function commandBoard(rows, filterNow, action) {
+  function commandRows() {
+    const nas = state.nasStatus && state.nasStatus.connected ? state.nasStatus.commands.map(item => [item.date, item.status, item.hi, item.en, 'nas']) : [];
+    return [...commandLog.map(row => [row[0], row[1], row[2], row[3], 'app']), ...nas];
+  }
+
+  function commandBoard(allRows, filterNow, tagNow) {
     const kinds = ['doing', 'standing', 'changed', 'done'];
     const filter = kinds.includes(filterNow) ? filterNow : 'all';
-    const chips = ['all', ...kinds].map(kind => '<button type="button" class="btn compact ' + (kind === filter ? 'primary' : 'outline') + '" data-action="' + action + '" data-filter="' + kind + '"' + (kind === filter ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + w(kind === 'all' ? 'cmdAll' : cmdLabel[kind]) + ' (' + (kind === 'all' ? rows.length : rows.filter(row => row[1] === kind).length) + ')</button>').join(' ');
+    const tag = ['app', 'nas'].includes(tagNow) ? tagNow : 'all';
+    const rows = allRows.filter(row => tag === 'all' || row[4] === tag);
+    const tagChips = ['all', 'app', 'nas'].map(kind => '<button type="button" class="btn compact ' + (kind === tag ? 'primary' : 'outline') + '" data-action="cmd-tag" data-tag="' + kind + '" aria-pressed="' + (kind === tag) + '">' + w(kind === 'all' ? 'cmdAll' : kind === 'app' ? 'cmdTagApp' : 'cmdTagNas') + ' (' + allRows.filter(row => kind === 'all' || row[4] === kind).length + ')</button>').join(' ');
+    const chips = ['all', ...kinds].map(kind => '<button type="button" class="btn compact ' + (kind === filter ? 'primary' : 'outline') + '" data-action="cmd-filter" data-filter="' + kind + '" aria-pressed="' + (kind === filter) + '">' + w(kind === 'all' ? 'cmdAll' : cmdLabel[kind]) + ' (' + (kind === 'all' ? rows.length : rows.filter(row => row[1] === kind).length) + ')</button>').join(' ');
     const lines = kinds.filter(kind => filter === 'all' || filter === kind).map(kind => {
       const part = rows.filter(row => row[1] === kind);
-      return part.length ? '<h3 class="cmd-day">' + w(cmdLabel[kind]) + ' (' + part.length + ')</h3><ol class="cmd-list">' + part.map(([date, status, hi, en]) => '<li class="cmd-' + h(status) + '"><span class="cmd-meta"><span class="tag">' + h(date) + '</span></span> ' + h(state.lang === 'en' ? (en || hi) : (hi || en)) + '</li>').join('') + '</ol>' : '';
+      return part.length ? '<h3 class="cmd-day">' + w(cmdLabel[kind]) + ' (' + part.length + ')</h3><ol class="cmd-list">' + part.map(([date, status, hi, en, from]) => '<li class="cmd-' + h(status) + '"><span class="cmd-meta"><span class="tag">' + h(date) + '</span><span class="tag cmd-tag">' + w(from === 'nas' ? 'cmdTagNas' : 'cmdTagApp') + '</span></span> ' + h(state.lang === 'en' ? (en || hi) : (hi || en)) + '</li>').join('') + '</ol>' : '';
     }).join('') || '<p class="muted">' + w('cmdNone') + '</p>';
-    return '<div class="row cmd-filters">' + chips + '</div>' + lines;
+    return '<div class="row cmd-filters">' + tagChips + '</div><div class="row cmd-filters">' + chips + '</div>' + lines;
   }
 
   function commandsScreen() {
-    return '<main class="content section-page theme-commands">' + sectionHeading('commands') + '<section class="panel module-panel stack"><p class="muted">' + w('cmdNote') + '</p>' + commandBoard(commandLog, state.cmdFilter, 'cmd-filter') + '</section></main>';
+    const status = state.nasStatus;
+    const nasNote = state.nasLoading && !status ? '<p class="muted">' + w('nasLoading') + '</p>' : status && !status.connected ? '<p class="muted">' + w('nasNotConnected') + '</p>' : '';
+    return '<main class="content section-page theme-commands">' + sectionHeading('commands') + '<section class="panel module-panel stack"><p class="muted">' + w('cmdNote') + '</p>' + nasNote + commandBoard(commandRows(), state.cmdFilter, state.cmdTag) + '</section></main>';
   }
 
   async function loadNasStatus() {
@@ -2829,7 +2876,7 @@ window.printCareCommands = [
       if (result && result.ok) state.nasStatus = result;
       else state.nasError = t('genericError');
     } catch { state.nasError = t('genericError'); } finally { state.nasLoading = false; }
-    if (state.page === 'nasMap' || state.page === 'nasCommands') render();
+    if (state.page === 'nasMap' || state.page === 'commands') render();
   }
 
   const bkSrcLabel = source => /^Later-/.test(source) ? source.replace(/^Later-/, '').replace(/\.json\.gz$/, '') : source;
@@ -2879,24 +2926,21 @@ window.printCareCommands = [
       '</section>' + bkEntryHtml() + '</main>';
   }
 
-  function nasHead(page) {
+  function nasHead() {
     const status = state.nasStatus;
     const note = state.nasLoading && !status ? w('nasLoading') : state.nasError ? h(state.nasError) : !status ? '' : !status.connected ? w('nasNotConnected') : status.missing && status.missing.length ? w('nasMissing', { n: status.missing.join(', ') }) : w('nasConnected');
-    return '<p class="muted">' + note + '</p><div><button type="button" class="btn outline compact" data-action="nas-refresh">' + w('nasRefresh') + '</button></div>';
+    const setup = '<form class="row" data-form="nas-id"><label>' + w('nasSheetId') + '<input name="sheetId" autocomplete="off" spellcheck="false" placeholder="' + w('nasSheetIdHint') + '"></label><button class="btn primary compact" type="submit">' + w('nasSheetIdSave') + '</button></form>';
+    return '<p class="muted">' + note + '</p><div><button type="button" class="btn outline compact" data-action="nas-refresh">' + w('nasRefresh') + '</button></div>' +
+      (status && !status.connected ? setup : status ? '<details><summary>' + w('nasSheetIdChange') + '</summary>' + setup + '</details>' : '');
   }
 
   function nasMapScreen() {
     const status = state.nasStatus;
     const cards = status && status.map.length ? '<div class="nas-cards">' + status.map.map(item => '<div class="nas-card nas-' + h(item.state) + '"><strong>' + nameText(item.name) + '</strong><span class="tag">' + w('nasState-' + item.state) + '</span>' +
       (item.kind ? '<small class="muted">' + h(item.kind) + '</small>' : '') + (item.note ? '<p>' + h(item.note) + '</p>' : '') + (item.updated ? '<small class="muted">' + h(item.updated) + '</small>' : '') + '</div>').join('') + '</div>' : (status && status.connected ? '<p class="muted">' + w('nasMapEmpty') + '</p>' : '');
+    const sched = status && status.schedule && status.schedule.length ? '<h3 class="cmd-day">' + w('nasScheduleHeading') + '</h3><ol class="cmd-list">' + status.schedule.map(item => '<li class="cmd-' + (item.state === 'on' ? 'done' : item.state === 'off' ? 'standing' : 'changed') + '"><span class="cmd-meta"><span class="tag">' + h(item.when) + '</span><span class="tag cmd-tag">' + w('nasSched-' + item.state) + '</span></span> ' + h(item.what) + (item.note ? ' <small class="muted">· ' + h(item.note) + '</small>' : '') + '</li>').join('') + '</ol>' : '';
     const log = status && status.log.length ? '<h3 class="cmd-day">' + w('nasLogHeading') + '</h3><ol class="cmd-list">' + status.log.slice(0, 40).map(item => '<li class="cmd-' + (item.result === 'fail' ? 'changed' : item.result === 'skipped' ? 'standing' : 'done') + '"><span class="cmd-meta"><span class="tag">' + h(item.when) + '</span><span class="tag cmd-tag">' + w('nasResult-' + item.result) + '</span></span> ' + h(item.what) + '</li>').join('') + '</ol>' : '';
-    return '<main class="content section-page theme-nasMap">' + sectionHeading('nasMap') + '<section class="panel module-panel stack"><p class="muted">' + w('nasMapNote') + '</p>' + nasHead('nasMap') + cards + log + '</section></main>';
-  }
-
-  function nasCommandsScreen() {
-    const status = state.nasStatus;
-    const rows = status ? status.commands.map(item => [item.date, item.status, item.hi, item.en]) : [];
-    return '<main class="content section-page theme-nasMap">' + sectionHeading('nasCommands') + '<section class="panel module-panel stack"><p class="muted">' + w('nasCommandsNote') + '</p>' + nasHead('nasCommands') + (status && status.connected ? commandBoard(rows, state.nasCmdFilter, 'nas-cmd-filter') : '') + '</section></main>';
+    return '<main class="content section-page theme-nasMap">' + sectionHeading('nasMap') + '<section class="panel module-panel stack"><p class="muted">' + w('nasMapNote') + '</p>' + nasHead() + cards + sched + log + '</section></main>';
   }
 
   function deliveriesScreen() {
@@ -2904,7 +2948,9 @@ window.printCareCommands = [
     const controls = '<label>' + w('userStatus') + '<select data-delivery-filter>' + ['all', 'pending', 'complete'].map(value => '<option value="' + value + '"' + (state.deliveryFilter === value ? ' selected' : '') + '>' + w('deliveryFilter-' + value) + '</option>').join('') + '</select></label>' +
       '<label>' + w('client') + '<select data-delivery-client><option value="">' + w('deliveryAllClients') + '</option>' + clients.map(client => '<option value="' + h(client) + '"' + (state.deliveryClient === client ? ' selected' : '') + '>' + h(client) + '</option>').join('') + '</select></label>' +
       '<label>' + w('search') + '<input type="search" data-delivery-search value="' + h(state.deliverySearch) + '" placeholder="' + w('deliverySearch') + '"></label>';
-    return '<main class="content section-page theme-deliveries">' + sectionHeading('deliveries', '<div class="delivery-toolbar"><div class="delivery-filters">' + controls + '</div></div>') + deliveryReadyBlock() + pendingBillsPanel() +
+    const viewTabs = '<div class="row cmd-filters">' + ['now', 'done'].map(view => '<button type="button" class="btn compact ' + (state.deliveryView === view ? 'primary' : 'outline') + '" data-action="delivery-view" data-view="' + view + '" aria-pressed="' + (state.deliveryView === view) + '">' + w(view === 'now' ? 'deliveringTab' : 'deliveredTab') + '</button>').join(' ') + '</div>';
+    if (state.deliveryView === 'done') return '<main class="content section-page theme-deliveries">' + sectionHeading('deliveries', viewTabs) + deliveredPanel() + '</main>';
+    return '<main class="content section-page theme-deliveries">' + sectionHeading('deliveries', viewTabs + '<div class="delivery-toolbar"><div class="delivery-filters">' + controls + '</div></div>') + deliveryReadyBlock() + pendingBillsPanel() +
       '<section class="panel module-panel"><div class="scroll"><table class="delivery-orders">' + tableHead(['deliveryObNumber', 'client', 'orderJobName', 'deliveryJobId', 'item', 'deliveryBooked', 'readyStock', 'billedQuantity', 'deliveryTotal', 'left', 'userStatus']) +
       '<tbody id="delivery-rows">' + deliveryRows() + '</tbody></table></div></section></main>';
   }
@@ -3015,7 +3061,7 @@ window.printCareCommands = [
   function readyRow(order, entries, done) {
     const left = Math.max(0, Number((order.qty - order.ready).toFixed(3)));
     const extraMade = Math.max(0, Number((order.ready - order.qty).toFixed(3)));
-    const addMax = Math.max(0, Number((order.qty * readyMaxRatio - order.ready).toFixed(3)));
+    const addMax = Math.max(0, Number(((order.prodQty ?? order.qty) - order.ready).toFixed(3)));
     const id = 'rdy-' + String(order.job).replace(/[^A-Za-z0-9_-]/g, '');
     let addCell = dash;
     if (!done && addMax > 0) {
@@ -3027,12 +3073,12 @@ window.printCareCommands = [
     const actions = !done && hasPage('orderBooking') ? ((order.ready || 0) > 0 ? button('completeOrder', 'complete-order', 'outline compact', 'data-job="' + h(order.job) + '"') : '<small class="muted">' + w('completeNeedReady') + '</small>') : dash;
     return '<tr><td>' + nameText(order.bookingNumber || dash) + '</td><td>' + nameText(order.client) + '</td><td><strong>' + nameText(order.jobName || order.itemName) + '</strong>' +
       (order.jobName && order.jobName !== order.itemName ? '<br><small class="muted">' + nameText(order.itemName) + '</small>' : '') + (status ? '<br>' + status : '') + '</td>' +
-      '<td>' + quantity(order.qty) + '</td><td>' + quantity(order.ready) + '</td><td>' + quantity(left) + '</td>' +
+      '<td>' + quantity(order.qty) + '</td><td>' + quantity(order.prodQty ?? order.qty) + '</td><td>' + quantity(order.ready) + '</td><td>' + quantity(left) + '</td>' +
       '<td>' + addCell + '</td><td>' + (entries.length ? '<details class="ready-entries-d"><summary>' + w('readyEntries', { n: entries.length }) + '</summary><ul class="ready-entries">' + entries.map(entry => readyEntryItem(entry, order, done)).join('') + '</ul></details>' : dash) + '</td><td>' + actions + '</td></tr>';
   }
 
   function readyTable(list, ready, done) {
-    return '<div class="scroll"><table class="ready-table">' + tableHead(['bookingNumber', 'client', 'orderJobName', 'deliveryBooked', 'readyMade', 'left', 'readyQty', 'readyEntriesHead', 'userActions']) +
+    return '<div class="scroll"><table class="ready-table">' + tableHead(['bookingNumber', 'client', 'orderJobName', 'deliveryBooked', 'prodQtyShort', 'readyMade', 'left', 'readyQty', 'readyEntriesHead', 'userActions']) +
       '<tbody>' + list.map(order => readyRow(order, ready.filter(entry => entry.job === order.job), done)).join('') + '</tbody></table></div>';
   }
 
@@ -3081,9 +3127,29 @@ window.printCareCommands = [
     if (!lines.length) return '<section class="panel module-panel"><h2>' + w('deliveryReadyHeading') + '</h2><p class="muted">' + w('deliveryReadyNone') + '</p></section>';
     const rows = lines.map(order => '<tr data-ready-pick data-job="' + h(order.job) + '" data-client="' + h(order.client) + '"><td><input type="checkbox" data-ready-check aria-label="' + w('billPick') + '"></td><td>' + nameText(order.bookingNumber || dash) + '</td><td>' + nameText(order.client) +
       '</td><td><strong>' + nameText(order.jobName || order.itemName) + '</strong>' + (order.jobName && order.jobName !== order.itemName ? '<br><small class="muted">' + nameText(order.itemName) + '</small>' : '') + '</td><td>' + quantity(order.qty) + '</td><td>' + quantity(order.ready || 0) +
-      '</td><td>' + quantity(order.billedQty || 0) + '</td><td><strong>' + quantity(order.available) + '</strong></td><td><input name="pickQty" type="number" step="0.001" min="0.001" max="' + h(order.available) + '" value="' + h(order.available) + '" disabled aria-label="' + w('billPickQty') + '"></td></tr>').join('');
+      '</td><td>' + quantity(order.billedQty || 0) + '</td><td><strong>' + quantity(order.available) + '</strong></td><td><input name="pickQty" type="number" step="0.001" min="0.001" max="' + h(order.available) + '" value="' + h(order.available) + '" disabled aria-label="' + w('billPickQty') + '"></td><td><button type="button" class="btn outline compact" data-action="deliver-nobill" data-job="' + h(order.job) + '">' + w('deliverNoBill') + '</button></td></tr>').join('');
     return '<form class="stack" data-form="bill-picks"><section class="panel module-panel"><h2>' + w('deliveryReadyHeading') + '</h2><p class="muted">' + w('deliveryReadyHint') + '</p><div class="scroll"><table class="ready-table">' +
-      tableHead(['billPick', 'bookingNumber', 'client', 'orderJobName', 'deliveryBooked', 'readyMade', 'billedQuantity', 'deliveryReadyAvail', 'billPickQty']) + '<tbody>' + rows + '</tbody></table></div></section><div>' + submit('sendBilling') + '</div></form>';
+      tableHead(['billPick', 'bookingNumber', 'client', 'orderJobName', 'deliveryBooked', 'readyMade', 'billedQuantity', 'deliveryReadyAvail', 'billPickQty', 'userActions']) + '<tbody>' + rows + '</tbody></table></div></section><div>' + submit('sendBilling') + '</div></form>';
+  }
+
+  function deliveredPanel() {
+    const data = state.delivered;
+    if (!data) return '<section class="panel module-panel"><p class="muted">' + w('nasLoading') + '</p></section>';
+    const items = data.items || [];
+    const canCancel = hasPage('billing');
+    const rows = items.map(item => '<tr' + (item.cancelled ? ' class="muted"' : '') + '><td>' + h(dateText(item.date)) + '</td><td>' + nameText(item.client) + '</td><td><strong>' + nameText(item.jobName || item.itemName || item.job) + '</strong></td><td>' + quantity(item.qty) + '</td><td class="money">' + h(money(item.amount)) +
+      '</td><td><span class="tag">' + w(item.kind === 'bill' ? 'deliveredKindBill' : 'deliveredKindNobill') + '</span>' + (item.cancelled ? ' <span class="tag">' + w('deliveredCancelled') + '</span>' : '') + '</td><td>' + nameText(item.kind === 'bill' ? (item.billNo || dash) : (item.id || dash)) + '</td><td>' + h(item.note || item.cancelReason || '') + '</td><td>' +
+      (canCancel && item.kind === 'nobill' && !item.cancelled ? '<button type="button" class="btn outline compact" data-action="deliver-nobill-cancel" data-id="' + h(item.id) + '">' + w('deliveredCancel') + '</button>' : '') + '</td></tr>').join('');
+    return '<section class="panel module-panel stack"><p class="muted">' + w('deliveredNote') + '</p>' + (items.length ? '<div class="scroll"><table>' + tableHead(['deliveryDate', 'client', 'orderJobName', 'deliveryBooked', 'amount', 'userStatus', 'deliveredRef', 'itemNotes', 'userActions']) + '<tbody>' + rows + '</tbody></table></div>' : '<p class="muted">' + w('deliveredNone') + '</p>') + '</section>';
+  }
+
+  async function loadDelivered() {
+    state.deliveredLoading = true;
+    try {
+      const result = await api('apiDeliveredList', state.token, { limit: 300 });
+      state.delivered = result && result.ok ? result : { items: [] };
+    } catch { state.delivered = { items: [] }; } finally { state.deliveredLoading = false; }
+    if (state.page === 'deliveries') render();
   }
 
   function pendingBillsPanel() {
@@ -3393,7 +3459,7 @@ window.printCareCommands = [
     if (!state.ledger) return '<main class="content"><h1>' + w('ledger') + '</h1><div>' + button('retry', 'refresh', 'outline') + '</div></main>';
     const { rows } = state.ledger;
     const set = rows.filter(row => row.bal != null).length;
-    const total = rows.reduce((sum, row) => sum + (row.bal ?? 0) + (row.billed ?? 0) - (row.paid ?? 0), 0);
+    const total = rows.reduce((sum, row) => sum + (row.bal ?? 0) + (row.billed ?? 0) + (row.shipped ?? 0) - (row.paid ?? 0), 0);
     const pending = rows.reduce((sum, row) => sum + (row.pend ?? 0), 0);
     return '<main class="content section-page theme-ledger" aria-label="' + w('ledger') + '">' +
       '<div class="summary ledger-toolbar">' + backButton() + metric('balance', money(total)) + metric('pending', money(pending)) + metric('clients', quantity(rows.length), '<small>' + w('openingFilled', { a: set, b: rows.length }) + '</small>') +
@@ -3445,8 +3511,9 @@ window.printCareCommands = [
     scanFilePanels(app);
     engine.drawn = engineSig();
     if (state.page === 'systemMap' && locationsAccess()) void loadDeskInfo();
-    if ((state.page === 'nasMap' || state.page === 'nasCommands') && isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
+    if ((state.page === 'nasMap' || state.page === 'commands') && isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
     if (state.page === 'backup' && isAdmin() && !state.bk.days && !state.bk.loading) void loadBackups();
+    if (state.page === 'deliveries' && state.deliveryView === 'done' && !state.delivered && !state.deliveredLoading) void loadDelivered();
     if (state.page === 'locations' && locationsAccess()) {
       if (!state.locations && !state.locationsLoading && !state.locationsError) void loadLocations();
       void ensureNasDir();
@@ -4436,14 +4503,17 @@ window.printCareCommands = [
     }
     if (!Number.isFinite(qty) || qty <= 0) throw new Error(t('qtyError'));
     if (!Number.isFinite(rate) || rate < 0) throw new Error(t('invalidAmount'));
+    const prodText = form.elements.prodQty.value.trim();
+    const prodQty = prodText === '' ? qty : Number(prodText);
+    if (!Number.isFinite(prodQty) || prodQty < qty) throw new Error(t('prodQtyError'));
     const shortName = titleCase(form.elements.jobShortName.value.trim());
     if (shortName && !/[\p{L}\p{N}]/u.test(shortName)) throw new Error(t('invalidJobShortName'));
     const job = await updateOrderIdOptions(form);
     if (!job) return false;
     const style = form.elements.jobIdStyle.value;
-    const confirmation = t('orderConfirm', { item: item.name, qty: quantity(qty), total: money(qty * rate) });
+    const confirmation = t('orderConfirm', { item: item.name, qty: quantity(qty), total: money(qty * rate) }) + (prodQty > qty ? '\n' + t('prodQtyConfirm', { prod: quantity(prodQty) }) : '');
     if (!await ask(t('bookOrder'), confirmation + '\n' + job)) return false;
-    const result = await api('apiOrderAdd', state.token, row.name, code, qty, rate, shortName, style);
+    const result = await api('apiOrderAdd', state.token, row.name, code, qty, rate, shortName, style, prodQty);
     if (!result.ok) throw new Error(t('genericError'));
     if (await syncAfterSave()) notify(t('saved') + (result.order?.bookingNumber ? ' ' + result.order.bookingNumber : ''));
   }
@@ -4463,6 +4533,18 @@ window.printCareCommands = [
           notify(t('saved'));
           return;
         }
+        case 'nas-id': {
+          if (!isAdmin()) return;
+          const sheetId = form.elements.sheetId.value.trim();
+          if (!sheetId) throw new Error(t('nasSheetIdHint'));
+          const result = await api('apiNasStatusSet', state.token, sheetId);
+          if (!result || !result.ok) throw new Error(t('genericError'));
+          state.nasStatus = null;
+          notify(t('nasSheetIdDone'));
+          void loadNasStatus();
+          render();
+          return;
+        }
         case 'ready-add': {
           const readyQty = Number(form.elements.qty.value);
           const target = (state.readyData?.orders || []).find(entry => entry.job === form.dataset.job);
@@ -4470,7 +4552,9 @@ window.printCareCommands = [
             const total = Number((target.ready + readyQty).toFixed(3));
             if (!await ask(w('readyStock'), t('readyMoreConfirm', { booked: quantity(target.qty), ready: quantity(target.ready), qty: quantity(readyQty), total: quantity(total), extra: quantity(Number((total - target.qty).toFixed(3))) }))) return;
           }
-          await api('apiReadyAdd', state.token, form.dataset.job, readyQty, titleCase(form.elements.note.value));
+          const readyNote = titleCase(form.elements.note.value);
+          if (target && target.ready + readyQty > target.qty && !readyNote.trim()) throw new Error(t('readyNoteNeeded'));
+          await api('apiReadyAdd', state.token, form.dataset.job, readyQty, readyNote);
           await refreshReady();
           if (hasPage('billing')) await refreshLedger();
           render();
@@ -5014,8 +5098,8 @@ window.printCareCommands = [
       app.querySelector('[data-logo="' + selectedLogo + '"]')?.focus();
       return;
     }
-    if (action === 'nas-cmd-filter' && state.user && isAdmin()) {
-      state.nasCmdFilter = control.dataset.filter;
+    if (action === 'cmd-tag' && state.user && isAdmin()) {
+      state.cmdTag = control.dataset.tag;
       render();
       return;
     }
@@ -5386,6 +5470,39 @@ window.printCareCommands = [
           await desk.zbShow(rel);
           break;
         }
+        case 'delivery-view': {
+          state.deliveryView = control.dataset.view === 'done' ? 'done' : 'now';
+          if (state.deliveryView === 'done') state.delivered = null;
+          render();
+          return;
+        }
+        case 'deliver-nobill': {
+          if (!hasPage('billing')) return;
+          const job = control.dataset.job;
+          const order = state.ledger.orders.find(entry => entry.job === job);
+          if (!order) return;
+          const rowQty = Number(control.closest('tr')?.querySelector('[name="pickQty"]')?.value);
+          const qty = Number.isFinite(rowQty) && rowQty > 0 ? rowQty : order.available;
+          if (!(qty > 0) || qty > order.available) throw new Error(t('qtyError'));
+          if (!await ask(w('deliverNoBill'), t('deliverNoBillConfirm', { item: order.jobName || order.itemName, qty: quantity(qty), amount: money(qty * order.rate) }))) return;
+          const result = await api('apiDeliverNoBill', state.token, job, qty, '');
+          if (!result || !result.ok) throw new Error(t('genericError'));
+          state.delivered = null;
+          if (await syncAfterSave()) notify(t('deliverNoBillDone'));
+          return;
+        }
+        case 'deliver-nobill-cancel': {
+          if (!hasPage('billing')) return;
+          const typed = await askInput(t('deliveredCancel'), t('deliveredCancelWarn'), { label: t('editReason'), multiline: true, confirmKey: 'deliveredCancel', danger: true });
+          if (typed === null) return;
+          const result = await api('apiDeliverNoBillCancel', state.token, control.dataset.id, typed);
+          if (!result || !result.ok) throw new Error(t('genericError'));
+          state.delivered = null;
+          await syncAfterSave();
+          render();
+          notify(t('deliveredCancelDone'));
+          return;
+        }
         case 'asof-enter': {
           if (!isAdmin()) return;
           storage.set('pc_asof', control.dataset.source);
@@ -5541,9 +5658,11 @@ window.printCareCommands = [
     if (form.dataset.form !== 'edit-order') return;
     event.preventDefault();
     void act(event.submitter, async () => {
-      const { jobName, qty, rate, total, reason, scope } = form.elements;
-      await api('apiOrderEdit', state.token, form.dataset.job, { jobName: titleCase(jobName.value.trim()), qty: Number(qty.value),
-        rate: Number(rate.value), total: Number(total.value), reason: reason.value, scope: scope.value || 'forward' }, JSON.parse(form.dataset.base || '{}'));
+      const { jobName, qty, rate, total, reason, scope, prodQty } = form.elements;
+      const changes = { jobName: titleCase(jobName.value.trim()), qty: Number(qty.value),
+        rate: Number(rate.value), total: Number(total.value), reason: reason.value, scope: scope.value || 'forward' };
+      if (prodQty && !prodQty.disabled && prodQty.value.trim() !== '') changes.prodQty = Number(prodQty.value);
+      await api('apiOrderEdit', state.token, form.dataset.job, changes, JSON.parse(form.dataset.base || '{}'));
       closeSavedDialog();
       if (await syncAfterSave()) notify(t('saved'));
     });
