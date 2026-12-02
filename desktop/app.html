@@ -801,7 +801,7 @@ body:has(.asof-banner) main :is(form[data-form]:not([data-form="bk-entry"]) butt
 
 /* Phone layout (owner's order 2 Dec 2026): no left-right scroll, tables become cards, small tab strips. */
 @media (max-width: 820px) {
-  html, body { overflow-x: hidden; max-width: 100%; }
+  html, body { overflow-x: clip; max-width: 100%; }
   .master-shell .scroll { overflow-x: visible; }
   .master-shell table:not(.ledger):not(.no-cards), .master-shell table:not(.ledger):not(.no-cards) :is(tbody, tr, td) { display: block; width: auto; min-width: 0; max-width: 100%; box-sizing: border-box; }
   .master-shell table:not(.ledger):not(.no-cards) { width: 100%; }
@@ -854,6 +854,17 @@ body:has(.asof-banner) main :is(form[data-form]:not([data-form="bk-entry"]) butt
 .rule-hist ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 .sysmap svg text { font-family: inherit; }
 
+@media (min-width: 821px) {
+  .master-shell .workspace:has(> main.section-page):not(:has(> main > .group-tabs)):not(:has(.theme-ledger)) { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .master-shell .workspace:has(> main.section-page):not(:has(> main > .group-tabs)):not(:has(.theme-ledger)) > .topbar { flex: none; }
+  .master-shell .workspace > main.section-page:not(:has(> .group-tabs)):not(.theme-ledger) { flex: 1; min-height: 0; overflow: auto; }
+  .master-shell .workspace > main.section-page:not(:has(> .group-tabs)):not(.theme-ledger) > .section-heading { position: sticky; top: 0; z-index: 6; background: var(--master-page, #f2f5ff); }
+}
+@media (max-width: 820px) {
+  .master-shell .section-page > .section-heading { position: sticky; top: 0; z-index: 20; background: var(--master-page, #f2f5ff); }
+}@media (max-width: 820px) {
+  .master-shell .section-page { display: flex; flex-direction: column; }
+}
 
 .pc-boot-hide { visibility: hidden; }
 </style>
