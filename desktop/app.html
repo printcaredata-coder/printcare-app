@@ -865,6 +865,23 @@ body:has(.asof-banner) main :is(form[data-form]:not([data-form="bk-entry"]) butt
 }@media (max-width: 820px) {
   .master-shell .section-page { display: flex; flex-direction: column; }
 }
+/* Holder opening, statement and the two phone panels (owner, 2 Dec 2026) */
+.balance-big { display: grid; gap: 4px; padding: 14px; border-radius: 12px; background: var(--module-tint, #fdeee3); min-width: 0; }
+.balance-big strong { font-size: 2.1rem; line-height: 1.15; overflow-wrap: anywhere; white-space: normal; }
+.balance-big small { color: #53607a; overflow-wrap: anywhere; }
+.balance-big.negative strong { color: #8a1f1f; }
+.statement .money-in { color: #145c41; }
+.statement .money-out { color: #8a1f1f; }
+.opening-admin summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.money-own input:not([type="hidden"]), .money-own select { min-height: 46px; font-size: 1rem; }
+.money-own form .btn { min-height: 48px; font-size: 1rem; }
+.money-own details > summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+@media (max-width: 820px) {
+  .master-shell .money-own form .btn { width: 100%; }
+  .master-shell .theme-readyStock .ready-table input:not([type="checkbox"]) { min-height: 46px; font-size: 1rem; }
+  .master-shell .theme-readyStock .ready-table .btn { min-height: 44px; font-size: .95rem !important; }
+}
+
 
 .pc-boot-hide { visibility: hidden; }
 </style>
@@ -1320,7 +1337,7 @@ window.printCareWords = {
   ruleNavigationTitle: ['ऐप के टैब', 'App Tabs'],
   ruleMaintenanceTitle: ['नियमों की देखभाल', 'Keeping Rules Current'],
   ruleUsersTitle: ['यूज़र और इनवाइट', 'Users and Invitations'],
-  ruleUsers: ['नया यूज़र इनवाइट लिंक से अपना पासवर्ड खुद बनाता है। लिंक 7 दिन चलता है। यूज़र को हटाने की जगह उसे ब्लॉक या अनब्लॉक किया जाता है। यूज़र पैनल एडमिन को और \"यूज़र पैनल\" की अनुमति वाले यूज़र को दिखता है; एडमिन खातों पर और अपने खाते पर ये कार्रवाइयाँ उपलब्ध नहीं हैं।', 'A new user sets their own password from an invitation link. The link is valid for 7 days. Users are blocked or unblocked, never deleted. The User Panel is shown to admins and to users with the User Panel permission; these actions are unavailable for admin accounts and for one’s own account.'],
+  ruleUsers: ['नया यूज़र इनवाइट लिंक से अपना पासवर्ड खुद बनाता है, या एडमिन यूज़र पैनल के “पासवर्ड सेट करो” से खुद पासवर्ड रखकर भेज सकता है (खाता सक्रिय हो जाता है, पुराने लॉगिन बंद; पासवर्ड कहीं लिखा नहीं जाता)। लिंक 7 दिन चलता है। यूज़र को हटाने की जगह उसे ब्लॉक या अनब्लॉक किया जाता है। यूज़र पैनल एडमिन को और \"यूज़र पैनल\" की अनुमति वाले यूज़र को दिखता है; एडमिन खातों पर और अपने खाते पर ये कार्रवाइयाँ उपलब्ध नहीं हैं।', 'A new user sets their own password from an invitation link, or the admin chooses it with Set Password in the User Panel and passes it on (the account becomes active and old sign-ins stop; the password is never logged). The link is valid for 7 days. Users are blocked or unblocked, never deleted. The User Panel is shown to admins and to users with the User Panel permission; these actions are unavailable for admin accounts and for one’s own account.'],
   ruleMaintenance: ['जब ऐप में कुछ जुड़ता या बदलता है, उसी UPDATE में संबंधित नियम हिंदी और अंग्रेज़ी में अपडेट करें और रिपोर्ट के हिस्से 5 में दर्ज करें। पुराने नियम और उनसे जुड़े बेकार फ़ील्ड, बटन या टैब हटाएँ।', 'When the app gains or changes a feature, update the relevant rules in Hindi and English in the same UPDATE and record them in section 5 of the report. Remove superseded rules and related obsolete fields, buttons or tabs.'],
   readyStock: ["रेडी स्टॉक", "Ready Stock"],
   readyStockSummary: ["रेडी माल देखें और बिल के लिए चुनें।", "Track ready quantities and select stock for billing."],
@@ -1391,9 +1408,9 @@ window.printCareWords = {
   taraFilesSummary: ["तारा की प्रिंट फ़ाइलें देखें।", "Find print files assigned to Tara."],
   ruleNavigation: ["हर यूज़र को उसके अनुमति वाले पन्ने और सेटिंग्स दिखते हैं। मेन्यू में जॉब रजिस्टर, ऑर्डर बुकिंग, रेडी स्टॉक, बिलिंग, डिलीवरी, अकाउंट्स, तारा की फाइलें और सेटिंग हैं। अकाउंट्स के अंदर ऊपर की टैब-पट्टी में लेजर, पेमेंट और ख़र्च-होल्डर हैं; सेटिंग के अंदर टैब-पट्टी में सेटिंग, ऐप के नियम, सिस्टम का नक्शा और डेटा लोकेशन हैं। स्टाफ़ के दो या ज़्यादा पन्ने होने पर होम में उन्हीं पन्नों के कार्ड दिखते हैं।", "Each user sees their permitted pages and Settings. The menu has Job Register, Order Booking, Ready Stock, Billing, Delivery, Accounts, Tara’s Files and Settings. Inside Accounts a tab strip at the top holds Ledger, Payments and Expenses-Holders; inside Settings a tab strip holds Settings, App Rules, System Map and Locations. Staff with two or more pages get Home cards for those pages."],
   ruleStaffPagesTitle: ["स्टाफ़ के पन्ने और अधिकार", "Staff Pages and Permissions"],
-  ruleStaffPages: ["भावना को सभी काम के पन्ने, पेमेंट और ख़र्च समेत, और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। पेमेंट या ख़र्च का पन्ना किसी और को देने पर उसे सिर्फ़ वही दिखता है। एडमिन यूज़र पैनल से हर यूज़र के पन्ने बदल सकता है; \"यूज़र पैनल\" की अनुमति पाने वाला यूज़र पैनल में यूज़र बना और ब्लॉक कर सकता है पर अनुमतियाँ नहीं बदल सकता।", "Bhavna has all operational pages, including Payments and Expenses, and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, and other staff have Ready Stock. Granting the Payments or Expenses page shows only that page. Admins can change every user’s pages in the User Panel; a user granted the User Panel permission can create and block users but cannot change permissions."],
+  ruleStaffPages: ["भावना को सभी काम के पन्ने, पेमेंट और ख़र्च समेत, और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, सुमित को ख़र्च (अपना पैसा, ख़र्च और पेमेंट), प्रकाश को रेडी स्टॉक और ख़र्च, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। पेमेंट या ख़र्च का पन्ना किसी और को देने पर उसे सिर्फ़ वही दिखता है; ख़र्च पन्ने वाले को पार्टियों के सिर्फ़ नाम और अपना होल्डर दिखता है। एडमिन यूज़र पैनल से हर यूज़र के पन्ने बदल सकता है; \"यूज़र पैनल\" की अनुमति पाने वाला यूज़र पैनल में यूज़र बना और ब्लॉक कर सकता है पर अनुमतियाँ नहीं बदल सकता।", "Bhavna has all operational pages, including Payments and Expenses, and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, Sumit has Expenses (own money, expenses and payments), Prakash has Ready Stock and Expenses, and other staff have Ready Stock. Granting the Payments or Expenses page shows only that page; the Expenses page shows only party names and the user’s own holder. Admins can change every user’s pages in the User Panel; a user granted the User Panel permission can create and block users but cannot change permissions."],
   ruleClients: ["जॉब रजिस्टर और ऑर्डर बुकिंग में सभी क्लाइंट दिखते हैं। फ़ोल्डर बनाएँ, लेजर में जोड़ें और ओपनिंग बैलेंस भरें के बटन अनुमति के अनुसार काम पूरा होने तक दिखते हैं। आइटम या ऑर्डर बनाने के लिए क्लाइंट लेजर में जुड़ा होना चाहिए। ओपनिंग बैलेंस वैकल्पिक है। क्लाइंट हटाने से पहले पुष्टि और ओपनिंग रकम की चेतावनी मिलती है।", "Job Register and Order Booking show all clients. Folder creation, ledger linking and opening balance controls appear as permitted until each step is complete. Link the client to Ledger before creating an item or order. An opening balance is optional. Removing a client requires confirmation and warns about clearing the opening balance."],
-  ruleReady: ["स्टाफ़ रेडी माल और स्वचालित तारीख के साथ नोट दर्ज कर सकता है। कुल रेडी प्रोडक्शन मात्रा से ऊपर नहीं जा सकता, और ऑर्डर मात्रा से ऊपर जाए तो नोट लिखना ज़रूरी है। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। रेडी स्टॉक सिर्फ़ बना माल गिनने का पन्ना है: जो भरा वह डिलीवरी में रेडी माल बनकर जाता है और यहाँ सिर्फ़ अब तक बना, बाकी और एक्स्ट्रा बना माल का नोट दिखता है। रेडी एंट्री ग़लत भर गई हो तो एडमिन या बिलिंग वाले यूज़र कारण लिखकर उसकी मात्रा सुधार सकते हैं या उसे रद्द कर सकते हैं। पुरानी मात्रा रिकॉर्ड में रहती है। जिस माल का बिल बन चुका है, उससे कम रेडी नहीं हो सकती। ऑर्डर पूरा चिह्नित हो तो एंट्री नहीं बदलती। कुल रेडी ऑर्डर मात्रा से ऊपर जाए तो भरते समय पूछा जाता है और नोट लिखना पड़ता है। हर ऑर्डर की एक लाइन (Excel जैसी) दिखती है, नई लाइन ऊपर। ऑर्डर पूरा करने वाले (ऑर्डर बुकिंग का पन्ना) फ़ाइनल गिनती भरकर ‘ऑर्डर पूरा करें’ दबा सकते हैं; पूरी हुई लाइन ‘पूरे हुए’ में नीचे चली जाती है और उस पर आगे काम नहीं होता। कम या ज़्यादा बना माल, दोनों चलते हैं; ज़्यादा बने पर नोट दिखता है कि ऑर्डर इतने का था, इतना बना और इतना एक्स्ट्रा।", "Staff can record ready quantities with an automatic date and a note, The total ready can never exceed the production quantity, and a note is required when it goes above the ordered quantity. Completed or cancelled orders accept no ready stock. Ready Stock is only for counting made stock: what is entered goes to Delivery as ready stock, and here only the made-so-far, the remaining and a note for extra made stock are shown. If a ready entry was typed wrongly, admin or Billing users can correct its quantity or cancel it with a reason; the old quantity stays on record and a bill already made keeps its quantity. One Excel-like line per order is shown, newest on top. Users who can complete orders (the Order Booking page) enter the final count and press Complete Order; a completed line moves down to Completed and takes no more work. Making less or more than ordered both work; when more is made a note shows that the order was for so much, so much was made and so much is extra."],
+  ruleReady: ["स्टाफ़ रेडी माल और स्वचालित तारीख के साथ नोट दर्ज कर सकता है। कुल रेडी प्रोडक्शन मात्रा से ऊपर नहीं जा सकता, और ऑर्डर मात्रा से ऊपर जाए तो नोट लिखना ज़रूरी है। रेडी स्टॉक पन्ने वाले स्टाफ़ (जैसे प्रकाश) को बुक हुए ऑर्डर और मात्राएँ दिखती हैं, रेट, रकम या फाइलों के बटन नहीं। पूरे हो चुके या कैंसिल ऑर्डर में रेडी माल नहीं जुड़ता। रेडी स्टॉक सिर्फ़ बना माल गिनने का पन्ना है: जो भरा वह डिलीवरी में रेडी माल बनकर जाता है और यहाँ सिर्फ़ अब तक बना, बाकी और एक्स्ट्रा बना माल का नोट दिखता है। रेडी एंट्री ग़लत भर गई हो तो एडमिन या बिलिंग वाले यूज़र कारण लिखकर उसकी मात्रा सुधार सकते हैं या उसे रद्द कर सकते हैं। पुरानी मात्रा रिकॉर्ड में रहती है। जिस माल का बिल बन चुका है, उससे कम रेडी नहीं हो सकती। ऑर्डर पूरा चिह्नित हो तो एंट्री नहीं बदलती। कुल रेडी ऑर्डर मात्रा से ऊपर जाए तो भरते समय पूछा जाता है और नोट लिखना पड़ता है। हर ऑर्डर की एक लाइन (Excel जैसी) दिखती है, नई लाइन ऊपर। ऑर्डर पूरा करने वाले (ऑर्डर बुकिंग का पन्ना) फ़ाइनल गिनती भरकर ‘ऑर्डर पूरा करें’ दबा सकते हैं; पूरी हुई लाइन ‘पूरे हुए’ में नीचे चली जाती है और उस पर आगे काम नहीं होता। कम या ज़्यादा बना माल, दोनों चलते हैं; ज़्यादा बने पर नोट दिखता है कि ऑर्डर इतने का था, इतना बना और इतना एक्स्ट्रा।", "Staff can record ready quantities with an automatic date and a note, The total ready can never exceed the production quantity, and a note is required when it goes above the ordered quantity. Staff with the Ready Stock page (such as Prakash) see booked orders and quantities, never rates, amounts or file buttons. Completed or cancelled orders accept no ready stock. Ready Stock is only for counting made stock: what is entered goes to Delivery as ready stock, and here only the made-so-far, the remaining and a note for extra made stock are shown. If a ready entry was typed wrongly, admin or Billing users can correct its quantity or cancel it with a reason; the old quantity stays on record and a bill already made keeps its quantity. One Excel-like line per order is shown, newest on top. Users who can complete orders (the Order Booking page) enter the final count and press Complete Order; a completed line moves down to Completed and takes no more work. Making less or more than ordered both work; when more is made a note shows that the order was for so much, so much was made and so much is extra."],
   ruleBilling: ["बुक राशि बिलिंग में दिखती है। कई आइटम एक बिल में आ सकते हैं। नंबर सिर्फ़ बिल बनाने पर जारी होता है। HSN और GST आइटम में भी सेव होते हैं। फ्रेट अलग है और उस पर GST नहीं लगता। कम रेट, डिस्काउंट और सुधार के लिए कारण दें। बिल में गाड़ी नंबर (वैकल्पिक) लिख सकते हैं; वह बिल की छपाई और Excel में भी आता है।", "Booked amounts appear in Billing. One bill can contain multiple items. Its number is issued on creation. HSN and GST also save to the item. Freight is separate and has no GST. Reductions, discounts and corrections require narration. A bill can carry an optional vehicle number; it appears in the printout and the Excel export."],
   back: ['वापस', 'Back'],
   backConfirm: ['बिना सेव किए वापस जाएँ?', 'Go back without saving?'],
@@ -1501,7 +1518,7 @@ window.printCareWords = {
   notifOk: ['ठीक है', 'OK'],
   notifClearAll: ['सब ठीक है (साफ़ करो)', 'OK all (clear)'],
   ruleNotifTitle: ['सूचनाएँ', 'Notifications'],
-  ruleNotif: ['ऊपर घंटी (और ‘सूचनाएँ’ पन्ने) में हर यूज़र को बाक़ी लोगों के काम की सूचना मिलती है: भावना ने जॉब, पेमेंट, ऑर्डर, बिल या लेजर में कुछ किया तो एडमिन को, एडमिन ने कुछ किया तो भावना को भी (उसके पन्नों की अनुमति के हिसाब से; जिसके पास रकम वाले पन्ने नहीं उसे रकम वाली सूचना नहीं)। अपने काम की सूचना अपने को नहीं मिलती। ‘ठीक है’ दबाने पर वह सूचना सिर्फ़ उसी यूज़र की सूची से हटती है, बाक़ी सबके पास बनी रहती है। एडमिन को इसके अलावा पेंडिंग आदेश (साफ़ नहीं होते, पूरे होने तक रहते हैं) और हाल में पूरे हुए आदेश दिखते हैं; आदेशों की सूचना स्टाफ़ को नहीं जाती। सूचनाएँ ऐप के रिकॉर्ड (_Log) से आती हैं, इसलिए काम Google तक पहुँचने के बाद दिखती हैं।', 'The bell on top (and the Notifications page) tells each user about the work of others: if Bhavna does something in jobs, payments, orders, bills or the ledger the admin is notified, and if the admin does something Bhavna is notified too (by her page permissions; someone without money pages gets no money notices). You are not notified of your own work. Pressing OK removes the notice only from that user’s own list; it stays for everyone else. The admin also sees pending commands (they cannot be cleared; they stay until finished) and recently completed commands; commands are never notified to staff. Notices come from the app record (_Log), so they appear once the work has reached Google.'],
+  ruleNotif: ['ऊपर घंटी (और ‘सूचनाएँ’ पन्ने) में हर यूज़र को बाक़ी लोगों के काम की सूचना मिलती है: भावना ने जॉब, पेमेंट, ऑर्डर, बिल या लेजर में कुछ किया तो एडमिन को, एडमिन ने कुछ किया तो भावना को भी (उसके पन्नों की अनुमति के हिसाब से; जिसके पास रकम वाले पन्ने नहीं उसे रकम वाली सूचना नहीं)। अपने काम की सूचना अपने को नहीं मिलती। ‘ठीक है’ दबाने पर वह सूचना सिर्फ़ उसी यूज़र की सूची से हटती है, बाक़ी सबके पास बनी रहती है। एडमिन को इसके अलावा पेंडिंग आदेश (साफ़ नहीं होते, पूरे होने तक रहते हैं) और हाल में पूरे हुए आदेश दिखते हैं; आदेशों की सूचना स्टाफ़ को नहीं जाती। सिर्फ़ ख़र्च पन्ने वाले को पैसे की सूचना सिर्फ़ अपने होल्डर की मिलती है। सूचनाएँ ऐप के रिकॉर्ड (_Log) से आती हैं, इसलिए काम Google तक पहुँचने के बाद दिखती हैं।', 'The bell on top (and the Notifications page) tells each user about the work of others: if Bhavna does something in jobs, payments, orders, bills or the ledger the admin is notified, and if the admin does something Bhavna is notified too (by her page permissions; someone without money pages gets no money notices). You are not notified of your own work. Pressing OK removes the notice only from that user’s own list; it stays for everyone else. The admin also sees pending commands (they cannot be cleared; they stay until finished) and recently completed commands; commands are never notified to staff. A user with only the Expenses page gets money notices only about their own holder. Notices come from the app record (_Log), so they appear once the work has reached Google.'],
   fileFlowHeading: ['फ़ाइलें ऐप और NAS के बीच कैसे चलती हैं', 'How files move between the app and the NAS'],
   fileFlowNote: ['ऐप में जो करते हैं वह NAS में दिखता है, और NAS में जो होता है वह ऐप में। दोनों तरफ़ एक-सा रहता है।', 'What you do in the app shows on the NAS, and what happens on the NAS shows in the app. Both sides stay the same.'],
   flApp: ['ऐप में', 'In the app'],
@@ -1585,7 +1602,7 @@ window.printCareWords = {
   mapNasSub: ['क्लाइंट की फ़ाइलें, फ़ोल्डर', 'Client files and folders'],
   mapLegend1: ['ऊपर के दो-तरफ़ा तीर: पीछे से अपने-आप भेजना और लाना (हर कुछ सेकंड)', 'Two-way arrows above: automatic sending and fetching in the background (every few seconds)'],
   mapLegend2: ['बिंदीदार तीर: क्लाइंट की फ़ाइलें NAS से खुलती हैं', 'Dotted arrows: client files open from the NAS'],
-  mapLegend3: ['तारा, प्रकाश, सुमित: अभी ऑनलाइन मोड (लोकल कॉपी नहीं)', 'Tara, Prakash, Sumit: online mode for now (no local copy)'],
+  mapLegend3: ['तारा, प्रकाश, सुमित: ऑनलाइन मोड; सुमित-प्रकाश: अपना पैसा-ख़र्च', 'Tara, Prakash, Sumit: online mode; Sumit, Prakash: own money'],
   mapUpdated: ['नक्शा आख़िरी बार अपडेट: {when}', 'Map last updated: {when}'],
   mapHere: ['आप अभी: {name} · सॉफ़्टवेयर: {v} · लोकल इंजन: {engine}', 'You are now: {name} · software: {v} · local engine: {engine}'],
   mapFlowHeading: ['ऑर्डर से लेजर तक का क्रम', 'Order to ledger flow'],
@@ -1603,7 +1620,7 @@ window.printCareWords = {
   mapNextBackup: ['बैकअप और टाइम-मशीन चालू (30 दिन, Drive पर); NAS में रोज़ की कॉपी उतरना नए डेस्कटॉप संस्करण और backupDir के बाद।', 'Backups and the time machine are on (30 days, on Drive); the daily copy landing on the NAS follows the new desktop version and backupDir.'],
   ruleNas: ['सेटिंग में “NAS का नक्शा” (सिर्फ़ एडमिन को) NAS की हालत (चालू / दिक़्क़त / बंद), NAS के नियमित और आने वाले काम (शेड्यूल) और NAS पर हुए काम का लॉग दिखाता है। NAS के आदेश अलग पन्ने पर नहीं, आदेश-सूची में ऐप के आदेशों के साथ हैं, हर लाइन पर टैग “ऐप” या “NAS” और टैग का फ़िल्टर। यह सारी जानकारी Google शीट “NAS STATUS” (टैब Map, Commands, Log, Schedule) में रहती है, जिसे अब इसी चैट से भरा और बदला जाता है; ऐप उसे सिर्फ़ पढ़ती है। शीट की ID एडमिन NAS के नक्शे वाले पन्ने पर एक बार जोड़ता है। NAS पर फ़ोल्डर बनाना, रखना, जाँचना सब इसी चैट से होता है; हटाने से पहले ठीक-ठीक सूची दिखाकर पूछा जाता है, और NAS के सुरक्षित फ़ोल्डर नहीं छुए जाते।', 'Settings has NAS Map (admin only) showing the state of the NAS (working / trouble / off), its regular and upcoming jobs (schedule) and the log of work done on it. NAS commands are not on a separate page: they are in the Command List together with the app commands, each line tagged App or NAS, with a tag filter. All this lives in the Google sheet NAS STATUS (tabs Map, Commands, Log, Schedule), which is now filled and changed from this chat; the app only reads it. The admin adds the sheet ID once on the NAS Map page. Creating, placing and checking folders on the NAS is all done from this chat; before anything is deleted the exact list is shown and confirmed, and the protected NAS folders are never touched.'],
   ruleNasTitle: ['NAS का नक्शा और NAS आदेश', 'NAS Map and NAS Commands'],
-  ruleBackup: ['सेटिंग में “बैकअप और टाइम-मशीन” (सिर्फ़ एडमिन)। ऐप हर दिन की एक कॉपी रखती है, हमेशा आख़िरी 30 दिन (पुरानी अपने-आप Drive के कूड़े में); दफ़्तर के कंप्यूटर पर चाहें तो वही कॉपी NAS या D: के फ़ोल्डर में भी उतरती है। तारीख़ चुनकर ऐप का उस दिन का रूप सिर्फ़ देखा जा सकता है (कुछ बदला नहीं जा सकता)। “ऐप को इस तारीख़ पर करो” के लिए RESTORE टाइप करना पड़ता है: पहले उसी पल की पूरी हालत “आगे की कॉपी” में रखी जाती है, फिर Google का डेटा उस तारीख़ जैसा होता है और सारे कंप्यूटर उसी पर आते हैं। जो एंट्री किसी कंप्यूटर से भेजी नहीं गई थी वह अलग सूची में रहती है। नंबर दोबारा इस्तेमाल नहीं होते। आगे की कॉपी या किसी दिन की कॉपी से पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर और ऑर्डर की एक-एक एंट्री भी वापस लाई जा सकती है; रेडी, डिलीवरी और बिल के लिए सिर्फ़ पूरी ऐप को तारीख़ पर करना चलता है।', 'Settings has Backup and Time Machine (admin only). The app keeps one copy a day, always the last 30 days (older ones go to the Drive trash automatically); on the office computer the same copy can also be saved to a NAS or D: folder. You can pick a date and only view the app as it was (nothing can be changed). Setting the app to a date needs typing RESTORE: first the full state at that moment is kept as a later copy, then the Google data becomes that date and all computers follow. Entries not yet sent from a computer stay in a separate list. Numbers are never reused. Single payments, expenses, transfers, clients, job register rows and orders can also be brought back from a later copy or a daily copy; for ready, delivery and bills only setting the whole app to a date works.'],
+  ruleBackup: ['सेटिंग में “बैकअप और टाइम-मशीन” (सिर्फ़ एडमिन)। ऐप हर दिन की एक कॉपी रखती है, हमेशा आख़िरी 30 दिन (पुरानी अपने-आप Drive के कूड़े में); दफ़्तर के कंप्यूटर पर चाहें तो वही कॉपी NAS या D: के फ़ोल्डर में भी उतरती है। तारीख़ चुनकर ऐप का उस दिन का रूप सिर्फ़ देखा जा सकता है (कुछ बदला नहीं जा सकता)। “ऐप को इस तारीख़ पर करो” के लिए RESTORE टाइप करना पड़ता है: पहले उसी पल की पूरी हालत “आगे की कॉपी” में रखी जाती है, फिर Google का डेटा उस तारीख़ जैसा होता है और सारे कंप्यूटर उसी पर आते हैं। जो एंट्री किसी कंप्यूटर से भेजी नहीं गई थी वह अलग सूची में रहती है। नंबर दोबारा इस्तेमाल नहीं होते। आगे की कॉपी या किसी दिन की कॉपी से पेमेंट, ख़र्च, ट्रांसफ़र, होल्डर (ओपनिंग बैलेंस समेत), क्लाइंट, जॉब रजिस्टर और ऑर्डर की एक-एक एंट्री भी वापस लाई जा सकती है; रेडी, डिलीवरी और बिल के लिए सिर्फ़ पूरी ऐप को तारीख़ पर करना चलता है।', 'Settings has Backup and Time Machine (admin only). The app keeps one copy a day, always the last 30 days (older ones go to the Drive trash automatically); on the office computer the same copy can also be saved to a NAS or D: folder. You can pick a date and only view the app as it was (nothing can be changed). Setting the app to a date needs typing RESTORE: first the full state at that moment is kept as a later copy, then the Google data becomes that date and all computers follow. Entries not yet sent from a computer stay in a separate list. Numbers are never reused. Single payments, expenses, transfers, holders (with the opening balance), clients, job register rows and orders can also be brought back from a later copy or a daily copy; for ready, delivery and bills only setting the whole app to a date works.'],
   ruleBackupTitle: ['बैकअप और टाइम-मशीन', 'Backup and Time Machine'],
   ruleSystemMap: ['"सिस्टम का नक्शा" पन्ना दिखाता है कि आपका, भावना का और अंजलि का कंप्यूटर कैसे काम करता है: हर कंप्यूटर में ऐप की लोकल कॉपी और भेजने की कतार, पीछे से Google से अपने-आप सिंक, और फ़ाइलें NAS में। पन्ने पर नक्शे की आख़िरी अपडेट की तारीख़ लिखी रहती है; सिस्टम में कोई भी बदलाव होने पर नक्शा उसी बदलाव में अपडेट किया जाता है। पन्ना उन्हें दिखता है जिन्हें "डेटा लोकेशन" पन्ना दिखता है। साइडबार में लोगो और होम के बीच ऐप का संस्करण दिखता है (डेस्कटॉप ऐप में जैसे ‘संस्करण 1.0.25’, वेब में ‘वेब ऐप’), ताकि पता रहे कि ऐप अपडेट है या नहीं। डेस्कटॉप ऐप में उसके नीचे ‘अपडेट जाँचो’ बटन है; नया संस्करण मिले तो ‘अभी अपडेट करो’ दबाते ही ऐप थोड़ी देर में अपने-आप बंद होकर नए संस्करण में दोबारा खुलता है, बंद करके खोलने की ज़रूरत नहीं। भेजी न गई एंट्री डिस्क पर सुरक्षित रहती हैं। पुराना संस्करण (1.0.24 तक) एक बार बंद करके खोलने पर यह बटन पा लेता है।', 'The System Map page shows how your, Bhavna’s and Anjali’s computers work: each computer keeps a local copy of the app data and a send queue, syncs with Google automatically in the background, and files live on the NAS. The page shows the date the map was last updated; whenever the system changes, the map is updated in the same change. The page is visible to the same people who see the Data Location page. The sidebar shows the app version between the logo and Home (in the desktop app for example ‘Version 1.0.25’, on the web ‘Web app’), so you can tell whether the app is up to date. In the desktop app a Check for update button sits below it; when a new version is found, Update now closes the app and reopens it by itself in the new version within moments, no manual close and reopen needed. Entries not yet sent stay safe on disk. An older version (up to 1.0.24) gets this button after one close and reopen.'],
   locExcel: ['Excel एक्सपोर्ट', 'Excel Export'],
@@ -1804,9 +1821,48 @@ window.printCareWords = {
   addCategory: ['श्रेणी जोड़ें', 'Add Category'],
   categoryDuplicate: ['यह श्रेणी पहले से है।', 'This category already exists.'],
   rulePaymentsTitle: ['पेमेंट', 'Payments'],
-  rulePayments: ['पार्टी से पेमेंट आने पर पार्टी, रकम, तरीका (कैश, UPI या बैंक), किसके पास आई और तारीख दर्ज होती है। \"किसके पास\" कोई भी नाम हो सकता है, बैंक का या इंसान का; नया नाम लिखते ही होल्डर बन जाता है। पेमेंट लेजर बैलेंस से घटती है। पेमेंट हटती नहीं, कारण के साथ रद्द होती है और उसका नंबर दोबारा नहीं मिलता। पेमेंट पन्ने वाला कोई भी (आप, भावना, और आगे जिसे यह पन्ना मिले) सेव के बाद "✏ बदलो" से रकम, तरीका, क्लाइंट, होल्डर, तारीख या नोट बदल सकता है; कारण लिखना ज़रूरी है और पुराने मान बदलाव-इतिहास में रहते हैं।', 'When a client pays, the client, amount, mode (cash, UPI or bank), who holds it and the date are recorded. The holder can be any name, a bank or a person; typing a new name creates the holder. A payment reduces the ledger balance. Payments are never deleted; they are cancelled with a reason and the number is never reused. Anyone with the Payments page (you, Bhavna, and later any user given this page) can use Edit after saving to change the amount, mode, client, holder, date or note; a reason is required and the old values stay in the change history.'],
+  rulePayments: ['पार्टी से पेमेंट आने पर पार्टी, रकम, तरीका (कैश, UPI या बैंक), किसके पास आई और तारीख दर्ज होती है। \"किसके पास\" कोई भी नाम हो सकता है, बैंक का या इंसान का; नया नाम लिखते ही होल्डर बन जाता है। पेमेंट लेजर बैलेंस से घटती है। पेमेंट हटती नहीं, कारण के साथ रद्द होती है और उसका नंबर दोबारा नहीं मिलता। पेमेंट पन्ने वाला कोई भी (आप, भावना, और आगे जिसे यह पन्ना मिले) सेव के बाद "✏ बदलो" से रकम, तरीका, क्लाइंट, होल्डर, तारीख या नोट बदल सकता है; कारण लिखना ज़रूरी है और पुराने मान बदलाव-इतिहास में रहते हैं। सिर्फ़ ख़र्च पन्ने वाला (सुमित, प्रकाश) भी पेमेंट भर सकता है, पर होल्डर हमेशा उसका अपना रहता है, उसे अपनी ही पेमेंट दिखती है और वह बदल या रद्द नहीं कर सकता।', 'When a client pays, the client, amount, mode (cash, UPI or bank), who holds it and the date are recorded. The holder can be any name, a bank or a person; typing a new name creates the holder. A payment reduces the ledger balance. Payments are never deleted; they are cancelled with a reason and the number is never reused. Anyone with the Payments page (you, Bhavna, and later any user given this page) can use Edit after saving to change the amount, mode, client, holder, date or note; a reason is required and the old values stay in the change history. A user with only the Expenses page (Sumit, Prakash) can also enter payments, but the holder is always their own, they see only their own payments, and they cannot edit or cancel.'],
+  openingAskTitle: ['पहले बताइए 30 नवंबर तक आपके पास कितने पैसे थे', 'First tell us how much money you had up to 30 November'],
+  openingAskNote: ['30-Nov-2026 तक आपके पास जितने पैसे थे वह रकम लिखें (कुछ नहीं था तो 0)। यह आप एक ही बार भर सकते हैं; ग़लत हो जाए तो एडमिन सुधारेंगे। इसके बाद ख़र्च और पेमेंट भरें।', 'Enter the money you had up to 30-Nov-2026 (0 if none). You can enter it only once; the admin corrects mistakes. After this, enter expenses and payments.'],
+  openingAmount: ['30-Nov-2026 का ओपनिंग (रुपये)', 'Opening on 30-Nov-2026 (rupees)'],
+  openingSave: ['ओपनिंग बैलेंस सेव करें', 'Save Opening Balance'],
+  openingAmountNeeded: ['रकम लिखें (0 या ज़्यादा)।', 'Enter an amount (0 or more).'],
+  openingConfirmTitle: ['ओपनिंग बैलेंस पक्का करें', 'Confirm Opening Balance'],
+  openingOnceConfirm: ['30-Nov-2026 तक आपके पास {amount} थे? यह आप दोबारा नहीं बदल सकेंगे।', 'Did you have {amount} up to 30-Nov-2026? You will not be able to change it again.'],
+  openingAdminConfirm: ['{name} का 30-Nov-2026 का ओपनिंग बैलेंस {amount} रखें?', 'Set the 30-Nov-2026 opening balance of {name} to {amount}?'],
+  openingChangeConfirm: ['{name} का ओपनिंग बैलेंस {old} से {amount} करें?', 'Change the opening balance of {name} from {old} to {amount}?'],
+  openingSaved: ['ओपनिंग बैलेंस सेव हो गया।', 'Opening balance saved.'],
+  openingReason: ['बदलने का कारण', 'Reason for change'],
+  openingReasonNeeded: ['भरा हुआ ओपनिंग बैलेंस बदलने का कारण लिखें।', 'Enter a reason to change a filled opening balance.'],
+  openingRow: ['ओपनिंग बैलेंस (30-Nov-2026 तक)', 'Opening Balance (up to 30-Nov-2026)'],
+  openingLine: ['ओपनिंग {amount}', 'Opening {amount}'],
+  openingMissing: ['ओपनिंग बैलेंस भरा नहीं', 'Opening balance not entered'],
+  openingAdminTitle: ['ओपनिंग बैलेंस भरें या सुधारें', 'Set or Correct an Opening Balance'],
+  openingAdminNote: ['होल्डर का नाम चुनें या लिखें और 30-Nov-2026 तक की रकम भरें। पहले से भरा हो तो कारण लिखना ज़रूरी है; पुरानी रकम इतिहास में रहती है।', 'Choose or type the holder and enter the amount up to 30-Nov-2026. A reason is required if it is already filled; the old amount stays in the history.'],
+  openingSetBy: ['ओपनिंग भरा: {by} · {when}', 'Opening entered by {by} · {when}'],
+  openingHistoryHeading: ['ओपनिंग के बदलाव', 'Opening changes'],
+  balanceNow: ['अभी पास में', 'In hand now'],
+  statementHeading: ['खाता', 'Account Statement'],
+  stmtDetail: ['ब्योरा', 'Details'], stmtIn: ['आया (+)', 'In (+)'], stmtOut: ['गया (−)', 'Out (−)'], stmtBalance: ['बैलेंस', 'Balance'],
+  stmtPay: ['पेमेंट आई', 'Payment received'], stmtExp: ['ख़र्च', 'Expense'], stmtTrfIn: ['ट्रांसफ़र मिला', 'Transfer from'], stmtTrfOut: ['ट्रांसफ़र दिया', 'Transfer to'],
+  stmtIncluded: ['ओपनिंग में शामिल', 'Inside the opening'],
+  stmtEmpty: ['अभी कोई एंट्री नहीं।', 'No entries yet.'],
+  stmtPick: ['किसी होल्डर का खाता देखने के लिए ऊपर उसका कार्ड दबाएँ।', 'Tap a holder card above to see that account.'],
+  stmtCancelled: ['रद्द हुई एंट्रियाँ ({n})', 'Cancelled entries ({n})'],
+  ownPaymentTitle: ['पार्टी से पेमेंट आई', 'Payment Received from a Party'],
+  ownPaymentHint: ['जो पेमेंट आपके पास आई वही भरें; वह आपके बैलेंस में जुड़ेगी। ग़लत भर जाए तो एडमिन को बताएँ।', 'Enter only payments that came to you; they add to your balance. Tell the admin about a mistake.'],
+  ownPayments: ['आपके पास आई पेमेंट ({n})', 'Payments received by you ({n})'],
+  noClientsYet: ['अभी लेजर में कोई पार्टी नहीं।', 'No parties in the ledger yet.'],
+  setUserPassword: ['पासवर्ड सेट करो', 'Set Password'],
+  setPasswordNote: ['{name} (यूज़रनेम: {user}) का पासवर्ड आप खुद रखें। खाता सक्रिय हो जाएगा, पुराना इनवाइट लिंक और पुराने लॉगिन बंद होंगे। पासवर्ड ऐप दोबारा नहीं दिखाता।', 'Choose the password for {name} (username: {user}). The account becomes active; the old invitation link and old sign-ins stop. The app never shows the password again.'],
+  setPasswordRule: ['कम से कम 6 अक्षर; दोनों खानों में एक जैसा।', 'At least 6 characters; the same in both boxes.'],
+  setPasswordShow: ['पासवर्ड दिखाएँ', 'Show password'],
+  setPasswordConfirm: ['{name} का पासवर्ड अभी बदलें?', 'Set the password of {name} now?'],
+  passwordSetDone: ['{name} का पासवर्ड सेट हो गया। यूज़रनेम: {user}', 'Password set for {name}. Username: {user}'],
+  ruleHolderMoneyTitle: ['होल्डर का ओपनिंग बैलेंस और सुमित / प्रकाश के पैनल', 'Holder Opening Balance and the Sumit / Prakash Panels'],
+  ruleHolderMoney: ['हर होल्डर का एक ओपनिंग बैलेंस होता है: 30-Nov-2026 तक उसके पास कितने पैसे थे। सिर्फ़ ख़र्च पन्ने वाला स्टाफ़ अपना ओपनिंग एक ही बार भरता है; बदलना एडमिन या पेमेंट पन्ने वाले के हाथ में है, कारण के साथ, और पुरानी रकम इतिहास में रहती है। जिसका ओपनिंग भरा है उसकी 30-Nov-2026 से पहले की तारीख वाली एंट्रियाँ ओपनिंग में शामिल मानी जाती हैं और उस तारीख से पहले का नया ख़र्च दर्ज नहीं होता। होल्डर का खाता ओपनिंग से शुरू होकर हर एंट्री के साथ चलता बैलेंस दिखाता है। सुमित को सिर्फ़ अपना पैसे वाला पन्ना मिलता है; प्रकाश को वही और रेडी स्टॉक। दोनों अपना ख़र्च, ट्रांसफ़र और पार्टी से अपने पास आई पेमेंट भरते हैं; पार्टियों के सिर्फ़ नाम दिखते हैं, किसी पार्टी का बैलेंस, लेजर, दूसरे होल्डर या NAS की फाइलें नहीं।', 'Each holder has an opening balance: the money held up to 30-Nov-2026. Staff with only the Expenses page enter their own opening once; the admin or a user with the Payments page can change it, with a reason, and the old amount stays in the history. For a holder with an opening, entries dated before 30-Nov-2026 count as inside the opening and no new expense can be dated before it. The holder account starts with the opening and shows a running balance for every entry. Sumit gets only his own money page; Prakash gets the same plus Ready Stock. Both enter their expenses, transfers and payments received from parties; they see only party names, never a party balance, the ledger, other holders or NAS files.'],
   ruleExpensesTitle: ['ख़र्च, ट्रांसफ़र और होल्डर', 'Expenses, Transfers and Holders'],
-  ruleExpenses: ['जिसके पास पैसा है वही होल्डर ख़र्च दर्ज करता है: रकम, किसे दिया, श्रेणी और तारीख। होल्डर का बैलेंस = आई पेमेंट − ख़र्च − आगे दी + मिली, और माइनस भी दिख सकता है। ट्रांसफ़र एक होल्डर से दूसरे को पैसा देता है और दोनों का बैलेंस बदलता है। ख़र्च और ट्रांसफ़र हटते नहीं, कारण के साथ रद्द होते हैं और उनके नंबर दोबारा नहीं मिलते। श्रेणियाँ एडमिन बदल सकता है। वेतन अलग रहता है।', 'The holder who has the money records expenses: amount, paid to, category and date. A holder’s balance = payments received − expenses − sent + received in, and it can show negative. A transfer moves money from one holder to another and changes both balances. Expenses and transfers are never deleted; they are cancelled with a reason and their numbers are never reused. Admins can change the categories. Salaries stay separate.'],
+  ruleExpenses: ['जिसके पास पैसा है वही होल्डर ख़र्च दर्ज करता है: रकम, किसे दिया, श्रेणी और तारीख। होल्डर का बैलेंस = ओपनिंग + आई पेमेंट − ख़र्च − आगे दी + मिली, और माइनस भी दिख सकता है। सिर्फ़ ख़र्च पन्ने वाला कोई एंट्री रद्द नहीं कर सकता; रद्द करना एडमिन या पेमेंट पन्ने वाले का काम है। ट्रांसफ़र एक होल्डर से दूसरे को पैसा देता है और दोनों का बैलेंस बदलता है। ख़र्च और ट्रांसफ़र हटते नहीं, कारण के साथ रद्द होते हैं और उनके नंबर दोबारा नहीं मिलते। श्रेणियाँ एडमिन बदल सकता है। वेतन अलग रहता है।', 'The holder who has the money records expenses: amount, paid to, category and date. A holder’s balance = opening + payments received − expenses − sent + received in, and it can show negative. A user with only the Expenses page cannot cancel entries; the admin or a user with the Payments page does that. A transfer moves money from one holder to another and changes both balances. Expenses and transfers are never deleted; they are cancelled with a reason and their numbers are never reused. Admins can change the categories. Salaries stay separate.'],
   ruleSpeedTitle: ['ऐप की रफ़्तार', 'App speed'],
   ruleSpeed: ['Chrome (ब्राउज़र या फ़ोन): पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। लॉगिन के बाद ऐप पीछे से पूरा डेटा एक बार उतार लेती है और हर आधे मिनट में देखती है कि कुछ बदला या नहीं, बदला हो तो अपने-आप ताज़ा हो जाता है। डेटा की याद हर यूज़र की अलग रहती है और लॉगआउट या दोबारा लॉगिन पर नहीं मिटती, इसलिए लॉगिन के तुरंत बाद पन्ने कॉपी से खुलते हैं; सेव के बाद बाकी पन्नों की याद मिटती नहीं, पुरानी दिखकर पीछे से ताज़ा हो जाती है। नीचे बाएँ पट्टी में डेटा की हालत दिखती है (उतर रहा है, सेव हो रहा है, ताज़ा, या नेट नहीं)। Chrome में नेट न हो तो नया सेव नहीं होता और साफ़ संदेश आता है। Chrome में नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है। डेस्कटॉप सॉफ़्टवेयर (ऑफ़लाइन-पहले): पूरा डेटा इसी कंप्यूटर के फ़ोल्डर में रहता है और हर पन्ना, हर सेव और बिल बनाना भी वहीं की कॉपी से होता है, इसलिए नेट कटने पर भी काम चलता रहता है; ऊपर की याद, साथ वाला सेव और आधे मिनट की जाँच डेस्कटॉप में नहीं चलतीं। हर सेव पहले कॉपी में लगता है और भेजने की कतार में जाता है; नेट होने पर ऐप पीछे से अपने-आप Google को भेजती है और Google का ताज़ा डेटा उतारती है। पहली बार (या कॉपी ख़ाली हो तो) पूरी स्क्रीन पर "डेटा उतर रहा है" दिखती है और उसके लिए नेट चाहिए; पूरा होते ही ऐप अपने-आप खुल जाती है। नीचे बाएँ पट्टी में दिखता है: डेटा उतर रहा है, ताज़ा, "N भेजने बाकी" या "नेट नहीं — काम चलता रहेगा"। जो बदलाव Google नहीं मानता (जैसे किसी और ने उसी बीच वही चीज़ बदल दी) वह अटक जाता है: पट्टी में "N अटके हैं" दिखता है, छूने पर अटके हुए पन्ने में हर एक का सार और कारण दिखता है, और "फिर कोशिश" या "छोड़ दो" चुनना होता है; छोड़ने से पहले पूछा जाता है, और छोड़ा हुआ बदलाव Google पर नहीं जाता तथा आपकी कॉपी से हट जाता है। दूसरों के बदलाव कॉपी में आते ही स्क्रीन अपने-आप ताज़ा होती है, पर लिखते समय या खिड़की खुली हो तो नहीं बदलती। नंबर कंप्यूटर के पहले से रखे हिस्से से मिलते हैं। यूज़र, पन्नों की अनुमति, पासवर्ड और इनवाइट के काम सिर्फ़ नेट होने पर सीधे Google से होते हैं। डेटा कंप्यूटर के "Print Care Data" फ़ोल्डर में रहता है, उसे हटाना नहीं; डेटा लोकेशन पन्ने के "आपका डेटा" कार्ड में फ़ोल्डर का पता, खोलने का बटन, आख़िरी ताज़ा, "अभी ताज़ा करो" और भेजने बाकी / अटके की गिनती है।', 'Chrome (browser or phone): pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. After sign-in the app downloads all your data once in the background and checks every half minute whether anything changed, refreshing by itself. The saved copy is kept separately for each user and is not erased on sign-out or sign-in, so right after sign-in pages open from the copy; after a save the other pages are not erased but shown from the copy and refreshed behind the scenes. A strip at the bottom left shows the data state (downloading, saving, fresh, or no internet). In Chrome, with no internet new saves are refused with a clear message. In Chrome numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call. Desktop app (offline first): all data lives in a folder on this computer, and every page, every save and even making a bill work from that copy, so work continues when the internet drops; the saved-page memory above, the combined save and the half-minute check do not run in the desktop app. Every save first goes into the copy and into a send queue; when the internet is there the app sends the queue to Google by itself in the background and downloads Google\'s fresh data. On the first run (or if the copy is empty) a full screen says Downloading Your Data and needs internet; the app opens by itself when it finishes. The strip at the bottom left shows: downloading data, fresh, N waiting to send, or no internet: work continues. A change Google refuses (for example someone else changed the same thing in the meantime) becomes stuck: the strip shows N stuck, touching it opens the Stuck Changes page with each one\'s summary and reason, and you choose Try Again or Discard; you are asked before discarding, and a discarded change does not go to Google and is removed from your copy. When other people\'s changes reach the copy the screen refreshes by itself, but not while you are typing or a window is open. Numbers come from blocks the computer reserved beforehand. User and page-permission changes, passwords and invites work only with internet, straight with Google. The data stays in the Print Care Data folder; never delete it. The Your Data card on the Files Locations page shows the folder address, an open button, last refresh, Refresh Now and the counts of waiting and stuck changes.'],
   ruleResetTitle: ['ऐप रीसेट', 'App Reset'],
@@ -1814,6 +1870,10 @@ window.printCareWords = {
 };
 
 window.printCareCommands = [
+  ['2-Dec-2026', 'doing', 'मेरी ऐप में पहले सुधार (ट्रायल रास्ता): सुधार सिर्फ़ मेरे एडमिन पर, डेटा वही लाइव; मेरे “लाइव करो” पर सब एक साथ स्टाफ़ को, बीच के कई संस्करण नहीं।', 'Corrections to my app first (trial path): only on my admin, with the same live data; on my “go live” everyone gets them together, not many versions in between.'],
+  ['2-Dec-2026', 'done', 'सुमित-प्रकाश के पैनल लाइव; मोबाइल से उनके यूज़र से मैं ख़ुद जाँचूँगा; पासवर्ड मैं ख़ुद बनाऊँगा।', 'Sumit and Prakash panels live; I will test from my phone with their users; I set the passwords myself.'],
+  ['2-Dec-2026', 'standing', 'जो काम मैं बताऊँ वह बिना याद दिलाए आदेश-सूची और सूचनाओं में छोटी लाइन में, क्रम से दिखे।', 'Every task I give must appear, without reminders, as a short ordered line in the command list and in notifications.'],
+  ['2-Dec-2026', 'done', 'सुमित / प्रकाश पैनल: 30-Nov का ओपनिंग, अपना ख़र्च और पार्टी से पेमेंट; प्रकाश को रेडी स्टॉक भी; पासवर्ड एडमिन खुद रखे; NAS फाइलें नहीं।', 'Sumit / Prakash panels: 30-Nov opening, own expenses and party payments; Ready Stock for Prakash too; the admin sets passwords; no NAS files.'],
   ['2-Dec-2026', 'done', 'सूचनाएँ (घंटी): आदेशों की स्थिति सिर्फ़ एडमिन की सूचनाओं में (पेंडिंग अलग, पूरी साफ़ हो सकें); स्टाफ़ (जैसे भावना) कुछ करे तो एडमिन को सूचना, अपने काम की नहीं; “ठीक है” दबाने पर सिर्फ़ उसी की सूची से हटे। बन गई, लोकल पर जाँची।', 'Notifications (a bell): the status of commands only in the admin’s notifications (pending kept separate, finished ones can be cleared); when staff (like Bhavna) do something the admin is notified, not of one’s own work; pressing OK removes it only from that person’s own list. Built and checked locally.'],
   ['2-Dec-2026', 'done', 'मोबाइल का इंटरफ़ेस सच में मोबाइल जैसा: बाएँ-दाएँ स्क्रॉल कहीं नहीं, सब फ़ोन की चौड़ाई में, टैब और बटन छोटे; डेस्कटॉप जैसा का तैसा। जाँच और सुधार हो गए (नकली चौड़ाइयों पर; असली फ़ोन पर आपको देखना है)।', 'A truly mobile interface: no left-right scrolling anywhere, everything fits the phone width, tabs and buttons smaller; desktop unchanged. Checked and fixed (on simulated widths; please try on a real phone).'],
   ['2-Dec-2026', 'done', 'ऐप को बंद करके खोलने की ज़रूरत न रहे: ऐप में ही “अपडेट जाँचो / अभी अपडेट करो” बटन (सबके PC पर), और लोगो और होम के बीच संस्करण दिखे। 1.0.25 प्रकाशित; पुराने ऐप एक बार (बंद, खोलना, 1 मिनट रुकना, फिर बंद-खोलना) के बाद बटन पा लेंगे।', 'No need to close and reopen the app: an Update button inside the app (on every PC) and the version shown between the logo and Home. 1.0.25 is published; older apps get the button after one cycle (close, open, wait a minute, close and open again).'],
@@ -1859,7 +1919,7 @@ window.printCareCommands = [
 ];
 
 
-window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमों के दो हिस्से (अंतिम / पुराने), फ़ाइलों और NAS के नक्शे","स्टाफ़ के काम या आदेशों की कोई सूचना ऐप में नहीं थी; नियम-पन्ने पर सिर्फ़ मौजूदा नियम थे, उनके बदलने का इतिहास सिर्फ़ docs में; नक्शे में फ़ाइलों का ऐप-NAS चलन और NAS का काम-काज चित्र के रूप में नहीं था।","ऊपर घंटी और “सूचनाएँ” पन्ना (हर यूज़र को बाक़ी लोगों के काम की सूचना; अपनी नहीं; “ठीक है” सिर्फ़ उसी की सूची से; एडमिन को पेंडिंग आदेश और हाल में पूरे आदेश, स्टाफ़ को आदेश नहीं)। नियम-पन्ने पर ऊपर अंतिम (सबसे नए) नियम ऐप + NAS, और अलग सूची “पुराने नियम (जो बदले जा चुके)” हर नियम के नीचे “कैसे बदला” के साथ। सिस्टम के नक्शे में “फ़ाइलें ऐप और NAS के बीच” का चित्र और NAS के नक्शे में “NAS कैसे काम करता है” का चित्र। मोबाइल पर टेबल कार्ड बनीं, कहीं बाएँ-दाएँ स्क्रॉल नहीं, टैब छोटे। ruleProd, ruleDelivered जो नियम-पन्ने पर दिख ही नहीं रहे थे (चाबी-सूची में छूट गए थे) अब दिखते हैं।",["ruleNotif","ruleSystemMap","ruleNas","ruleCommands"],"मालिक (2-Dec): “हर काम की सूचना, अंतिम और पुराने नियमों की अलग सूची, ऐप और NAS का पूरा ढाँचा चित्र में, मोबाइल सच में मोबाइल जैसा।”"],["2026-12-02","ऐप में “अपडेट जाँचो / अभी अपडेट करो” और संस्करण की लाइन","नया संस्करण पीछे से उतरता था पर लगता तभी था जब ऐप बंद करके दोबारा खोला जाए; संस्करण सिर्फ़ सिस्टम के नक्शे में दिखता था।","साइडबार में लोगो और होम के बीच संस्करण (डेस्कटॉप में “संस्करण 1.0.25”, वेब में “वेब ऐप”) और डेस्कटॉप में “अपडेट जाँचो” बटन; नया मिले तो “अभी अपडेट करो” से ऐप ख़ुद बंद होकर नए संस्करण में दोबारा खुलता है (भेजी न गई एंट्री डिस्क पर सुरक्षित)। पुराने संस्करण (1.0.24 तक) को बटन के लिए एक बार बंद-चालू करना होगा।",["ruleSystemMap"],"मालिक (2-Dec): “ऐप को बंद करके चालू करने वाला न हो, वहीं बटन दबाएँ और ऐप अप टू डेट हो जाए; संस्करण लोगो और होम के बीच दिखे।”"],["2026-12-02","ऑर्डर की दो मात्राएँ और डिलीवर्ड (बिना बिल भी)","रेडी की सीमा ऑर्डर की दोगुनी; लेजर सिर्फ़ बिल की डिलीवरी (बिल डन) से बढ़ता था; कोई डिलीवर्ड सूची नहीं।","बुकिंग में ऑर्डर मात्रा (बिल का आधार) और प्रोडक्शन मात्रा (एक्स्ट्रा समेत, रेडी की सीमा); ऑर्डर से ऊपर रेडी पर नोट ज़रूरी। डिलीवरी पन्ने पर हर तैयार लाइन पर “डिलीवर्ड (बिना बिल)” जो रकम (मात्रा × रेट) लेजर के मुख्य अकाउंट में जोड़ता है, कारण लिखकर रद्द करने का तरीका, और “डिलीवर्ड” टैब (बिल से + बिना बिल)।",["ruleProd","ruleDelivered","ruleReady","ruleDelivery","ruleLedger"],"मालिक (3-Dec): “दो ऑर्डर बुक हों — क्लाइंट का और हमारा प्रोडक्शन; डिलीवर्ड दबाते ही लेजर का मुख्य अकाउंट बढ़े, बिल ऐप से बने या नहीं; डिलीवर्ड का अलग टैब।”"],["2026-12-02","NAS का काम इसी चैट से; आदेश-सूची में ऐप + NAS एक साथ","NAS का काम अलग NAS चैट करती थी; ऐप में NAS के लिए अलग NAS आदेश-सूची टैब सोचा गया था।","NAS चैट का हैंडओवर पढ़कर सारा NAS ब्योरा Google शीट NAS STATUS (Map, Commands, Log, Schedule) में भरा। ऐप में “NAS का नक्शा” (हालत, शेड्यूल, लॉग) और एक ही “आदेश-सूची” जिसमें ऐप और NAS के आदेश टैग “ऐप” / “NAS” से, फ़िल्टर के साथ। अलग NAS आदेश-सूची टैब हटा।",["ruleNas","ruleCommands"],"मालिक (3-Dec): “नैश और ऐप दोनों इसी चैट से, दोनों की कमांड एक जगह क्लब करके, क्या चल रहा / पेंडिंग / शेड्यूल सब एक जगह।”"],["2026-12-02","बैकअप और टाइम-मशीन (सेटिंग का नया टैब)","रोज़ की Excel कॉपी बनती थी पर कभी मिटती नहीं थी; कोई पुरानी तारीख़ देखने या ऐप को उस पर करने का तरीका नहीं था।","हमेशा आख़िरी 30 दिन की कॉपी (Excel + ऐप के पढ़ने लायक Snap फ़ाइल), पुरानी Drive के कूड़े में; दफ़्तर के PC पर चाहें तो NAS / D: के फ़ोल्डर में भी उतरती है (config backupDir)। “बैकअप और टाइम-मशीन” पन्ने पर तारीख़ चुनकर ऐप का रूप सिर्फ़ देखना (ऊपर पीली पट्टी, कुछ बदलता नहीं), “ऐप को इस तारीख़ पर करो” (RESTORE टाइप; पहले पूरी हालत “आगे की कॉपी” में; सारे PC अपने-आप उसी पर; न भेजी एंट्री अटकी-सूची में; नंबर दोबारा नहीं), और आगे / रोज़ की कॉपी से एक-एक एंट्री वापस लाना (पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर, ऑर्डर)।",["ruleBackup"],"मालिक (2-Dec): “कम से कम 30 दिन का बैकअप अपने-आप; किसी तारीख़ पर ऐप देखना और वहीं से लाइव करना; आगे का डेटा बैकअप में रहे; एडमिन के पास अधिकार।”"],["2026-12-02","आदेश-सूची का अलग टैब, डेटा लोकेशन, NAS का नक्शा और NAS आदेश-सूची","आदेशों की सूची ऐप-नियम पन्ने के सबसे नीचे थी; सेटिंग का एक पन्ना “फ़ाइलों की जगह” कहलाता था; NAS की हालत ऐप में कहीं नहीं थी।","सेटिंग की टैब-पट्टी में अलग “आदेश-सूची” (क्रम: चल रहे, हमेशा के नियम, बदले, हो चुके; नया ऊपर), “फ़ाइलों की जगह” का नाम “डेटा लोकेशन”, और दो नए टैब “NAS का नक्शा” (हालत + लॉग) और “NAS आदेश-सूची”, जो NAS वाली चैट की भरी Google शीट “NAS STATUS” को पढ़ते हैं (ऐप उसमें कुछ नहीं लिखती)। अकाउंट्स पन्नों में ऊपर का हिस्सा फिक्स।",["ruleCommands","ruleNas"],"मालिक (2-Dec): “कमांड का टैब सेटिंग की पट्टी में हो; पेंडिंग ऊपर, पूरी हुई नीचे; ‘लोकेशन’ को ‘डेटा लोकेशन’ लिखो; NAS का भी नक्शा और आदेश-सूची ऐप में दिखे।”"],["2026-12-02","नया मेन्यू और रेडी → डिलीवरी → बिल → बिल डन का क्रम","रेडी स्टॉक में ही टिक + \"बिलिंग के लिए भेजो\"; मेन्यू में लेजर, पेमेंट, ख़र्च, फ़ाइलों की जगह, नियम अलग-अलग।","रेडी स्टॉक सिर्फ़ बना माल गिनने का (कम / ज़्यादा, एक्स्ट्रा का नोट, \"ऑर्डर पूरा करें\" से लाइन \"पूरे हुए\" में नीचे, नई लाइन ऊपर)। डिलीवरी पन्ने पर \"डिलीवरी के लिए तैयार माल\": टिक + मात्रा (रेडी से कम) → \"बिलिंग के लिए भेजो\" → टिक की लाइनों का एक बिल → \"बिल बन चुके, डिलीवरी बाकी\" में \"बिल डन — माल पहुँचा\" → लेजर में पेंडिंग से मुख्य बैलेंस में। मेन्यू: अकाउंट्स (लेजर + पेमेंट + ख़र्च-होल्डर) और सेटिंग (सेटिंग + ऐप के नियम + सिस्टम का नक्शा + फ़ाइलों की जगह) टैब-पट्टी वाले समूह। सिस्टम का नक्शा पन्ने पर \"ऑर्डर से लेजर तक का क्रम\" का चित्र।",["ruleReady","ruleDelivery","ruleNavigation"],"मालिक (2-Dec): \"रेडी स्टॉक में सिर्फ़ गिनती; टिक और बिल डिलीवरी में; बिल डन से लेजर में; मेन्यू छोटा — अकाउंट्स और सेटिंग में समूह।\""],["2026-12-02","ऐप के नियम: समूह + आदेशों की सूची","","",[],"मालिक (2-Dec): \"सारे नियम एक जगह, और मेरे दिए आदेशों की छोटी सूची; बदले तो दिखे।\""],["2026-12-02","सिस्टम का नक्शा (ऐप के अंदर)","","\"सिस्टम का नक्शा\" पन्ना (जिन्हें \"फ़ाइलों की जगह\" दिखता है): नितिन / भावना / अंजलि के PC — हर में ऐप की लोकल कॉपी + भेजने की कतार, पीछे से Google से अपने-आप सिंक, फ़ाइलें NAS में; तारा / प्रकाश / सुमित ऑनलाइन मोड। ऊपर \"आप अभी\" की लाइन (नाम, सॉफ़्टवेयर वर्ज़न, लोकल इंजन) और नक्शे की आख़िरी अपडेट की तारीख़।",[],"मालिक: \"इस नक्शे को ऐप के अंदर रखो; जब भी देखना चाहें; हमेशा अपडेट करना।\""],["2026-12-02","डेस्कटॉप ऑफ़लाइन-पहले: लोकल इंजन की स्क्रीन (पट्टी, अटके हुए, पहली बार उतरना)","","",[],"मालिक का फ़ाइनल आदेश (2-Dec) — काम नेट पर निर्भर न हो, नेट सिर्फ़ पीछे से मिलाने के काम आए।"],["2026-12-02","ऐप की रफ़्तार (पिछली बार की याद + पीछे से ताज़ा डेटा)","","",[],"मालिक (2-Dec): \"मुझे ऐप तेज़ चाहिए\"; पुराना लोकल-डेटा सिस्टम (17-Nov) नए पन्नों में नहीं था।"],["2026-12-02","तारा का रोज़ का काम (फ़ाइलें / प्रिंट / काम पूरा)","तारा के पन्ने में सिर्फ़ फ़ाइलें दिखती थीं; उसके काम का कोई रिकॉर्ड ऐप में नहीं था।","तारा हर आइटम के आगे आज निकाली फ़ाइलें और प्रिंट की संख्या भरती है (तारीख़, नाम अपने-आप; उसी दिन कई बार भर सकती है, जुड़ती जाती है) और \"काम पूरा\" दबाती है (उसके बाद और भराई नहीं)। ग़लती: कारण लिखकर रद्द (तारा अपनी उसी दिन की; एडमिन / भावना किसी की भी, और \"काम पूरा\" वापस खोलना)। एडमिन और भावना को सबकी भराई की सूची; तारा को अपनी। भावना को \"तारा की फाइलें\" पन्ना अब मिलता है (पहले नहीं मिलता था)। यह रेडी स्टॉक और फ़ाइलों से अलग हिसाब है।",[],"मालिक: \"तारा ऐप में भरेगी कि आज कितना काम पूरा किया, कितने प्रिंट किए; उसका फ़ाइलों से कोई लेना-देना नहीं।\""],["2026-12-02","तारा का पन्ना: एडमिन फ़ाइल-फ़ाइल चुनता है","तारा को वे आइटम दिखते थे जिनकी कैटेगरी डिजिटल बुक / नोट्स / पैम्पलेट / ब्लैक-एंड-व्हाइट पैम्पलेट थी। (कुछ घंटे के लिए लाइव @347 में लेबल पर \"तारा के पन्ने में दिखे\" का निशान था, वह भी हटा।)","जॉब रजिस्टर में आइटम की फ़ाइलों की सूची में हर फ़ाइल के आगे ड्रॉप-डाउन \"तारा को दिखे: हाँ / नहीं\" (एडमिन, भावना और अंजलि बदल सकते हैं; तारा नहीं। फ़ाइल का नाम / लेबल नहीं बदलता)। तारा के पन्ने में सिर्फ़ चुनी फ़ाइलें और उन्हीं के आइटम दिखते हैं। नई आई फ़ाइल अपने-आप नहीं दिखती। तारा फ़ाइलें बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है; फ़ाइलें उसे Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।",[],"मालिक: \"जॉब रजिस्टर में ड्रॉप-डाउन में आ जाए कि ये फ़ाइल तारा को दिखानी है या नहीं।\""],["2026-12-02","रेडी एंट्री का सुधार / रद्द","रेडी की एंट्री एक बार भरने के बाद बदली या हटाई नहीं जा सकती थी; ग़लत भर गई तो ऑर्डर की मात्रा भी ठीक नहीं होती थी।","एडमिन और बिलिंग वाले यूज़र कारण लिखकर रेडी एंट्री की मात्रा सुधार सकते हैं या रद्द कर सकते हैं (पुरानी मात्रा रिकॉर्ड में, रद्द एंट्री मिटती नहीं, धुँधली दिखती है)। जिस माल का बिल बन चुका उससे कम रेडी नहीं; पूरे चिह्नित ऑर्डर की एंट्री नहीं बदलती। कुल रेडी बुक मात्रा से ऊपर जाए तो भरते समय पुष्टि पूछी जाती है।",[],"मालिक के ऑर्डर में 150 की जगह 1450 दर्ज हो गया था और ऐप में सुधार का रास्ता नहीं था।"],["2026-12-01 (रात)","पेमेंट आई, ख़र्च, होल्डर, ट्रांसफ़र; और लेजर का हिसाब बदला","","लेजर बैलेंस = ओपनिंग + डिलीवर्ड बिल − आई पेमेंट (ज़्यादा आई तो माइनस = पार्टी का एडवांस)। पेमेंट: पार्टी, रकम, तरीका (कैश / UPI / बैंक), किसके पास = कोई भी नाम (बैंक या इंसान; नया नाम सीधे लिख सकते हैं)। वही होल्डर ख़र्च करता है (श्रेणी, किसे दिया, नोट); होल्डर से होल्डर ट्रांसफ़र। होल्डर बैलेंस = आई − ख़र्च − आगे दी + मिली। पेमेंट / ख़र्च / ट्रांसफ़र हटते नहीं — कारण के साथ \"रद्द\", नंबर (PAY- / EXP- / TRF-) दोबारा नहीं मिलता। वेतन और पुराना paysheet अलग; ख़र्च की मंज़ूरी नहीं। Excel में शीट 8 Payments, 9 Expenses, 10 Holders।",[],"पार्टी से आए पैसे और उनके ख़र्च का पूरा हिसाब एक जगह।"],["2026-12-01 (शाम)","Excel एक्सपोर्ट, एक Drive फ़ोल्डर (पक्का नियम), फ़ाइलों की जगह का पन्ना","","",[],"ऐप ख़राब हो जाए तो भी डेटा सुरक्षित; सब कुछ एक जगह।"],["2026-12-01","बिलिंग, डिलीवरी और लेजर का पूरा क्रम बदला (मालिक की \"फ़ाइनल स्पीच\")","","",[],"पुराना तरीका \"कच्चा\" था — बुकिंग पर ही बैलेंस बढ़ जाता था और ग़लती सुधारने का रास्ता नहीं था। मालिक का असली काम का क्रम यही है (माल बने → रेडी → बिल → भेजो → लेजर)।"]];
+window.printCareRuleLog = [["2026-12-02","सुमित / प्रकाश के पैनल, होल्डर ओपनिंग, एडमिन से पासवर्ड","होल्डर का बैलेंस ओपनिंग के बिना (सिर्फ़ आई पेमेंट, ख़र्च, ट्रांसफ़र); पेमेंट सिर्फ़ पेमेंट पन्ने वाला भरता था; सुमित और प्रकाश को डिफ़ॉल्ट में सिर्फ़ रेडी स्टॉक; पासवर्ड सिर्फ़ इनवाइट लिंक से यूज़र खुद बनाता था।","हर होल्डर का 30-Nov-2026 का ओपनिंग बैलेंस (स्टाफ़ अपना एक बार, बदलना एडमिन / पेमेंट वाले के हाथ कारण के साथ, इतिहास रहता है); उससे पहले की एंट्रियाँ ओपनिंग में शामिल; होल्डर का खाता चलते बैलेंस के साथ। सुमित को ख़र्च पन्ना, प्रकाश को रेडी स्टॉक और ख़र्च; दोनों पार्टी से अपने पास आई पेमेंट भी भरते हैं (सिर्फ़ पार्टी के नाम, कोई बैलेंस या NAS फाइल नहीं; बदलना / रद्द नहीं)। एडमिन यूज़र पैनल से स्टाफ़ का पासवर्ड खुद रख सकता है। पैसे की सूचनाएँ ख़र्च-वाले को सिर्फ़ अपनी।",["ruleHolderMoney","ruleExpenses","rulePayments","ruleReady","ruleStaffPages","ruleUsers","ruleNotif","ruleBackup","ruleSystemMap"],"मालिक (2-Dec): “सुमित पहले बताए उसके पास कितने पैसे थे, फिर ख़र्च भरे और वह घटे; प्रकाश का भी ऐसा ही और रेडी स्टॉक; पेमेंट भी वे भरें; पासवर्ड मैं खुद बनाकर भेजूँगा।”"],["2026-12-02","सूचनाएँ, नियमों के दो हिस्से (अंतिम / पुराने), फ़ाइलों और NAS के नक्शे","स्टाफ़ के काम या आदेशों की कोई सूचना ऐप में नहीं थी; नियम-पन्ने पर सिर्फ़ मौजूदा नियम थे, उनके बदलने का इतिहास सिर्फ़ docs में; नक्शे में फ़ाइलों का ऐप-NAS चलन और NAS का काम-काज चित्र के रूप में नहीं था।","ऊपर घंटी और “सूचनाएँ” पन्ना (हर यूज़र को बाक़ी लोगों के काम की सूचना; अपनी नहीं; “ठीक है” सिर्फ़ उसी की सूची से; एडमिन को पेंडिंग आदेश और हाल में पूरे आदेश, स्टाफ़ को आदेश नहीं)। नियम-पन्ने पर ऊपर अंतिम (सबसे नए) नियम ऐप + NAS, और अलग सूची “पुराने नियम (जो बदले जा चुके)” हर नियम के नीचे “कैसे बदला” के साथ। सिस्टम के नक्शे में “फ़ाइलें ऐप और NAS के बीच” का चित्र और NAS के नक्शे में “NAS कैसे काम करता है” का चित्र। मोबाइल पर टेबल कार्ड बनीं, कहीं बाएँ-दाएँ स्क्रॉल नहीं, टैब छोटे। ruleProd, ruleDelivered जो नियम-पन्ने पर दिख ही नहीं रहे थे (चाबी-सूची में छूट गए थे) अब दिखते हैं।",["ruleNotif","ruleSystemMap","ruleNas","ruleCommands"],"मालिक (2-Dec): “हर काम की सूचना, अंतिम और पुराने नियमों की अलग सूची, ऐप और NAS का पूरा ढाँचा चित्र में, मोबाइल सच में मोबाइल जैसा।”"],["2026-12-02","ऐप में “अपडेट जाँचो / अभी अपडेट करो” और संस्करण की लाइन","नया संस्करण पीछे से उतरता था पर लगता तभी था जब ऐप बंद करके दोबारा खोला जाए; संस्करण सिर्फ़ सिस्टम के नक्शे में दिखता था।","साइडबार में लोगो और होम के बीच संस्करण (डेस्कटॉप में “संस्करण 1.0.25”, वेब में “वेब ऐप”) और डेस्कटॉप में “अपडेट जाँचो” बटन; नया मिले तो “अभी अपडेट करो” से ऐप ख़ुद बंद होकर नए संस्करण में दोबारा खुलता है (भेजी न गई एंट्री डिस्क पर सुरक्षित)। पुराने संस्करण (1.0.24 तक) को बटन के लिए एक बार बंद-चालू करना होगा।",["ruleSystemMap"],"मालिक (2-Dec): “ऐप को बंद करके चालू करने वाला न हो, वहीं बटन दबाएँ और ऐप अप टू डेट हो जाए; संस्करण लोगो और होम के बीच दिखे।”"],["2026-12-02","ऑर्डर की दो मात्राएँ और डिलीवर्ड (बिना बिल भी)","रेडी की सीमा ऑर्डर की दोगुनी; लेजर सिर्फ़ बिल की डिलीवरी (बिल डन) से बढ़ता था; कोई डिलीवर्ड सूची नहीं।","बुकिंग में ऑर्डर मात्रा (बिल का आधार) और प्रोडक्शन मात्रा (एक्स्ट्रा समेत, रेडी की सीमा); ऑर्डर से ऊपर रेडी पर नोट ज़रूरी। डिलीवरी पन्ने पर हर तैयार लाइन पर “डिलीवर्ड (बिना बिल)” जो रकम (मात्रा × रेट) लेजर के मुख्य अकाउंट में जोड़ता है, कारण लिखकर रद्द करने का तरीका, और “डिलीवर्ड” टैब (बिल से + बिना बिल)।",["ruleProd","ruleDelivered","ruleReady","ruleDelivery","ruleLedger"],"मालिक (3-Dec): “दो ऑर्डर बुक हों — क्लाइंट का और हमारा प्रोडक्शन; डिलीवर्ड दबाते ही लेजर का मुख्य अकाउंट बढ़े, बिल ऐप से बने या नहीं; डिलीवर्ड का अलग टैब।”"],["2026-12-02","NAS का काम इसी चैट से; आदेश-सूची में ऐप + NAS एक साथ","NAS का काम अलग NAS चैट करती थी; ऐप में NAS के लिए अलग NAS आदेश-सूची टैब सोचा गया था।","NAS चैट का हैंडओवर पढ़कर सारा NAS ब्योरा Google शीट NAS STATUS (Map, Commands, Log, Schedule) में भरा। ऐप में “NAS का नक्शा” (हालत, शेड्यूल, लॉग) और एक ही “आदेश-सूची” जिसमें ऐप और NAS के आदेश टैग “ऐप” / “NAS” से, फ़िल्टर के साथ। अलग NAS आदेश-सूची टैब हटा।",["ruleNas","ruleCommands"],"मालिक (3-Dec): “नैश और ऐप दोनों इसी चैट से, दोनों की कमांड एक जगह क्लब करके, क्या चल रहा / पेंडिंग / शेड्यूल सब एक जगह।”"],["2026-12-02","बैकअप और टाइम-मशीन (सेटिंग का नया टैब)","रोज़ की Excel कॉपी बनती थी पर कभी मिटती नहीं थी; कोई पुरानी तारीख़ देखने या ऐप को उस पर करने का तरीका नहीं था।","हमेशा आख़िरी 30 दिन की कॉपी (Excel + ऐप के पढ़ने लायक Snap फ़ाइल), पुरानी Drive के कूड़े में; दफ़्तर के PC पर चाहें तो NAS / D: के फ़ोल्डर में भी उतरती है (config backupDir)। “बैकअप और टाइम-मशीन” पन्ने पर तारीख़ चुनकर ऐप का रूप सिर्फ़ देखना (ऊपर पीली पट्टी, कुछ बदलता नहीं), “ऐप को इस तारीख़ पर करो” (RESTORE टाइप; पहले पूरी हालत “आगे की कॉपी” में; सारे PC अपने-आप उसी पर; न भेजी एंट्री अटकी-सूची में; नंबर दोबारा नहीं), और आगे / रोज़ की कॉपी से एक-एक एंट्री वापस लाना (पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर, ऑर्डर)।",["ruleBackup"],"मालिक (2-Dec): “कम से कम 30 दिन का बैकअप अपने-आप; किसी तारीख़ पर ऐप देखना और वहीं से लाइव करना; आगे का डेटा बैकअप में रहे; एडमिन के पास अधिकार।”"],["2026-12-02","आदेश-सूची का अलग टैब, डेटा लोकेशन, NAS का नक्शा और NAS आदेश-सूची","आदेशों की सूची ऐप-नियम पन्ने के सबसे नीचे थी; सेटिंग का एक पन्ना “फ़ाइलों की जगह” कहलाता था; NAS की हालत ऐप में कहीं नहीं थी।","सेटिंग की टैब-पट्टी में अलग “आदेश-सूची” (क्रम: चल रहे, हमेशा के नियम, बदले, हो चुके; नया ऊपर), “फ़ाइलों की जगह” का नाम “डेटा लोकेशन”, और दो नए टैब “NAS का नक्शा” (हालत + लॉग) और “NAS आदेश-सूची”, जो NAS वाली चैट की भरी Google शीट “NAS STATUS” को पढ़ते हैं (ऐप उसमें कुछ नहीं लिखती)। अकाउंट्स पन्नों में ऊपर का हिस्सा फिक्स।",["ruleCommands","ruleNas"],"मालिक (2-Dec): “कमांड का टैब सेटिंग की पट्टी में हो; पेंडिंग ऊपर, पूरी हुई नीचे; ‘लोकेशन’ को ‘डेटा लोकेशन’ लिखो; NAS का भी नक्शा और आदेश-सूची ऐप में दिखे।”"],["2026-12-02","नया मेन्यू और रेडी → डिलीवरी → बिल → बिल डन का क्रम","रेडी स्टॉक में ही टिक + \"बिलिंग के लिए भेजो\"; मेन्यू में लेजर, पेमेंट, ख़र्च, फ़ाइलों की जगह, नियम अलग-अलग।","रेडी स्टॉक सिर्फ़ बना माल गिनने का (कम / ज़्यादा, एक्स्ट्रा का नोट, \"ऑर्डर पूरा करें\" से लाइन \"पूरे हुए\" में नीचे, नई लाइन ऊपर)। डिलीवरी पन्ने पर \"डिलीवरी के लिए तैयार माल\": टिक + मात्रा (रेडी से कम) → \"बिलिंग के लिए भेजो\" → टिक की लाइनों का एक बिल → \"बिल बन चुके, डिलीवरी बाकी\" में \"बिल डन — माल पहुँचा\" → लेजर में पेंडिंग से मुख्य बैलेंस में। मेन्यू: अकाउंट्स (लेजर + पेमेंट + ख़र्च-होल्डर) और सेटिंग (सेटिंग + ऐप के नियम + सिस्टम का नक्शा + फ़ाइलों की जगह) टैब-पट्टी वाले समूह। सिस्टम का नक्शा पन्ने पर \"ऑर्डर से लेजर तक का क्रम\" का चित्र।",["ruleReady","ruleDelivery","ruleNavigation"],"मालिक (2-Dec): \"रेडी स्टॉक में सिर्फ़ गिनती; टिक और बिल डिलीवरी में; बिल डन से लेजर में; मेन्यू छोटा — अकाउंट्स और सेटिंग में समूह।\""],["2026-12-02","ऐप के नियम: समूह + आदेशों की सूची","","",[],"मालिक (2-Dec): \"सारे नियम एक जगह, और मेरे दिए आदेशों की छोटी सूची; बदले तो दिखे।\""],["2026-12-02","सिस्टम का नक्शा (ऐप के अंदर)","","\"सिस्टम का नक्शा\" पन्ना (जिन्हें \"फ़ाइलों की जगह\" दिखता है): नितिन / भावना / अंजलि के PC — हर में ऐप की लोकल कॉपी + भेजने की कतार, पीछे से Google से अपने-आप सिंक, फ़ाइलें NAS में; तारा / प्रकाश / सुमित ऑनलाइन मोड। ऊपर \"आप अभी\" की लाइन (नाम, सॉफ़्टवेयर वर्ज़न, लोकल इंजन) और नक्शे की आख़िरी अपडेट की तारीख़।",[],"मालिक: \"इस नक्शे को ऐप के अंदर रखो; जब भी देखना चाहें; हमेशा अपडेट करना।\""],["2026-12-02","डेस्कटॉप ऑफ़लाइन-पहले: लोकल इंजन की स्क्रीन (पट्टी, अटके हुए, पहली बार उतरना)","","",[],"मालिक का फ़ाइनल आदेश (2-Dec) — काम नेट पर निर्भर न हो, नेट सिर्फ़ पीछे से मिलाने के काम आए।"],["2026-12-02","ऐप की रफ़्तार (पिछली बार की याद + पीछे से ताज़ा डेटा)","","",[],"मालिक (2-Dec): \"मुझे ऐप तेज़ चाहिए\"; पुराना लोकल-डेटा सिस्टम (17-Nov) नए पन्नों में नहीं था।"],["2026-12-02","तारा का रोज़ का काम (फ़ाइलें / प्रिंट / काम पूरा)","तारा के पन्ने में सिर्फ़ फ़ाइलें दिखती थीं; उसके काम का कोई रिकॉर्ड ऐप में नहीं था।","तारा हर आइटम के आगे आज निकाली फ़ाइलें और प्रिंट की संख्या भरती है (तारीख़, नाम अपने-आप; उसी दिन कई बार भर सकती है, जुड़ती जाती है) और \"काम पूरा\" दबाती है (उसके बाद और भराई नहीं)। ग़लती: कारण लिखकर रद्द (तारा अपनी उसी दिन की; एडमिन / भावना किसी की भी, और \"काम पूरा\" वापस खोलना)। एडमिन और भावना को सबकी भराई की सूची; तारा को अपनी। भावना को \"तारा की फाइलें\" पन्ना अब मिलता है (पहले नहीं मिलता था)। यह रेडी स्टॉक और फ़ाइलों से अलग हिसाब है।",[],"मालिक: \"तारा ऐप में भरेगी कि आज कितना काम पूरा किया, कितने प्रिंट किए; उसका फ़ाइलों से कोई लेना-देना नहीं।\""],["2026-12-02","तारा का पन्ना: एडमिन फ़ाइल-फ़ाइल चुनता है","तारा को वे आइटम दिखते थे जिनकी कैटेगरी डिजिटल बुक / नोट्स / पैम्पलेट / ब्लैक-एंड-व्हाइट पैम्पलेट थी। (कुछ घंटे के लिए लाइव @347 में लेबल पर \"तारा के पन्ने में दिखे\" का निशान था, वह भी हटा।)","जॉब रजिस्टर में आइटम की फ़ाइलों की सूची में हर फ़ाइल के आगे ड्रॉप-डाउन \"तारा को दिखे: हाँ / नहीं\" (एडमिन, भावना और अंजलि बदल सकते हैं; तारा नहीं। फ़ाइल का नाम / लेबल नहीं बदलता)। तारा के पन्ने में सिर्फ़ चुनी फ़ाइलें और उन्हीं के आइटम दिखते हैं। नई आई फ़ाइल अपने-आप नहीं दिखती। तारा फ़ाइलें बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है; फ़ाइलें उसे Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।",[],"मालिक: \"जॉब रजिस्टर में ड्रॉप-डाउन में आ जाए कि ये फ़ाइल तारा को दिखानी है या नहीं।\""],["2026-12-02","रेडी एंट्री का सुधार / रद्द","रेडी की एंट्री एक बार भरने के बाद बदली या हटाई नहीं जा सकती थी; ग़लत भर गई तो ऑर्डर की मात्रा भी ठीक नहीं होती थी।","एडमिन और बिलिंग वाले यूज़र कारण लिखकर रेडी एंट्री की मात्रा सुधार सकते हैं या रद्द कर सकते हैं (पुरानी मात्रा रिकॉर्ड में, रद्द एंट्री मिटती नहीं, धुँधली दिखती है)। जिस माल का बिल बन चुका उससे कम रेडी नहीं; पूरे चिह्नित ऑर्डर की एंट्री नहीं बदलती। कुल रेडी बुक मात्रा से ऊपर जाए तो भरते समय पुष्टि पूछी जाती है।",[],"मालिक के ऑर्डर में 150 की जगह 1450 दर्ज हो गया था और ऐप में सुधार का रास्ता नहीं था।"],["2026-12-01 (रात)","पेमेंट आई, ख़र्च, होल्डर, ट्रांसफ़र; और लेजर का हिसाब बदला","","लेजर बैलेंस = ओपनिंग + डिलीवर्ड बिल − आई पेमेंट (ज़्यादा आई तो माइनस = पार्टी का एडवांस)। पेमेंट: पार्टी, रकम, तरीका (कैश / UPI / बैंक), किसके पास = कोई भी नाम (बैंक या इंसान; नया नाम सीधे लिख सकते हैं)। वही होल्डर ख़र्च करता है (श्रेणी, किसे दिया, नोट); होल्डर से होल्डर ट्रांसफ़र। होल्डर बैलेंस = आई − ख़र्च − आगे दी + मिली। पेमेंट / ख़र्च / ट्रांसफ़र हटते नहीं — कारण के साथ \"रद्द\", नंबर (PAY- / EXP- / TRF-) दोबारा नहीं मिलता। वेतन और पुराना paysheet अलग; ख़र्च की मंज़ूरी नहीं। Excel में शीट 8 Payments, 9 Expenses, 10 Holders।",[],"पार्टी से आए पैसे और उनके ख़र्च का पूरा हिसाब एक जगह।"],["2026-12-01 (शाम)","Excel एक्सपोर्ट, एक Drive फ़ोल्डर (पक्का नियम), फ़ाइलों की जगह का पन्ना","","",[],"ऐप ख़राब हो जाए तो भी डेटा सुरक्षित; सब कुछ एक जगह।"],["2026-12-01","बिलिंग, डिलीवरी और लेजर का पूरा क्रम बदला (मालिक की \"फ़ाइनल स्पीच\")","","",[],"पुराना तरीका \"कच्चा\" था — बुकिंग पर ही बैलेंस बढ़ जाता था और ग़लती सुधारने का रास्ता नहीं था। मालिक का असली काम का क्रम यही है (माल बने → रेडी → बिल → भेजो → लेजर)।"]];
 </script>
 <script>
 'use strict';
@@ -1906,7 +1966,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
   const sectionImages = { jobRegister: 'job-register', orderBooking: 'order-booking', billing: 'billing', ledger: 'ledger', accounts: 'ledger' };
   const ruleKeys = ['ruleProd', 'ruleDelivered', 'ruleNotif', 'ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
     'ruleBooking', 'ruleBack', 'ruleStaffPages', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleTaraFiles',
-    'rulePayments', 'ruleExpenses', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
+    'rulePayments', 'ruleExpenses', 'ruleHolderMoney', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
   const pageIcons = {
     home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
     jobRegister: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h4"/>',
@@ -1969,9 +2029,10 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
   const groupPages = name => navGroups[name].filter(page => visiblePages().includes(page));
   const groupLast = {};
   const groupTarget = name => (groupLast[name] && groupPages(name).includes(groupLast[name])) ? groupLast[name] : (groupPages(name)[0] || navGroups[name][0]);
+  const navKey = key => { const group = groupOf(key); return group && !(group === 'accounts' && groupPages(group).length < 2) ? group : key; };
   const homeKeys = () => {
     const seen = {};
-    return (isAdmin() ? sections : state.tabs.filter(key => staffPages.includes(key))).map(key => groupOf(key) === 'accounts' ? 'accounts' : key).filter(key => !seen[key] && (seen[key] = true));
+    return (isAdmin() ? sections : state.tabs.filter(key => staffPages.includes(key))).map(navKey).filter(key => !seen[key] && (seen[key] = true));
   };
   function groupTabsHtml(page) {
     const name = groupOf(page), tabs = name ? groupPages(name) : [];
@@ -2946,6 +3007,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     return start + '<div class="scroll"><table class="users-table">' + tableHead(['accountName', 'user', 'userMobile', 'accountRole', 'userStatus', 'userLastLogin', 'userActions', ...(isAdmin() ? ['userPages'] : [])]) +
       '<tbody>' + state.adminOverview.users.map(user => {
       const actions = user.role === 'admin' || user.username === state.user.username ? dash : '<div class="row">' +
+        (isAdmin() && user.status !== 'blocked' ? button('setUserPassword', 'set-password', 'primary compact', 'data-username="' + h(user.username) + '"') : '') +
         button('resetUserPassword', 'reset-user', 'outline compact', 'data-username="' + h(user.username) + '"') +
         button(user.status === 'blocked' ? 'unblockUser' : 'blockUser', 'block-user', 'outline compact', 'data-username="' + h(user.username) + '"') + '</div>';
       const invite = user.status === 'invited' && user.inviteLink ? '<div class="user-invite"><output>' + h(user.inviteLink) + '</output>' +
@@ -2967,7 +3029,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     ['rgGeneral', ['ruleTitleCase', 'ruleBack', 'ruleNavigation', 'ruleStaffPages', 'ruleUsers', 'ruleMaintenance']],
     ['rgOrders', ['ruleProd', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders', 'ruleBooking', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra']],
     ['rgBilling', ['ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleDelivered', 'ruleLedger']],
-    ['rgMoney', ['rulePayments', 'ruleExpenses']],
+    ['rgMoney', ['rulePayments', 'ruleExpenses', 'ruleHolderMoney']],
     ['rgFiles', ['ruleFiles', 'ruleTaraFiles', 'ruleDrive', 'ruleExport', 'ruleLocations']],
     ['rgSystem', ['ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleNotif']],
     ['rgReset', ['ruleReset']]
@@ -3540,7 +3602,105 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     if (!list.length) return '<p class="muted">' + w('noHolders') + '</p>';
     return '<div class="holder-grid">' + list.map(holder => '<button type="button" class="holder-card' + (holder.balance < 0 ? ' negative' : '') + '" data-action="pick-holder" data-pick-holder data-holder="' + h(holder.name) + '" aria-pressed="' + (state.expHolder === holder.name) + '">' +
       '<strong translate="no">' + h(holder.name) + '</strong><span class="money">' + h(money(holder.balance)) + '</span><small>' +
+      (hasOpening(holder) ? w('openingLine', { amount: money(holder.opening) }) : w('openingMissing')) + '</small><small>' +
       w('holderBreak', { received: money(holder.received), spent: money(holder.spent), out: money(holder.out), inn: money(holder.in) }) + '</small></button>').join('') + '</div>';
+  }
+
+  const openIso = '2026-11-30';
+  const sameName = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase();
+  const holderEntry = (data, name) => (data?.holders || []).find(holder => sameName(holder.name, name));
+  const hasOpening = holder => holder?.opening != null;
+  const ownScope = () => state.money?.scope === 'own';
+
+  function statementEntries(data, name) {
+    const list = [];
+    const add = (entry, kind, sign, detail) => list.push({ iso: isoOfDate(entry.date), date: entry.date, no: entry.no, sign, amount: entry.amount, detail });
+    const live = entries => (entries || []).filter(entry => !isCancelledRecord(entry));
+    for (const entry of live(data.payments)) if (sameName(entry.holder, name)) add(entry, 'payment', 1, w('stmtPay') + ' · ' + nameText(entry.client || dash) + ' · ' + modeText(entry.mode) + (entry.note ? ' · ' + h(entry.note) : ''));
+    for (const entry of live(data.expenses)) if (sameName(entry.holder, name)) add(entry, 'expense', -1, w('stmtExp') + ' · ' + h(entry.category || dash) + (entry.paidTo ? ' · ' + nameText(entry.paidTo) : '') + (entry.note ? ' · ' + h(entry.note) : ''));
+    for (const entry of live(data.transfers)) {
+      if (sameName(entry.to, name)) add(entry, 'transfer', 1, w('stmtTrfIn') + ' · ' + nameText(entry.from) + (entry.note ? ' · ' + h(entry.note) : ''));
+      if (sameName(entry.from, name)) add(entry, 'transfer', -1, w('stmtTrfOut') + ' · ' + nameText(entry.to) + (entry.note ? ' · ' + h(entry.note) : ''));
+    }
+    return list.sort((a, b) => a.iso.localeCompare(b.iso) || b.sign - a.sign || String(a.no).localeCompare(String(b.no)));
+  }
+
+  function statementTable(data, name) {
+    const holder = holderEntry(data, name);
+    const opened = hasOpening(holder);
+    let cents = opened ? Math.round(holder.opening * 100) : 0;
+    const first = '<tr class="statement-opening"><td>' + h(dateText(openIso)) + '</td><td><strong>' + w(opened ? 'openingRow' : 'openingMissing') + '</strong></td><td></td><td></td><td class="money"><strong>' + (opened ? h(money(holder.opening)) : dash) + '</strong></td></tr>';
+    const entries = statementEntries(data, name);
+    const rows = entries.map(entry => {
+      const counted = !(opened && entry.iso < openIso);
+      if (counted) cents += entry.sign * Math.round(entry.amount * 100);
+      return '<tr' + (counted ? '' : ' class="muted"') + '><td>' + h(dateText(entry.date)) + '</td><td><span>' + entry.detail + ' <small class="muted">' + nameText(entry.no) + '</small></span></td><td class="money money-in">' + (entry.sign > 0 ? h('+ ' + money(entry.amount)) : '') +
+        '</td><td class="money money-out">' + (entry.sign < 0 ? h('− ' + money(entry.amount)) : '') + '</td><td class="money">' + (counted ? h(money(cents / 100)) : w('stmtIncluded')) + '</td></tr>';
+    }).join('');
+    return '<div class="scroll"><table class="statement">' + tableHead(['payDate', 'stmtDetail', 'stmtIn', 'stmtOut', 'stmtBalance']) + '<tbody>' + first + (rows || '<tr><td colspan="5" class="muted">' + w('stmtEmpty') + '</td></tr>') + '</tbody></table></div>';
+  }
+
+  function balanceBig(data, name) {
+    const holder = holderEntry(data, name) || { balance: 0, received: 0, spent: 0, out: 0, in: 0 };
+    return '<div class="balance-big' + (holder.balance < 0 ? ' negative' : '') + '"><small>' + w('balanceNow') + ' · ' + nameText(name) + '</small><strong class="money">' + h(money(holder.balance)) + '</strong><small>' +
+      (hasOpening(holder) ? w('openingLine', { amount: money(holder.opening) }) + ' · ' : w('openingMissing') + ' · ') +
+      w('holderBreak', { received: money(holder.received), spent: money(holder.spent), out: money(holder.out), inn: money(holder.in) }) + '</small></div>';
+  }
+
+  function statementPanel() {
+    const data = state.money;
+    if (!data || !state.expHolder) return '<p class="muted">' + w('stmtPick') + '</p>';
+    const holder = holderEntry(data, state.expHolder);
+    return '<h2>' + w('statementHeading') + '</h2>' + balanceBig(data, state.expHolder) +
+      (hasOpening(holder) ? '<p class="muted">' + w('openingSetBy', { by: holder.openingBy || dash, when: holder.openingAt || dash }) + '</p>' + (holder.openingHistory ? '<p class="muted"><strong>' + w('openingHistoryHeading') + ':</strong> ' + h(holder.openingHistory) + '</p>' : '') : '') +
+      statementTable(data, state.expHolder);
+  }
+
+  function openingAdminForm() {
+    return '<details class="opening-admin"><summary>' + w('openingAdminTitle') + '</summary><p class="muted">' + w('openingAdminNote') + '</p><form class="grid-form" data-form="opening-admin">' + holderField('holderLabel', 'holder', state.expHolder) +
+      field('openingAmount', 'amount', 'required ' + decimal(2)) + field('openingReason', 'reason', 'maxlength="300"') + '<div class="wide">' + submit('openingSave') + '</div></form></details>';
+  }
+
+  function ownDateField() {
+    return '<label>' + w('payDate') + '<input name="date" type="date" required value="' + deliveryToday() + '" min="' + openIso + '" max="' + deliveryToday() + '"></label>';
+  }
+
+  const hiddenName = (name, value) => '<input type="hidden" name="' + name + '" value="' + h(value) + '">';
+
+  function ownCancelledList(data) {
+    const gone = [...(data.payments || []), ...(data.expenses || []), ...(data.transfers || [])].filter(isCancelledRecord);
+    if (!gone.length) return '';
+    return '<details class="panel module-panel"><summary>' + w('stmtCancelled', { n: gone.length }) + '</summary><ul>' + gone.map(entry => '<li><strong>' + nameText(entry.no) + '</strong> · ' + h(dateText(entry.date)) + ' · ' + h(money(entry.amount)) +
+      '<br><small class="muted">' + w('cancelledMeta', { reason: entry.cancelReason || dash, date: entry.cancelledOn ? dateText(entry.cancelledOn) : dash, by: entry.cancelledBy || dash }) + '</small></li>').join('') + '</ul></details>';
+  }
+
+  function ownPaymentList(data) {
+    const list = moneyNewest(data.payments || []).filter(entry => !isCancelledRecord(entry));
+    if (!list.length) return '';
+    return '<details class="panel module-panel"><summary>' + w('ownPayments', { n: list.length }) + '</summary><div class="scroll"><table class="own-payments">' + tableHead(['payNo', 'payDate', 'client', 'payAmount', 'payMode', 'payNote']) + '<tbody>' +
+      list.map(entry => '<tr><td>' + nameText(entry.no) + '</td><td>' + h(dateText(entry.date)) + '</td><td>' + nameText(entry.client) + '</td><td class="money">' + h(money(entry.amount)) + '</td><td>' + modeText(entry.mode) + '</td><td>' + h(entry.note || dash) + '</td></tr>').join('') + '</tbody></table></div></details>';
+  }
+
+  function ownMoneyBody(data) {
+    const own = data.ownHolder;
+    const holder = holderEntry(data, own);
+    const statement = '<section class="panel module-panel stack"><h2>' + w('statementHeading') + '</h2>' + statementTable(data, own) + '</section>';
+    if (!hasOpening(holder)) {
+      const any = statementEntries(data, own).length > 0;
+      return '<section class="panel module-panel stack opening-card"><h2>' + w('openingAskTitle') + '</h2><p>' + w('openingAskNote') + '</p><form class="grid-form" data-form="opening-own">' +
+        field('openingAmount', 'amount', 'required ' + decimal(2)) + '<div class="wide">' + submit('openingSave') + '</div></form></section>' + (any ? statement + ownCancelledList(data) : '');
+    }
+    const clients = sortedNames(data.clients || []);
+    return '<section class="panel module-panel stack">' + balanceBig(data, own) + '</section>' +
+      '<section class="panel module-panel stack"><h2>' + w('addExpense') + '</h2><form class="grid-form" data-form="expense-add">' + hiddenName('holder', own) + field('payAmount', 'amount', 'required ' + decimal(2)) +
+      selectField('expCategory', 'category', categoryNames(data).map(name => [name, name]), true, true) + field('expPaidTo', 'paidTo', 'data-title-case maxlength="80"') + ownDateField() + field('payNote', 'note', 'data-title-case maxlength="200"') +
+      '<div class="wide">' + submit('saveExpense') + '</div></form></section>' +
+      '<section class="panel module-panel stack"><h2>' + w('ownPaymentTitle') + '</h2><p class="muted">' + w('ownPaymentHint') + '</p>' + (clients.length ? '<form class="grid-form" data-form="payment-add">' + hiddenName('holder', own) +
+      selectField('client', 'client', clients.map(name => [name, name]), true, true) + field('payAmount', 'amount', 'required ' + decimal(2)) + selectField('payMode', 'mode', ['cash', 'upi', 'bank'].map(key => [key, t('payMode-' + key)]), true, true) +
+      ownDateField() + field('payNote', 'note', 'data-title-case maxlength="200"') + '<div class="wide">' + submit('savePayment') + '</div></form>' : '<p class="muted">' + w('noClientsYet') + '</p>') + '</section>' +
+      statement + ownPaymentList(data) +
+      '<details class="panel module-panel"><summary>' + w('addTransfer') + '</summary><form class="grid-form" data-form="transfer-add">' + hiddenName('from', own) + field('trfTo', 'to', 'required maxlength="60" autocomplete="off"') + field('payAmount', 'amount', 'required ' + decimal(2)) +
+      ownDateField() + field('payNote', 'note', 'data-title-case maxlength="200"') + '<div class="wide">' + submit('saveTransfer') + '</div></form></details>' + ownCancelledList(data);
   }
 
   function expenseForm(data) {
@@ -3589,6 +3749,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
 
   function expensesScreen() {
     const data = state.money;
+    if (ownScope()) return '<main class="content section-page theme-expenses money-own">' + sectionHeading('expenses') + '<div class="stack" data-money-body>' + moneyGate(ownMoneyBody) + '</div></main>';
     const holders = data ? sortedNames([...(data.holderNames || []), ...(data.holders || []).map(holder => holder.name)]) : [];
     const categories = data ? sortedNames([...categoryNames(data), ...(data.expenses || []).map(entry => entry.category)]) : [];
     const controls = data ? '<label>' + w('holderLabel') + '<select data-exp-holder><option value="">' + w('allHolders') + '</option>' + holders.map(name =>
@@ -3597,7 +3758,8 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
         '<option value="' + h(name) + '"' + (name === state.expCategory ? ' selected' : '') + '>' + h(name) + '</option>').join('') + '</select></label>' +
       showCancelledBox('data-exp-cancelled', state.expShowCancelled) : '';
     return '<main class="content section-page theme-expenses">' + sectionHeading('expenses', controls ? '<div class="delivery-toolbar"><div class="delivery-filters">' + controls + '</div></div>' : '') +
-      '<div class="stack" data-money-body>' + moneyGate(info => holderList() + '<section class="panel module-panel stack"><h2>' + w('holdersHeading') + '</h2>' + holderCards(info) + '</section>' +
+      '<div class="stack" data-money-body>' + moneyGate(info => holderList() + '<section class="panel module-panel stack"><h2>' + w('holdersHeading') + '</h2>' + holderCards(info) + openingAdminForm() + '</section>' +
+        '<section class="panel module-panel stack" data-statement>' + statementPanel() + '</section>' +
         '<section class="panel module-panel stack"><h2>' + w('addExpense') + '</h2>' + expenseForm(info) + '</section>' +
         '<section class="panel module-panel"><h2>' + w('expensesList') + '</h2><div class="scroll"><table class="expenses">' + tableHead(['expNo', 'payDate', 'expHolder', 'expPaidTo', 'expCategory', 'payAmount', 'payNote', 'userActions']) +
         '<tbody data-exp-rows>' + expenseRows() + '</tbody></table></div></section>' +
@@ -3615,8 +3777,15 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     const transfers = app.querySelector('[data-trf-rows]');
     if (transfers) transfers.innerHTML = transferRows();
     app.querySelectorAll('[data-pick-holder]').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.holder === state.expHolder)));
+    const statement = app.querySelector('[data-statement]');
+    if (statement) statement.innerHTML = statementPanel();
+    const openingName = app.querySelector('[data-form="opening-admin"] [name="holder"]');
+    if (openingName) openingName.value = openingName.defaultValue = state.expHolder;
     const select = app.querySelector('[data-exp-holder]');
-    if (select) select.value = state.expHolder;
+    if (select) {
+      select.value = state.expHolder;
+      for (const option of select.options) option.defaultSelected = option.selected;
+    }
   }
 
   function ledgerScreen() {
@@ -3653,7 +3822,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     const initials = String(state.user.name || state.user.username || '').trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('');
     const today = state.ledger?.today;
     const navSeen = {};
-    const navKeys = visiblePages().map(key => groupOf(key) || key).filter(key => key !== 'notifications' && !navSeen[key] && (navSeen[key] = true));
+    const navKeys = visiblePages().map(navKey).filter(key => key !== 'notifications' && !navSeen[key] && (navSeen[key] = true));
     const navigation = '<nav id="workspace-navigation" class="workspace-nav" aria-label="' + w('home') + '">' + navKeys.map(key => {
       const grouped = Object.hasOwn(navGroups, key), target = grouped ? groupTarget(key) : key, current = grouped ? groupOf(state.page) === key : state.page === key;
       return '<button type="button" class="btn nav-link theme-' + key + '" data-action="navigate" data-page="' + target + '"' + (current ? ' aria-current="page"' : '') + '>' + pageIcon(key) + w(key) + '</button>';
@@ -3682,7 +3851,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
       state.notifStarted = true;
       if (isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
       if (!notifOldDesk()) void loadNotifications();
-      setInterval(() => { if (!document.hidden && state.user && !notifOldDesk()) void loadNotifications(); }, 180000);
+      if (!state.notifTimer) state.notifTimer = setInterval(() => { if (!document.hidden && state.user && !notifOldDesk()) void loadNotifications(); }, 180000);
     }
     if (state.page === 'appRules' && isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
     if (state.page === 'notifications' && state.user) {
@@ -3755,6 +3924,39 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
       dialog.addEventListener('cancel', cancel);
       dialog.querySelectorAll('button').forEach(button => {
         button.addEventListener('click', () => { if (button.value === 'yes' && !valid()) return; finish(button.value === 'yes'); }, { once: true });
+      });
+    });
+  }
+
+  function askPassword(user) {
+    const box = (name, key) => '<label>' + w(key) + '<input name="' + name + '" type="password" autocomplete="new-password" maxlength="100" required></label>';
+    dialog.innerHTML = '<div class="stack"><h2 id="dialog-title">' + w('setUserPassword') + '</h2><p class="dialog-text">' + w('setPasswordNote', { name: user.name, user: user.username }) + '</p>' + box('first', 'newPassword') + box('second', 'repeat') +
+      '<label class="check-inline"><input type="checkbox" name="reveal"> ' + w('setPasswordShow') + '</label><p class="muted">' + w('setPasswordRule') + '</p><div class="row" style="justify-content:end"><button class="btn outline" type="button" value="cancel">' + w('cancel') +
+      '</button><button class="btn primary" type="button" value="yes" disabled>' + w('setUserPassword') + '</button></div></div>';
+    dialog.showModal();
+    const first = dialog.querySelector('[name="first"]');
+    const second = dialog.querySelector('[name="second"]');
+    const reveal = dialog.querySelector('[name="reveal"]');
+    const yes = dialog.querySelector('button[value="yes"]');
+    const valid = () => first.value.length >= 6 && first.value === second.value;
+    for (const input of [first, second]) input.addEventListener('input', () => { yes.disabled = !valid(); });
+    reveal.addEventListener('change', () => { first.type = second.type = reveal.checked ? 'text' : 'password'; });
+    first.focus();
+    return new Promise(resolve => {
+      function finish(accepted) {
+        dialog.removeEventListener('cancel', cancel);
+        const answer = first.value;
+        dialog.close(accepted ? 'yes' : 'cancel');
+        dialog.innerHTML = '';
+        resolve(accepted ? answer : null);
+      }
+      function cancel(event) {
+        event.preventDefault();
+        finish(false);
+      }
+      dialog.addEventListener('cancel', cancel);
+      dialog.querySelectorAll('button').forEach(control => {
+        control.addEventListener('click', () => { if (control.value === 'yes' && !valid()) return; finish(control.value === 'yes'); });
       });
     });
   }
@@ -3887,7 +4089,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     if (state.page === 'locations') paintLocations();
   }
 
-  const MAP_UPDATED = '2-Dec-2026 (रात)';
+  const MAP_UPDATED = '2-Dec-2026 (सुमित / प्रकाश पैनल)';
   const updApi = () => (window.pcDesk && typeof window.pcDesk.updateCheck === 'function' ? window.pcDesk : null);
   const verLess = (x, y) => { const p = String(x).split('.').map(Number), q = String(y).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((p[i] || 0) < (q[i] || 0)) return true; if ((p[i] || 0) > (q[i] || 0)) return false; } return false; };
 
@@ -4141,6 +4343,19 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     state.nasSeen.clear();
     state.madeSent.clear();
     state.goneAsked.clear();
+    state.nas.clear();
+    state.nasStatus = null;
+    state.nasError = '';
+    state.nasLoading = false;
+    state.notif = { items: [], unread: 0, loading: false, error: '', loaded: false };
+    state.notifStarted = false;
+    state.delivered = null;
+    state.deliveredLoading = false;
+    state.deliveryView = 'now';
+    state.bk = { days: null, laters: null, loading: false, error: '', entry: null };
+    state.asOf = '';
+    storage.set('pc_asof', '');
+    state.taraLog = [];
     state.showCancelled = true;
     state.page = 'home';
     state.bookingClient = '';
@@ -4195,7 +4410,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
   let freshPending = false;
   function fieldsDirty() {
     return [...document.querySelectorAll('input, textarea, select')].some(el => {
-      if (el.tagName === 'SELECT') return [...el.options].some(option => option.selected !== option.defaultSelected);
+      if (el.tagName === 'SELECT') return [...el.options].some(option => option.defaultSelected) ? [...el.options].some(option => option.selected !== option.defaultSelected) : el.selectedIndex > 0;
       if (['hidden', 'submit', 'button', 'file', 'reset'].includes(el.type)) return false;
       if (el.type === 'checkbox' || el.type === 'radio') return el.checked !== el.defaultChecked;
       return el.value !== el.defaultValue;
@@ -4243,6 +4458,7 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
     const st = engine.st;
     if (!st || !state.token || !state.user || engine.first) { syncChip.hidden = true; stuckChip.hidden = true; return; }
     const n = Number(st.pending) || 0;
+    if (st.engine === false && st.state === 'ok' && !n) { syncChip.hidden = true; stuckChip.hidden = true; return; }
     let key = 'syncOk', cls = 'ok';
     if (st.state === 'out') { key = 'syncOut'; cls = 'out'; }
     else if (st.state === 'loading') { key = 'syncLoading'; cls = 'loading'; }
@@ -4894,14 +5110,37 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
           await api('apiBillAdjust', state.token, form.dataset.bill, Number(form.dataset.line), { discount, rate, total, narration });
           break;
         }
+        case 'opening-own':
+        case 'opening-admin': {
+          if (!hasMoneyPage()) return;
+          const mine = form.dataset.form === 'opening-own';
+          const text = form.elements.amount.value.trim();
+          const value = Number(text);
+          if (text === '' || !(value >= 0)) throw new Error(t('openingAmountNeeded'));
+          const name = mine ? state.money.ownHolder : holderValue(form.elements.holder.value);
+          if (!name) throw new Error(t('holderRequired'));
+          const current = holderEntry(state.money, name);
+          const changing = !mine && hasOpening(current);
+          const reason = mine ? '' : form.elements.reason.value.trim();
+          if (changing && !reason) throw new Error(t('openingReasonNeeded'));
+          const question = changing ? t('openingChangeConfirm', { name, old: money(current.opening), amount: money(value) }) : t(mine ? 'openingOnceConfirm' : 'openingAdminConfirm', { name, amount: money(value) });
+          if (!await ask(t('openingConfirmTitle'), question)) return;
+          const result = await api('apiHolderOpeningSet', state.token, name, value, reason, { opening: hasOpening(current) ? current.opening : null });
+          if (!result.ok) throw new Error(t('genericError'));
+          if (!mine) state.expHolder = result.holder.name;
+          await refreshMoney();
+          render();
+          notify(t('openingSaved'));
+          return;
+        }
         case 'payment-add': {
-          if (!hasPage('payments')) return;
+          if (!hasPage('payments') && !(hasPage('expenses') && ownScope())) return;
           const { client, amount, mode, holder, date, note, bills } = form.elements;
           const value = Number(amount.value);
           if (!(value > 0)) throw new Error(t('amountPositive'));
           const name = holderValue(holder.value);
           if (!name) throw new Error(t('holderRequired'));
-          const result = await api('apiPaymentAdd', state.token, { client: client.value, amount: value, mode: mode.value, holder: name, date: date.value, note: titleCase(note.value.trim()), bills: bills.value.trim() });
+          const result = await api('apiPaymentAdd', state.token, { client: client.value, amount: value, mode: mode.value, holder: name, date: date.value, note: titleCase(note.value.trim()), bills: bills ? bills.value.trim() : '' });
           if (!result.ok) throw new Error(t('genericError'));
           await refreshMoney();
           await refreshLedgerSoft();
@@ -5545,6 +5784,19 @@ window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमो
           if (!user?.inviteLink) return;
           try { await navigator.clipboard.writeText(user.inviteLink); notify(t('inviteCopied')); }
           catch { notify(t('inviteCopyFailed'), true); }
+          break;
+        }
+        case 'set-password': {
+          const user = isAdmin() && state.adminOverview?.users.find(entry => entry.username === control.dataset.username);
+          if (!user || user.role === 'admin' || user.username === state.user.username) return;
+          const password = await askPassword(user);
+          if (password === null) return;
+          if (!await ask(t('setUserPassword'), t('setPasswordConfirm', { name: user.name }))) return;
+          const result = await api('apiAdminSetPassword', state.token, user.username, password);
+          if (!result.ok) throw new Error(t('genericError'));
+          await refreshAdminOverview();
+          render();
+          notify(t('passwordSetDone', { name: user.name, user: user.username }));
           break;
         }
         case 'reset-user':
