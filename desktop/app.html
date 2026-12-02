@@ -1081,6 +1081,10 @@ window.printCareWords = {
   locData: ['आपका डेटा', 'Your data'],
   dataHere: ['आपका डेटा इस कंप्यूटर में इस फ़ोल्डर में रखा है। इसे कभी हटाइए मत, ऐप इसी से तेज़ चलती है। हट भी जाए तो Google में डेटा सुरक्षित है और ऐप दोबारा उतार लेगी।', 'Your data is kept on this computer in this folder. Never delete it; the app runs fast from it. If it is ever deleted, your data is safe in Google and the app downloads it again.'],
   dataHereWeb: ['Chrome में डेटा ब्राउज़र की याद में रहता है, कोई फ़ोल्डर नहीं बनता। पूरा डेटा कंप्यूटर के फ़ोल्डर में रखना हो तो डेस्कटॉप सॉफ़्टवेयर इस्तेमाल करें।', 'In Chrome the data stays in the browser memory; there is no folder. To keep all data in a folder on your computer, use the desktop app.'],
+  deskVersion: ['सॉफ़्टवेयर वर्ज़न: {v} · लोकल इंजन: {engine}', 'Software version: {v} · Local engine: {engine}'],
+  engineOn: ['चालू (डेटा इसी कंप्यूटर से)', 'On (data from this computer)'],
+  engineOff: ['बंद — ऑनलाइन मोड', 'Off — online mode'],
+  updPending: ['· नया वर्ज़न {upd} उतर चुका है, ऐप पूरी बंद करके दोबारा खोलने पर लगेगा।', '· Version {upd} has been downloaded; it applies after you close the app fully and reopen it.'],
   dataOpen: ['📂 डेटा का फ़ोल्डर खोलो', '📂 Open the data folder'],
   syncNowBtn: ['अभी ताज़ा करो', 'Refresh now'],
   syncLast: ['आख़िरी ताज़ा: {when}', 'Last refreshed: {when}'],
@@ -3186,7 +3190,8 @@ window.printCareWords = {
       (window.pcDesk ? '<div class="row">' + button('nasOpenFolder', 'nas-open-root', 'outline') + '</div><p class="muted">' + w('nasReadOnly') + '</p><div data-nas-browser>' + nasBrowserHtml() + '</div>' : '<p class="muted">' + w('nasWebOnly') + '</p>') + '</section>';
     const info = window.pcSync ? window.pcSync.get() : null;
     const dataSection = engineOn() ? engineDataCard() : '<section class="panel module-panel stack"><h2>' + w('locData') + '</h2>' +
-      (window.pcDesk ? '<p>' + w('dataHere') + '</p><div class="row spread"><code translate="no">' + h(state.dataDir || dash) + '</code>' + button('dataOpen', 'data-open', 'outline compact') + '</div>' : '<p>' + w('dataHereWeb') + '</p>') +
+      (window.pcDesk ? '<p>' + w('dataHere') + '</p><div class="row spread"><code translate="no">' + h(state.dataDir || dash) + '</code>' + button('dataOpen', 'data-open', 'outline compact') + '</div>' +
+        '<p class="muted">' + w('deskVersion', { v: state.deskVer?.v || dash, engine: t(state.deskEngine ? 'engineOn' : 'engineOff') }) + (state.deskVer?.upd ? ' ' + w('updPending', { upd: state.deskVer.upd }) : '') + '</p>' : '<p>' + w('dataHereWeb') + '</p>') +
       '<div class="row spread"><span class="muted">' + (info && info.at ? w('syncLast', { when: new Date(info.at).toLocaleString() }) : w('syncLoading')) + '</span>' + button('syncNowBtn', 'sync-now', 'outline compact') + '</div></section>';
     return '<div data-data-card>' + dataSection + '</div>' + (nasOnly ? nasSection : excel + driveSection + nasSection);
   }
@@ -3249,6 +3254,8 @@ window.printCareWords = {
       if (!result.ok) throw new Error(t('genericError'));
       state.locations = result;
       if (typeof window.pcDesk?.dataDir === 'function') { try { state.dataDir = await window.pcDesk.dataDir(); } catch {} }
+      if (typeof window.pcDesk?.ver === 'function') { try { state.deskVer = await window.pcDesk.ver(); } catch {} }
+      if (typeof window.pcDesk?.syncState === 'function') { try { state.deskEngine = Boolean((await window.pcDesk.syncState())?.engine); } catch { state.deskEngine = false; } } else state.deskEngine = false;
     } catch (error) {
       if (token !== state.token) return;
       state.locationsError = message(error);
