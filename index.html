@@ -59,6 +59,7 @@
     sync();
     window.addEventListener('message', function (e) {
       var o = String(e.origin || ''), m = e.data || {};
+      if (/\.googleusercontent\.com$/.test(o) && m.pc === 'reload') { f.src = src + '&z=' + Date.now(); return; }   /* ऐप का रीफ़्रेश / नया संस्करण: अंदर का पन्ना दोबारा */
       if (!/\.googleusercontent\.com$/.test(o) || m.pc !== 'bar') return;
       BAR.src = e.source; BAR.org = o;
       $('tbU').textContent = m.user ? '· ' + m.user : '';
