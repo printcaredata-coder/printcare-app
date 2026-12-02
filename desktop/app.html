@@ -799,6 +799,61 @@ body:has(.asof-banner) main :is(form[data-form]:not([data-form="bk-entry"]) butt
 .master-shell .sidebar .app-version small { color: #cfe0ff; text-align: center; padding: 0 8px; }
 .master-shell .sidebar .app-version .btn { width: calc(100% - 24px); white-space: normal; line-height: 1.25; }
 
+/* Phone layout (owner's order 2 Dec 2026): no left-right scroll, tables become cards, small tab strips. */
+@media (max-width: 820px) {
+  html, body { overflow-x: hidden; max-width: 100%; }
+  .master-shell .scroll { overflow-x: visible; }
+  .master-shell table:not(.ledger):not(.no-cards), .master-shell table:not(.ledger):not(.no-cards) :is(tbody, tr, td) { display: block; width: auto; min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .master-shell table:not(.ledger):not(.no-cards) { width: 100%; }
+  .master-shell table:not(.ledger):not(.no-cards) > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .master-shell table:not(.ledger):not(.no-cards) tr { margin: 0 0 10px; padding: 4px 10px; border: 1px solid var(--line, #d7deea); border-radius: 12px; background: #fff; }
+  .master-shell table:not(.ledger):not(.no-cards) td { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 6px 0; border: 0; border-bottom: 1px dashed #e3e8f2; text-align: right; overflow-wrap: anywhere; min-width: 0 !important; }
+  .master-shell table:not(.ledger):not(.no-cards) td:last-child { border-bottom: 0; }
+  .master-shell table:not(.ledger):not(.no-cards) td:empty { display: none; }
+  .master-shell table:not(.ledger):not(.no-cards) td[data-label]::before { content: attr(data-label); flex: 0 0 40%; max-width: 45%; text-align: left; color: var(--muted, #5b6478); font-size: .78rem; font-weight: 700; }
+  .master-shell table:not(.ledger):not(.no-cards) td > * { min-width: 0; max-width: 100%; }
+  .master-shell table:not(.ledger):not(.no-cards) td :is(input, select, textarea) { width: 100%; }
+  .master-shell table:not(.ledger):not(.no-cards) td .row { justify-content: flex-end; }
+  .master-shell .grid-form, .master-shell form .grid-form { grid-template-columns: minmax(0, 1fr); }
+  .master-shell .row { flex-wrap: wrap; }
+  .master-shell .btn.compact { min-height: 36px; padding: 4px 9px; font-size: .8rem; }
+  .group-tabs, .delivery-filters, .cmd-filters { gap: 4px 5px; }
+  .group-tabs .btn, .delivery-filters .btn, .cmd-filters .btn, .master-shell .row.cmd-filters .btn { flex: 1 1 auto; min-height: 36px; padding: 4px 8px; font-size: .78rem; white-space: normal; text-align: center; }
+  .master-shell .panel, .master-shell .section-page { max-width: 100%; box-sizing: border-box; }
+  .master-shell .panel { padding-inline: 10px; }
+  .master-shell img, .master-shell svg { max-width: 100%; }
+  .master-shell pre, .master-shell code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  dialog { width: calc(100% - 20px); max-width: calc(100% - 20px); max-height: calc(100dvh - 20px); overflow-y: auto; overflow-x: hidden; padding: 14px; box-sizing: border-box; }
+  #item-dialog { width: calc(100% - 20px); }
+  dialog .row { justify-content: stretch; }
+  dialog .row .btn { flex: 1 1 auto; }
+  .master-shell :is(small, .tag, .role-tag) { font-size: .78rem; }
+  .sync-chip, .stuck-chip { max-width: calc(100% - 20px); }
+}
+
+@media (max-width: 820px) { .master-shell table.ledger { min-width: 0 !important; width: 100%; } }
+@media (max-width: 820px) {
+  .master-shell :is(small, .tag, .role-tag) { font-size: .84rem !important; }
+  .master-shell .btn.compact, .group-tabs .btn, .delivery-filters .btn, .cmd-filters .btn { font-size: .8rem !important; }
+}
+
+@media (max-width: 820px) {
+  .master-shell .ready-entries, .master-shell .ready-entries-d .ready-entries { min-width: 0 !important; max-width: 100%; white-space: normal !important; padding-inline-start: 16px; text-align: left; }
+  .master-shell .ready-entries li { white-space: normal; overflow-wrap: anywhere; }
+  .master-shell .ready-entries .ready-fix { display: flex; flex-wrap: wrap; margin: 4px 0 0; }
+  .master-shell input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), .master-shell select { min-height: 40px; }
+}
+@media (max-width: 820px) { dialog .btn, dialog .btn.compact { min-height: 40px; } }
+.master-shell .theme-notifications { --module-color: #d85a30; --module-tint: #faece7; }
+.master-shell .topbar .bell { position: relative; padding-inline: 10px; }
+.master-shell .topbar .bell svg { width: 20px; height: 20px; }
+.bell-badge { position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #d32f2f; color: #fff; font-size: .7rem; font-weight: 700; line-height: 18px; text-align: center; }
+.notif-list li button { margin-left: 8px; }
+.rule-hist { margin-top: 6px; }
+.rule-hist summary { cursor: pointer; font-size: .85rem; color: #4b168b; }
+.rule-hist ol { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+.sysmap svg text { font-family: inherit; }
+
 
 .pc-boot-hide { visibility: hidden; }
 </style>
@@ -1412,8 +1467,61 @@ window.printCareWords = {
   updUptodate: ['ऐप अपडेट है', 'App is up to date'],
   updError: ['अपडेट अभी नहीं हो पाया (नेट देखें)', 'Could not update now (check internet)'],
   updApplyConfirm: ['ऐप अभी बंद होकर कुछ सेकंड में अपने-आप दोबारा खुलेगा। भेजी न गई एंट्री सुरक्षित रहती हैं। जारी रखें?', 'The app will close now and reopen by itself in a few seconds. Entries not yet sent are kept safe. Continue?'],
-  updOldHint: ['अपडेट बटन पाने के लिए ऐप को एक बार बंद करके खोलिए', 'Close and reopen the app once to get the update button'],
+  updOldHint: ['अपडेट बटन पाने के लिए: ऐप बंद करके खोलिए, 1 मिनट रुकिए, फिर एक बार और बंद करके खोलिए। उसके बाद यहाँ अपडेट बटन आ जाएगा।', 'To get the update button: close and reopen the app, wait a minute, then close and reopen it once more. After that the update button appears here.'],
+  updReadyOld: ['नया संस्करण {v} तैयार है। ऐप बंद करके दोबारा खोलने पर लग जाएगा।', 'New version {v} is ready. It is installed when the app is closed and reopened.'],
+  updCloseNow: ['ऐप बंद करो (अपडेट लगेगा)', 'Close the app (update will install)'],
+  updCloseConfirm: ['ऐप अभी बंद होगा और नया संस्करण लग जाएगा। फिर डेस्कटॉप के Print Care आइकन से ऐप दोबारा खोलिए। जारी रखें?', 'The app will close now and the new version will install. Then reopen the app from the Print Care icon on the desktop. Continue?'],
   verDesktopNoNum: ['डेस्कटॉप ऐप', 'Desktop app'],
+  ruleHistory: ['कैसे बदला ({n})', 'How it changed ({n})'],
+  ruleWas: ['पहले', 'Before'],
+  ruleNow: ['अब', 'Now'],
+  ruleWhy: ['क्यों', 'Why'],
+  ruleLogAll: ['पुराने नियम (जो बदले जा चुके) — ऐप और NAS, पूरा इतिहास ({n} बदलाव)', 'Old rules (replaced) — app and NAS, full history ({n} changes)'],
+  ruleLogNote: ['ऊपर की सूची में हर नियम का सिर्फ़ आख़िरी (अंतिम) रूप है। पुराने रूप यहाँ और हर नियम के नीचे “कैसे बदला” में रखे हैं, नए बदलाव ऊपर।', 'Above, each rule shows only its latest (final) form. Older forms are kept here and under each rule in “How it changed”, newest first.'],
+  notifications: ['सूचनाएँ', 'Notifications'],
+  notifPending: ['पेंडिंग आदेश', 'Pending commands'],
+  notifPendingNote: ['ये तब तक यहाँ रहेंगे जब तक पूरे न हों; इन्हें साफ़ नहीं किया जा सकता।', 'These stay here until finished; they cannot be cleared.'],
+  notifNoPending: ['कोई आदेश पेंडिंग नहीं है।', 'No command is pending.'],
+  notifDoneCmds: ['हाल में पूरे हुए आदेश', 'Recently completed commands'],
+  notifNoDone: ['कोई नया पूरा हुआ आदेश नहीं।', 'No newly completed command.'],
+  notifWork: ['काम की सूचनाएँ', 'Work notifications'],
+  notifWorkNote: ['बाक़ी लोगों ने जो काम किया उसकी सूचना। “ठीक है” दबाने पर वह सिर्फ़ आपकी सूची से हटती है, दूसरों की सूची में बनी रहती है।', 'Notices of the work others did. Pressing OK removes it only from your own list; it stays in the others’ lists.'],
+  notifNone: ['कोई नई सूचना नहीं है।', 'No new notifications.'],
+  notifOk: ['ठीक है', 'OK'],
+  notifClearAll: ['सब ठीक है (साफ़ करो)', 'OK all (clear)'],
+  ruleNotifTitle: ['सूचनाएँ', 'Notifications'],
+  ruleNotif: ['ऊपर घंटी (और ‘सूचनाएँ’ पन्ने) में हर यूज़र को बाक़ी लोगों के काम की सूचना मिलती है: भावना ने जॉब, पेमेंट, ऑर्डर, बिल या लेजर में कुछ किया तो एडमिन को, एडमिन ने कुछ किया तो भावना को भी (उसके पन्नों की अनुमति के हिसाब से; जिसके पास रकम वाले पन्ने नहीं उसे रकम वाली सूचना नहीं)। अपने काम की सूचना अपने को नहीं मिलती। ‘ठीक है’ दबाने पर वह सूचना सिर्फ़ उसी यूज़र की सूची से हटती है, बाक़ी सबके पास बनी रहती है। एडमिन को इसके अलावा पेंडिंग आदेश (साफ़ नहीं होते, पूरे होने तक रहते हैं) और हाल में पूरे हुए आदेश दिखते हैं; आदेशों की सूचना स्टाफ़ को नहीं जाती। सूचनाएँ ऐप के रिकॉर्ड (_Log) से आती हैं, इसलिए काम Google तक पहुँचने के बाद दिखती हैं।', 'The bell on top (and the Notifications page) tells each user about the work of others: if Bhavna does something in jobs, payments, orders, bills or the ledger the admin is notified, and if the admin does something Bhavna is notified too (by her page permissions; someone without money pages gets no money notices). You are not notified of your own work. Pressing OK removes the notice only from that user’s own list; it stays for everyone else. The admin also sees pending commands (they cannot be cleared; they stay until finished) and recently completed commands; commands are never notified to staff. Notices come from the app record (_Log), so they appear once the work has reached Google.'],
+  fileFlowHeading: ['फ़ाइलें ऐप और NAS के बीच कैसे चलती हैं', 'How files move between the app and the NAS'],
+  fileFlowNote: ['ऐप में जो करते हैं वह NAS में दिखता है, और NAS में जो होता है वह ऐप में। दोनों तरफ़ एक-सा रहता है।', 'What you do in the app shows on the NAS, and what happens on the NAS shows in the app. Both sides stay the same.'],
+  flApp: ['ऐप में', 'In the app'],
+  flNas: ['NAS पर (Z:)', 'On the NAS (Z:)'],
+  fl1a: ['आइटम बनाओ', 'Create an item'], fl1b: ['क्लाइंट के नीचे नया आइटम', 'a new item under the client'], fl1c: ['कोड + नाम', 'code + name'],
+  fl1s: ['फ़ोल्डर बनता है', 'A folder is created'], fl1sa: ['फ़ोल्डर बनता है', 'A folder is created'], fl1sb: ['क्लाइंट \\ कोड.नाम', 'client \\ code.name'], fl1sc: ['', ''],
+  fl2a: ['आइटम का नाम बदलो', 'Rename an item'], fl2b: ['डेस्कटॉप ऐप और NAS चालू', 'desktop app and NAS online'], fl2c: ['', ''],
+  fl2sa: ['फ़ोल्डर का नाम भी बदलता है', 'The folder is renamed too'], fl2sb: ['पहले फ़ोल्डर, फिर रिकॉर्ड', 'folder first, then the record'], fl2sc: ['', ''],
+  fl3a: ['आइटम की फ़ाइलें दिखें', 'Item files show'], fl3b: ['हर फ़ाइल की एक ही कॉपी', 'one copy of every file'], fl3c: ['', ''],
+  fl3sa: ['फ़ाइल फ़ोल्डर में रखो', 'Put the file in the folder'], fl3sb: ['वही दिखती है ऐप में', 'it shows in the app'], fl3sc: ['', ''],
+  fl4a: ['आइटम अपने-आप हट जाए', 'The item removes itself'], fl4b: ['ऑर्डर न हों, डेस्कटॉप + NAS चालू', 'no orders, desktop + NAS online'], fl4c: ['', ''],
+  fl4sa: ['फ़ोल्डर हटाओ NAS पर', 'Delete the folder on the NAS'], fl4sb: ['(पूछकर, मालिक या मैं)', '(after confirming)'], fl4sc: ['', ''],
+  flFoot1: ['ऐप NAS का कोई फ़ोल्डर या फ़ाइल नहीं हटाती (सिर्फ़ रीसेट पर ऐप के बनाए ख़ाली फ़ोल्डर)।', 'The app never deletes any NAS folder or file (only empty app-made folders on Reset).'],
+  flFoot2: ['NAS से हटाया तो ऐप का आइटम हटता है; ऐप में आइटम हटने से NAS नहीं बदलता।', 'Deleted on the NAS, the app item goes; removing an item in the app does not change the NAS.'],
+  nasFlowHeading: ['NAS कैसे काम करता है', 'How the NAS works'],
+  nasFlowNote: ['ऑफ़िस के PC NAS से Z: के रास्ते जुड़ते हैं। NAS रात में और हर 10 मिनट पर Google Drive पर एक तरफ़ा कॉपी भेजता है; Drive से कभी NAS में कुछ नहीं आता।', 'Office PCs reach the NAS through Z:. The NAS copies one way to Google Drive at night and every 10 minutes; nothing ever flows from Drive back into the NAS.'],
+  njPc: ['ऑफ़िस के PC', 'Office PCs'], njPcs: ['Z: ड्राइव', 'Z: drive'], njPcs2: ['सबके अपने लॉगिन', 'each own login'],
+  njNas: ['NAS (DS223j)', 'NAS (DS223j)'], njNass: ['OfficeData: NAS PRINT CARE (ग्राहक फ़ाइलें)', 'OfficeData: NAS PRINT CARE (client files)'], njNass2: ['PRINTCARE_APP_DATA (सिर्फ़ nitin, jindal)', 'PRINTCARE_APP_DATA (nitin, jindal only)'],
+  njApp: ['ऐप का बैकअप', 'App backup'], njApps: ['रोज़ की कॉपी', 'daily copy'], njApps2: ['...\\Backup', '...\\Backup'],
+  nj1: ['रात 00:00', 'Night 00:00'], nj1s: ['पूरा सिंक Drive पर', 'full sync to Drive'], nj1s2: ['हटी: _NAS_DELETED', 'removed: _NAS_DELETED'],
+  nj2: ['हर 10 मिनट', 'Every 10 min'], nj2s: ['तेज़ लेन: नई / बदली', 'fast lane: new / changed'], nj2s2: ['कभी डिलीट नहीं', 'never deletes'],
+  nj3: ['रोज़ 03:00', 'Daily 03:00'], nj3s: ['ऐप-डेटा का बैकअप', 'app-data backup'], nj3s2: ['सिर्फ़ copy, कभी sync नहीं', 'copy only, never sync'],
+  nj4: ['14:00 और 22:00', '14:00 and 22:00'], nj4s: ['Snapshot', 'Snapshot'], nj4s2: ['30 दिन रखे जाते हैं', 'kept for 30 days'],
+  njDrive: ['Google Drive (मिरर)', 'Google Drive (mirror)'], njDrives: ['सिर्फ़ NAS की कॉपी, एक तरफ़ा', 'only a one-way copy of the NAS'], njDrives2: ['रूट शेयर नहीं, अंदर कुछ और नहीं', 'root not shared, nothing else inside'],
+  njTara: ['तारा', 'Tara'], njTaras: ['Drive का view-only शेयर', 'Drive view-only share'], njTaras2: ['कभी edit नहीं', 'never edit'],
+  njRule: ['पक्के नियम', 'Fixed rules'], njRules: ['कभी दो-तरफ़ा (Bidirectional) सिंक नहीं', 'never two-way (bidirectional) sync'], njRules2: ['Drive में किया बदलाव रात को मिट जाएगा', 'a change made in Drive is wiped at night'],
+  njFoot: ['बाहर से NAS तक पहुँच नहीं (Jio CGNAT); NAS का सारा काम ऑफ़िस के नेटवर्क में।', 'No access to the NAS from outside (Jio CGNAT); all NAS work stays on the office network.'],
+  ruleNasFinal: ['NAS के अंतिम (चालू) नियम', 'NAS final (current) rules'],
+  ruleNasFinalNote: ['NAS के जो नियम अभी लागू हैं।', 'The NAS rules in force now.'],
+  ruleOldNas: ['NAS के पुराने (बदले जा चुके) आदेश', 'NAS old (replaced) commands'],
+  ruleOldApp: ['ऐप के पुराने नियम (जो बदले जा चुके)', 'App old rules (replaced)'],
   nasMap: ['NAS का नक्शा', 'NAS Map'],
   cmdTagApp: ['ऐप', 'App'],
   cmdTagNas: ['NAS', 'NAS'],
@@ -1481,7 +1589,7 @@ window.printCareWords = {
   ruleSystemMapTitle: ['सिस्टम का नक्शा', 'System Map'],
   mapNextHeading: ['जो बन रहा है (अभी लाइव नहीं)', 'In progress (not live yet)'],
   mapNextPeer: ['सीधा लोकल कनेक्शन: एक ही दफ़्तर-नेटवर्क के PC एंट्री एक-दूसरे को सेकंडों में सीधे भेजेंगे; Google मास्टर रहेगा और सीधा रास्ता टूटे तो Google वाला रास्ता चलेगा।', 'Direct local link: PCs on the same office network will send entries to each other within seconds; Google stays the master and the Google path takes over if the direct one breaks.'],
-  mapNextBackup: ['बैकअप: रोज़ की कॉपी, आख़िरी 30 दिन, Drive और NAS पर; आगे ऐप को किसी तारीख़ पर देखना और रिस्टोर करना।', 'Backups: a daily copy, the last 30 days, on Drive and the NAS; later, viewing and restoring the app to a past date.'],
+  mapNextBackup: ['बैकअप और टाइम-मशीन चालू (30 दिन, Drive पर); NAS में रोज़ की कॉपी उतरना नए डेस्कटॉप संस्करण और backupDir के बाद।', 'Backups and the time machine are on (30 days, on Drive); the daily copy landing on the NAS follows the new desktop version and backupDir.'],
   ruleNas: ['सेटिंग में “NAS का नक्शा” (सिर्फ़ एडमिन को) NAS की हालत (चालू / दिक़्क़त / बंद), NAS के नियमित और आने वाले काम (शेड्यूल) और NAS पर हुए काम का लॉग दिखाता है। NAS के आदेश अलग पन्ने पर नहीं, आदेश-सूची में ऐप के आदेशों के साथ हैं, हर लाइन पर टैग “ऐप” या “NAS” और टैग का फ़िल्टर। यह सारी जानकारी Google शीट “NAS STATUS” (टैब Map, Commands, Log, Schedule) में रहती है, जिसे अब इसी चैट से भरा और बदला जाता है; ऐप उसे सिर्फ़ पढ़ती है। शीट की ID एडमिन NAS के नक्शे वाले पन्ने पर एक बार जोड़ता है। NAS पर फ़ोल्डर बनाना, रखना, जाँचना सब इसी चैट से होता है; हटाने से पहले ठीक-ठीक सूची दिखाकर पूछा जाता है, और NAS के सुरक्षित फ़ोल्डर नहीं छुए जाते।', 'Settings has NAS Map (admin only) showing the state of the NAS (working / trouble / off), its regular and upcoming jobs (schedule) and the log of work done on it. NAS commands are not on a separate page: they are in the Command List together with the app commands, each line tagged App or NAS, with a tag filter. All this lives in the Google sheet NAS STATUS (tabs Map, Commands, Log, Schedule), which is now filled and changed from this chat; the app only reads it. The admin adds the sheet ID once on the NAS Map page. Creating, placing and checking folders on the NAS is all done from this chat; before anything is deleted the exact list is shown and confirmed, and the protected NAS folders are never touched.'],
   ruleNasTitle: ['NAS का नक्शा और NAS आदेश', 'NAS Map and NAS Commands'],
   ruleBackup: ['सेटिंग में “बैकअप और टाइम-मशीन” (सिर्फ़ एडमिन)। ऐप हर दिन की एक कॉपी रखती है, हमेशा आख़िरी 30 दिन (पुरानी अपने-आप Drive के कूड़े में); दफ़्तर के कंप्यूटर पर चाहें तो वही कॉपी NAS या D: के फ़ोल्डर में भी उतरती है। तारीख़ चुनकर ऐप का उस दिन का रूप सिर्फ़ देखा जा सकता है (कुछ बदला नहीं जा सकता)। “ऐप को इस तारीख़ पर करो” के लिए RESTORE टाइप करना पड़ता है: पहले उसी पल की पूरी हालत “आगे की कॉपी” में रखी जाती है, फिर Google का डेटा उस तारीख़ जैसा होता है और सारे कंप्यूटर उसी पर आते हैं। जो एंट्री किसी कंप्यूटर से भेजी नहीं गई थी वह अलग सूची में रहती है। नंबर दोबारा इस्तेमाल नहीं होते। आगे की कॉपी या किसी दिन की कॉपी से पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर और ऑर्डर की एक-एक एंट्री भी वापस लाई जा सकती है; रेडी, डिलीवरी और बिल के लिए सिर्फ़ पूरी ऐप को तारीख़ पर करना चलता है।', 'Settings has Backup and Time Machine (admin only). The app keeps one copy a day, always the last 30 days (older ones go to the Drive trash automatically); on the office computer the same copy can also be saved to a NAS or D: folder. You can pick a date and only view the app as it was (nothing can be changed). Setting the app to a date needs typing RESTORE: first the full state at that moment is kept as a later copy, then the Google data becomes that date and all computers follow. Entries not yet sent from a computer stay in a separate list. Numbers are never reused. Single payments, expenses, transfers, clients, job register rows and orders can also be brought back from a later copy or a daily copy; for ready, delivery and bills only setting the whole app to a date works.'],
@@ -1695,19 +1803,21 @@ window.printCareWords = {
 };
 
 window.printCareCommands = [
-  ['2-Dec-2026', 'doing', 'ऐप को बंद करके खोलने की ज़रूरत न रहे: ऐप में ही “अपडेट जाँचो / अभी अपडेट करो” बटन (सबके PC पर), और लोगो और होम के बीच संस्करण दिखे। कोड बना; संस्करण 1.0.25 बनाकर सबको देना बाकी।', 'No need to close and reopen the app: an Update button inside the app (on every PC) and the version shown between the logo and Home. Code built; releasing version 1.0.25 to everyone is pending.'],
+  ['2-Dec-2026', 'done', 'सूचनाएँ (घंटी): आदेशों की स्थिति सिर्फ़ एडमिन की सूचनाओं में (पेंडिंग अलग, पूरी साफ़ हो सकें); स्टाफ़ (जैसे भावना) कुछ करे तो एडमिन को सूचना, अपने काम की नहीं; “ठीक है” दबाने पर सिर्फ़ उसी की सूची से हटे। बन गई, लोकल पर जाँची।', 'Notifications (a bell): the status of commands only in the admin’s notifications (pending kept separate, finished ones can be cleared); when staff (like Bhavna) do something the admin is notified, not of one’s own work; pressing OK removes it only from that person’s own list. Built and checked locally.'],
+  ['2-Dec-2026', 'done', 'मोबाइल का इंटरफ़ेस सच में मोबाइल जैसा: बाएँ-दाएँ स्क्रॉल कहीं नहीं, सब फ़ोन की चौड़ाई में, टैब और बटन छोटे; डेस्कटॉप जैसा का तैसा। जाँच और सुधार हो गए (नकली चौड़ाइयों पर; असली फ़ोन पर आपको देखना है)।', 'A truly mobile interface: no left-right scrolling anywhere, everything fits the phone width, tabs and buttons smaller; desktop unchanged. Checked and fixed (on simulated widths; please try on a real phone).'],
+  ['2-Dec-2026', 'done', 'ऐप को बंद करके खोलने की ज़रूरत न रहे: ऐप में ही “अपडेट जाँचो / अभी अपडेट करो” बटन (सबके PC पर), और लोगो और होम के बीच संस्करण दिखे। 1.0.25 प्रकाशित; पुराने ऐप एक बार (बंद, खोलना, 1 मिनट रुकना, फिर बंद-खोलना) के बाद बटन पा लेंगे।', 'No need to close and reopen the app: an Update button inside the app (on every PC) and the version shown between the logo and Home. 1.0.25 is published; older apps get the button after one cycle (close, open, wait a minute, close and open again).'],
   ['2-Dec-2026', 'doing', 'NAS का काम अब इसी चैट से (NAS चैट से हैंडओवर मिला): फ़ोल्डर बनाना / रखना / जाँचना मैं ख़ुद; हटाने से पहले सूची दिखाकर पूछना। NAS का सारा ब्योरा (क्या चल रहा, पेंडिंग, शेड्यूल, कब क्या हुआ) एक जगह: NAS STATUS शीट + ऐप में NAS का नक्शा; ऐप और NAS के आदेश एक ही सूची में टैग से।', 'NAS work now runs from this chat (handover received from the NAS chat): I create, place and check folders myself; before deleting I show the list and ask. All NAS detail (what runs, pending, schedule, what happened when) in one place: the NAS STATUS sheet + NAS Map in the app; app and NAS commands in one list with a tag.'],
-  ['2-Dec-2026', 'doing', 'ऑर्डर बुकिंग में दो मात्राएँ: क्लाइंट का ऑर्डर और हमारा प्रोडक्शन (एक्स्ट्रा समेत); रेडी की सीमा प्रोडक्शन मात्रा; पुराने ऑर्डर में भी, और पूरी योजना में।', 'Two quantities when booking an order: the client’s order and our production (with extra); the ready limit is the production quantity; also for old orders and across the whole plan.'],
-  ['2-Dec-2026', 'doing', 'सेटिंग में “डेटा लोकेशन” (पहले: फ़ाइलों की जगह) और “NAS का नक्शा” (हालत, शेड्यूल, लॉग); NAS के आदेश अलग नहीं, इसी आदेश-सूची में टैग “NAS” से।', 'In Settings: “Data Location” (formerly Files Locations) and “NAS Map” (state, schedule, log); NAS commands are not separate, they are in this command list tagged “NAS”.'],
+  ['2-Dec-2026', 'done', 'ऑर्डर बुकिंग में दो मात्राएँ: क्लाइंट का ऑर्डर और हमारा प्रोडक्शन (एक्स्ट्रा समेत); रेडी की सीमा प्रोडक्शन मात्रा; पुराने ऑर्डर में भी, और पूरी योजना में।', 'Two quantities when booking an order: the client’s order and our production (with extra); the ready limit is the production quantity; also for old orders and across the whole plan.'],
+  ['2-Dec-2026', 'done', 'सेटिंग में “डेटा लोकेशन” (पहले: फ़ाइलों की जगह) और “NAS का नक्शा” (हालत, शेड्यूल, लॉग); NAS के आदेश अलग नहीं, इसी आदेश-सूची में टैग “NAS” से।', 'In Settings: “Data Location” (formerly Files Locations) and “NAS Map” (state, schedule, log); NAS commands are not separate, they are in this command list tagged “NAS”.'],
   ['2-Dec-2026', 'doing', 'हर PC पर सीधा लोकल नेटवर्क कनेक्शन: भावना / अंजलि / मेरा PC एक-दूसरे को एंट्री सेकंडों में सीधे भेजें, Google पीछे से मास्टर; टूटे तो अपने-आप Google वाला रास्ता।', 'Direct local-network link between PCs: Bhavna, Anjali and my PC send entries to each other within seconds, Google stays the master in the background; if it breaks, fall back to Google automatically.'],
-  ['2-Dec-2026', 'doing', 'बैकअप (सेटिंग में “बैकअप और टाइम-मशीन”, लोकल पर बन चुका, लाइव बाकी): रोज़ की कॉपी, हमेशा आख़िरी 30 दिन (अपने-आप सफ़ाई), Drive + NAS पर; ऐप को किसी तारीख़ पर देखना (सिर्फ़-देखना) और एडमिन उसे उसी तारीख़ पर कर सके (आगे का डेटा अलग कॉपी में, एंट्री-दर-एंट्री वापस)।', 'Backups: a daily copy, always the last 30 days (auto cleanup), on Drive + NAS; view the app on a past date (read-only) and let the admin set the app to that date (later data kept in a separate copy, restorable entry by entry).'],
+  ['2-Dec-2026', 'done', 'बैकअप (सेटिंग में “बैकअप और टाइम-मशीन”, लोकल पर बन चुका, लाइव बाकी): रोज़ की कॉपी, हमेशा आख़िरी 30 दिन (अपने-आप सफ़ाई), Drive + NAS पर; ऐप को किसी तारीख़ पर देखना (सिर्फ़-देखना) और एडमिन उसे उसी तारीख़ पर कर सके (आगे का डेटा अलग कॉपी में, एंट्री-दर-एंट्री वापस)।', 'Backups: a daily copy, always the last 30 days (auto cleanup), on Drive + NAS; view the app on a past date (read-only) and let the admin set the app to that date (later data kept in a separate copy, restorable entry by entry).'],
   ['2-Dec-2026', 'doing', '“डिलीवर्ड” दबाते ही माल गया माना जाए और उसकी रकम लेजर के मुख्य अकाउंट में जुड़े (बिल ऐप से बना हो या नहीं); अलग “डिलीवर्ड” टैब; रेडी स्टॉक की सीमा = प्रोडक्शन मात्रा, ऑर्डर से ज़्यादा पर नोट।', 'Pressing “Delivered” counts the goods as gone and adds their amount to the ledger main account (whether or not the bill was made in the app); a separate Delivered tab; the Ready Stock limit = production quantity, a note above the ordered quantity.'],
-  ['2-Dec-2026', 'doing', 'अकाउंट्स (और ऐसे पन्नों) में ऊपर का हिस्सा फिक्स, नीचे की चीज़ें स्क्रॉल।', 'On Accounts (and similar pages) the top part stays fixed, the rest scrolls.'],
-  ['2-Dec-2026', 'doing', 'आदेशों की सूची सेटिंग की टैब-पट्टी में अलग “आदेश-सूची” टैब; क्रम: चल रहे, हमेशा के नियम, बदले, हो चुके।', 'The command list gets its own Command List tab in the Settings tab strip; order: in progress, standing, changed, completed.'],
-  ['2-Dec-2026', 'doing', 'रेडी स्टॉक से लेजर तक का नया क्रम: रेडी में बना माल (कम / ज़्यादा, एक्स्ट्रा का नोट, कंप्लीट पर लाइन नीचे, नया ऊपर) → डिलीवरी में टिक + मात्रा → बिल → बिल डन → लेजर।', 'New order-to-ledger flow: Ready Stock takes the made count (less / more, extra noted, line moves down on complete, newest on top) → Delivery with tick + quantity → Bill → Bill Done → Ledger.'],
-  ['2-Dec-2026', 'doing', 'नया मेन्यू: ऐप डिटेल / सेटिंग में (ऐप के नियम, सिस्टम का नक्शा, डेटा लोकेशन); अकाउंट्स टैब में लेजर + पेमेंट + ख़र्च-होल्डर; तारा की फाइलें और बिलिंग बाहर।', 'New menu: App Details / Settings hold (App Rules, System Map, Files Locations); an Accounts tab holds Ledger + Payments + Expenses-Holders; Tara Files and Billing stay outside.'],
-  ['2-Dec-2026', 'doing', 'सब नियम एक जगह (ऐप के नियम) और आपके आदेशों की छोटी सूची; अभी लाइव नहीं।', 'All rules in one place (App Rules) plus a short list of your commands; not live yet.'],
-  ['2-Dec-2026', 'doing', 'सिस्टम का नक्शा ऐप में रखो और हमेशा अपडेट रखो।', 'Keep the System Map inside the app and always up to date.'],
+  ['2-Dec-2026', 'done', 'अकाउंट्स (और ऐसे पन्नों) में ऊपर का हिस्सा फिक्स, नीचे की चीज़ें स्क्रॉल।', 'On Accounts (and similar pages) the top part stays fixed, the rest scrolls.'],
+  ['2-Dec-2026', 'done', 'आदेशों की सूची सेटिंग की टैब-पट्टी में अलग “आदेश-सूची” टैब; क्रम: चल रहे, हमेशा के नियम, बदले, हो चुके।', 'The command list gets its own Command List tab in the Settings tab strip; order: in progress, standing, changed, completed.'],
+  ['2-Dec-2026', 'done', 'रेडी स्टॉक से लेजर तक का नया क्रम: रेडी में बना माल (कम / ज़्यादा, एक्स्ट्रा का नोट, कंप्लीट पर लाइन नीचे, नया ऊपर) → डिलीवरी में टिक + मात्रा → बिल → बिल डन → लेजर।', 'New order-to-ledger flow: Ready Stock takes the made count (less / more, extra noted, line moves down on complete, newest on top) → Delivery with tick + quantity → Bill → Bill Done → Ledger.'],
+  ['2-Dec-2026', 'done', 'नया मेन्यू: ऐप डिटेल / सेटिंग में (ऐप के नियम, सिस्टम का नक्शा, डेटा लोकेशन); अकाउंट्स टैब में लेजर + पेमेंट + ख़र्च-होल्डर; तारा की फाइलें और बिलिंग बाहर।', 'New menu: App Details / Settings hold (App Rules, System Map, Files Locations); an Accounts tab holds Ledger + Payments + Expenses-Holders; Tara Files and Billing stay outside.'],
+  ['2-Dec-2026', 'done', 'सब नियम एक जगह (ऐप के नियम) और आपके आदेशों की छोटी सूची; अभी लाइव नहीं।', 'All rules in one place (App Rules) plus a short list of your commands; not live yet.'],
+  ['2-Dec-2026', 'done', 'सिस्टम का नक्शा ऐप में रखो और हमेशा अपडेट रखो।', 'Keep the System Map inside the app and always up to date.'],
   ['2-Dec-2026', 'done', 'लाइव Excel शीट भावना के डेटा से पीछे थी: ठीक करो।', 'The live Excel sheet lagged behind Bhavna’s data: fix it.'],
   ['2-Dec-2026', 'done', 'भावना और अंजलि का सेटअप भी नितिन जैसा (लोकल इंजन)।', 'Set up Bhavna and Anjali the same way as Nitin (local engine).'],
   ['2-Dec-2026', 'done', 'भेजने की स्पीड बढ़ाओ।', 'Make sending faster.'],
@@ -1738,6 +1848,7 @@ window.printCareCommands = [
 ];
 
 
+window.printCareRuleLog = [["2026-12-02","सूचनाएँ, नियमों के दो हिस्से (अंतिम / पुराने), फ़ाइलों और NAS के नक्शे","स्टाफ़ के काम या आदेशों की कोई सूचना ऐप में नहीं थी; नियम-पन्ने पर सिर्फ़ मौजूदा नियम थे, उनके बदलने का इतिहास सिर्फ़ docs में; नक्शे में फ़ाइलों का ऐप-NAS चलन और NAS का काम-काज चित्र के रूप में नहीं था।","ऊपर घंटी और “सूचनाएँ” पन्ना (हर यूज़र को बाक़ी लोगों के काम की सूचना; अपनी नहीं; “ठीक है” सिर्फ़ उसी की सूची से; एडमिन को पेंडिंग आदेश और हाल में पूरे आदेश, स्टाफ़ को आदेश नहीं)। नियम-पन्ने पर ऊपर अंतिम (सबसे नए) नियम ऐप + NAS, और अलग सूची “पुराने नियम (जो बदले जा चुके)” हर नियम के नीचे “कैसे बदला” के साथ। सिस्टम के नक्शे में “फ़ाइलें ऐप और NAS के बीच” का चित्र और NAS के नक्शे में “NAS कैसे काम करता है” का चित्र। मोबाइल पर टेबल कार्ड बनीं, कहीं बाएँ-दाएँ स्क्रॉल नहीं, टैब छोटे। ruleProd, ruleDelivered जो नियम-पन्ने पर दिख ही नहीं रहे थे (चाबी-सूची में छूट गए थे) अब दिखते हैं।",["ruleNotif","ruleSystemMap","ruleNas","ruleCommands"],"मालिक (2-Dec): “हर काम की सूचना, अंतिम और पुराने नियमों की अलग सूची, ऐप और NAS का पूरा ढाँचा चित्र में, मोबाइल सच में मोबाइल जैसा।”"],["2026-12-02","ऐप में “अपडेट जाँचो / अभी अपडेट करो” और संस्करण की लाइन","नया संस्करण पीछे से उतरता था पर लगता तभी था जब ऐप बंद करके दोबारा खोला जाए; संस्करण सिर्फ़ सिस्टम के नक्शे में दिखता था।","साइडबार में लोगो और होम के बीच संस्करण (डेस्कटॉप में “संस्करण 1.0.25”, वेब में “वेब ऐप”) और डेस्कटॉप में “अपडेट जाँचो” बटन; नया मिले तो “अभी अपडेट करो” से ऐप ख़ुद बंद होकर नए संस्करण में दोबारा खुलता है (भेजी न गई एंट्री डिस्क पर सुरक्षित)। पुराने संस्करण (1.0.24 तक) को बटन के लिए एक बार बंद-चालू करना होगा।",["ruleSystemMap"],"मालिक (2-Dec): “ऐप को बंद करके चालू करने वाला न हो, वहीं बटन दबाएँ और ऐप अप टू डेट हो जाए; संस्करण लोगो और होम के बीच दिखे।”"],["2026-12-02","ऑर्डर की दो मात्राएँ और डिलीवर्ड (बिना बिल भी)","रेडी की सीमा ऑर्डर की दोगुनी; लेजर सिर्फ़ बिल की डिलीवरी (बिल डन) से बढ़ता था; कोई डिलीवर्ड सूची नहीं।","बुकिंग में ऑर्डर मात्रा (बिल का आधार) और प्रोडक्शन मात्रा (एक्स्ट्रा समेत, रेडी की सीमा); ऑर्डर से ऊपर रेडी पर नोट ज़रूरी। डिलीवरी पन्ने पर हर तैयार लाइन पर “डिलीवर्ड (बिना बिल)” जो रकम (मात्रा × रेट) लेजर के मुख्य अकाउंट में जोड़ता है, कारण लिखकर रद्द करने का तरीका, और “डिलीवर्ड” टैब (बिल से + बिना बिल)।",["ruleProd","ruleDelivered","ruleReady","ruleDelivery","ruleLedger"],"मालिक (3-Dec): “दो ऑर्डर बुक हों — क्लाइंट का और हमारा प्रोडक्शन; डिलीवर्ड दबाते ही लेजर का मुख्य अकाउंट बढ़े, बिल ऐप से बने या नहीं; डिलीवर्ड का अलग टैब।”"],["2026-12-02","NAS का काम इसी चैट से; आदेश-सूची में ऐप + NAS एक साथ","NAS का काम अलग NAS चैट करती थी; ऐप में NAS के लिए अलग NAS आदेश-सूची टैब सोचा गया था।","NAS चैट का हैंडओवर पढ़कर सारा NAS ब्योरा Google शीट NAS STATUS (Map, Commands, Log, Schedule) में भरा। ऐप में “NAS का नक्शा” (हालत, शेड्यूल, लॉग) और एक ही “आदेश-सूची” जिसमें ऐप और NAS के आदेश टैग “ऐप” / “NAS” से, फ़िल्टर के साथ। अलग NAS आदेश-सूची टैब हटा।",["ruleNas","ruleCommands"],"मालिक (3-Dec): “नैश और ऐप दोनों इसी चैट से, दोनों की कमांड एक जगह क्लब करके, क्या चल रहा / पेंडिंग / शेड्यूल सब एक जगह।”"],["2026-12-02","बैकअप और टाइम-मशीन (सेटिंग का नया टैब)","रोज़ की Excel कॉपी बनती थी पर कभी मिटती नहीं थी; कोई पुरानी तारीख़ देखने या ऐप को उस पर करने का तरीका नहीं था।","हमेशा आख़िरी 30 दिन की कॉपी (Excel + ऐप के पढ़ने लायक Snap फ़ाइल), पुरानी Drive के कूड़े में; दफ़्तर के PC पर चाहें तो NAS / D: के फ़ोल्डर में भी उतरती है (config backupDir)। “बैकअप और टाइम-मशीन” पन्ने पर तारीख़ चुनकर ऐप का रूप सिर्फ़ देखना (ऊपर पीली पट्टी, कुछ बदलता नहीं), “ऐप को इस तारीख़ पर करो” (RESTORE टाइप; पहले पूरी हालत “आगे की कॉपी” में; सारे PC अपने-आप उसी पर; न भेजी एंट्री अटकी-सूची में; नंबर दोबारा नहीं), और आगे / रोज़ की कॉपी से एक-एक एंट्री वापस लाना (पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर, ऑर्डर)।",["ruleBackup"],"मालिक (2-Dec): “कम से कम 30 दिन का बैकअप अपने-आप; किसी तारीख़ पर ऐप देखना और वहीं से लाइव करना; आगे का डेटा बैकअप में रहे; एडमिन के पास अधिकार।”"],["2026-12-02","आदेश-सूची का अलग टैब, डेटा लोकेशन, NAS का नक्शा और NAS आदेश-सूची","आदेशों की सूची ऐप-नियम पन्ने के सबसे नीचे थी; सेटिंग का एक पन्ना “फ़ाइलों की जगह” कहलाता था; NAS की हालत ऐप में कहीं नहीं थी।","सेटिंग की टैब-पट्टी में अलग “आदेश-सूची” (क्रम: चल रहे, हमेशा के नियम, बदले, हो चुके; नया ऊपर), “फ़ाइलों की जगह” का नाम “डेटा लोकेशन”, और दो नए टैब “NAS का नक्शा” (हालत + लॉग) और “NAS आदेश-सूची”, जो NAS वाली चैट की भरी Google शीट “NAS STATUS” को पढ़ते हैं (ऐप उसमें कुछ नहीं लिखती)। अकाउंट्स पन्नों में ऊपर का हिस्सा फिक्स।",["ruleCommands","ruleNas"],"मालिक (2-Dec): “कमांड का टैब सेटिंग की पट्टी में हो; पेंडिंग ऊपर, पूरी हुई नीचे; ‘लोकेशन’ को ‘डेटा लोकेशन’ लिखो; NAS का भी नक्शा और आदेश-सूची ऐप में दिखे।”"],["2026-12-02","नया मेन्यू और रेडी → डिलीवरी → बिल → बिल डन का क्रम","रेडी स्टॉक में ही टिक + \"बिलिंग के लिए भेजो\"; मेन्यू में लेजर, पेमेंट, ख़र्च, फ़ाइलों की जगह, नियम अलग-अलग।","रेडी स्टॉक सिर्फ़ बना माल गिनने का (कम / ज़्यादा, एक्स्ट्रा का नोट, \"ऑर्डर पूरा करें\" से लाइन \"पूरे हुए\" में नीचे, नई लाइन ऊपर)। डिलीवरी पन्ने पर \"डिलीवरी के लिए तैयार माल\": टिक + मात्रा (रेडी से कम) → \"बिलिंग के लिए भेजो\" → टिक की लाइनों का एक बिल → \"बिल बन चुके, डिलीवरी बाकी\" में \"बिल डन — माल पहुँचा\" → लेजर में पेंडिंग से मुख्य बैलेंस में। मेन्यू: अकाउंट्स (लेजर + पेमेंट + ख़र्च-होल्डर) और सेटिंग (सेटिंग + ऐप के नियम + सिस्टम का नक्शा + फ़ाइलों की जगह) टैब-पट्टी वाले समूह। सिस्टम का नक्शा पन्ने पर \"ऑर्डर से लेजर तक का क्रम\" का चित्र।",["ruleReady","ruleDelivery","ruleNavigation"],"मालिक (2-Dec): \"रेडी स्टॉक में सिर्फ़ गिनती; टिक और बिल डिलीवरी में; बिल डन से लेजर में; मेन्यू छोटा — अकाउंट्स और सेटिंग में समूह।\""],["2026-12-02","ऐप के नियम: समूह + आदेशों की सूची","","",[],"मालिक (2-Dec): \"सारे नियम एक जगह, और मेरे दिए आदेशों की छोटी सूची; बदले तो दिखे।\""],["2026-12-02","सिस्टम का नक्शा (ऐप के अंदर)","","\"सिस्टम का नक्शा\" पन्ना (जिन्हें \"फ़ाइलों की जगह\" दिखता है): नितिन / भावना / अंजलि के PC — हर में ऐप की लोकल कॉपी + भेजने की कतार, पीछे से Google से अपने-आप सिंक, फ़ाइलें NAS में; तारा / प्रकाश / सुमित ऑनलाइन मोड। ऊपर \"आप अभी\" की लाइन (नाम, सॉफ़्टवेयर वर्ज़न, लोकल इंजन) और नक्शे की आख़िरी अपडेट की तारीख़।",[],"मालिक: \"इस नक्शे को ऐप के अंदर रखो; जब भी देखना चाहें; हमेशा अपडेट करना।\""],["2026-12-02","डेस्कटॉप ऑफ़लाइन-पहले: लोकल इंजन की स्क्रीन (पट्टी, अटके हुए, पहली बार उतरना)","","",[],"मालिक का फ़ाइनल आदेश (2-Dec) — काम नेट पर निर्भर न हो, नेट सिर्फ़ पीछे से मिलाने के काम आए।"],["2026-12-02","ऐप की रफ़्तार (पिछली बार की याद + पीछे से ताज़ा डेटा)","","",[],"मालिक (2-Dec): \"मुझे ऐप तेज़ चाहिए\"; पुराना लोकल-डेटा सिस्टम (17-Nov) नए पन्नों में नहीं था।"],["2026-12-02","तारा का रोज़ का काम (फ़ाइलें / प्रिंट / काम पूरा)","तारा के पन्ने में सिर्फ़ फ़ाइलें दिखती थीं; उसके काम का कोई रिकॉर्ड ऐप में नहीं था।","तारा हर आइटम के आगे आज निकाली फ़ाइलें और प्रिंट की संख्या भरती है (तारीख़, नाम अपने-आप; उसी दिन कई बार भर सकती है, जुड़ती जाती है) और \"काम पूरा\" दबाती है (उसके बाद और भराई नहीं)। ग़लती: कारण लिखकर रद्द (तारा अपनी उसी दिन की; एडमिन / भावना किसी की भी, और \"काम पूरा\" वापस खोलना)। एडमिन और भावना को सबकी भराई की सूची; तारा को अपनी। भावना को \"तारा की फाइलें\" पन्ना अब मिलता है (पहले नहीं मिलता था)। यह रेडी स्टॉक और फ़ाइलों से अलग हिसाब है।",[],"मालिक: \"तारा ऐप में भरेगी कि आज कितना काम पूरा किया, कितने प्रिंट किए; उसका फ़ाइलों से कोई लेना-देना नहीं।\""],["2026-12-02","तारा का पन्ना: एडमिन फ़ाइल-फ़ाइल चुनता है","तारा को वे आइटम दिखते थे जिनकी कैटेगरी डिजिटल बुक / नोट्स / पैम्पलेट / ब्लैक-एंड-व्हाइट पैम्पलेट थी। (कुछ घंटे के लिए लाइव @347 में लेबल पर \"तारा के पन्ने में दिखे\" का निशान था, वह भी हटा।)","जॉब रजिस्टर में आइटम की फ़ाइलों की सूची में हर फ़ाइल के आगे ड्रॉप-डाउन \"तारा को दिखे: हाँ / नहीं\" (एडमिन, भावना और अंजलि बदल सकते हैं; तारा नहीं। फ़ाइल का नाम / लेबल नहीं बदलता)। तारा के पन्ने में सिर्फ़ चुनी फ़ाइलें और उन्हीं के आइटम दिखते हैं। नई आई फ़ाइल अपने-आप नहीं दिखती। तारा फ़ाइलें बदलती नहीं, सिर्फ़ देखती और प्रिंट निकालती है; फ़ाइलें उसे Drive के PRINT CARE APP फ़ोल्डर के सिर्फ़-देखने वाले शेयर से मिलती हैं।",[],"मालिक: \"जॉब रजिस्टर में ड्रॉप-डाउन में आ जाए कि ये फ़ाइल तारा को दिखानी है या नहीं।\""],["2026-12-02","रेडी एंट्री का सुधार / रद्द","रेडी की एंट्री एक बार भरने के बाद बदली या हटाई नहीं जा सकती थी; ग़लत भर गई तो ऑर्डर की मात्रा भी ठीक नहीं होती थी।","एडमिन और बिलिंग वाले यूज़र कारण लिखकर रेडी एंट्री की मात्रा सुधार सकते हैं या रद्द कर सकते हैं (पुरानी मात्रा रिकॉर्ड में, रद्द एंट्री मिटती नहीं, धुँधली दिखती है)। जिस माल का बिल बन चुका उससे कम रेडी नहीं; पूरे चिह्नित ऑर्डर की एंट्री नहीं बदलती। कुल रेडी बुक मात्रा से ऊपर जाए तो भरते समय पुष्टि पूछी जाती है।",[],"मालिक के ऑर्डर में 150 की जगह 1450 दर्ज हो गया था और ऐप में सुधार का रास्ता नहीं था।"],["2026-12-01 (रात)","पेमेंट आई, ख़र्च, होल्डर, ट्रांसफ़र; और लेजर का हिसाब बदला","","लेजर बैलेंस = ओपनिंग + डिलीवर्ड बिल − आई पेमेंट (ज़्यादा आई तो माइनस = पार्टी का एडवांस)। पेमेंट: पार्टी, रकम, तरीका (कैश / UPI / बैंक), किसके पास = कोई भी नाम (बैंक या इंसान; नया नाम सीधे लिख सकते हैं)। वही होल्डर ख़र्च करता है (श्रेणी, किसे दिया, नोट); होल्डर से होल्डर ट्रांसफ़र। होल्डर बैलेंस = आई − ख़र्च − आगे दी + मिली। पेमेंट / ख़र्च / ट्रांसफ़र हटते नहीं — कारण के साथ \"रद्द\", नंबर (PAY- / EXP- / TRF-) दोबारा नहीं मिलता। वेतन और पुराना paysheet अलग; ख़र्च की मंज़ूरी नहीं। Excel में शीट 8 Payments, 9 Expenses, 10 Holders।",[],"पार्टी से आए पैसे और उनके ख़र्च का पूरा हिसाब एक जगह।"],["2026-12-01 (शाम)","Excel एक्सपोर्ट, एक Drive फ़ोल्डर (पक्का नियम), फ़ाइलों की जगह का पन्ना","","",[],"ऐप ख़राब हो जाए तो भी डेटा सुरक्षित; सब कुछ एक जगह।"],["2026-12-01","बिलिंग, डिलीवरी और लेजर का पूरा क्रम बदला (मालिक की \"फ़ाइनल स्पीच\")","","",[],"पुराना तरीका \"कच्चा\" था — बुकिंग पर ही बैलेंस बढ़ जाता था और ग़लती सुधारने का रास्ता नहीं था। मालिक का असली काम का क्रम यही है (माल बने → रेडी → बिल → भेजो → लेजर)।"]];
 </script>
 <script>
 'use strict';
@@ -1765,7 +1876,7 @@ window.printCareCommands = [
     page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '', permissionUser: '',
     adminOverview: null, adminOverviewError: '',
     tabs: [], taraItems: null, taraLog: [], taraManager: false, taraToday: '', taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
-    asOf: storage.get('pc_asof') || '', bk: { days: null, laters: null, loading: false, error: '', entry: null }, upd: { phase: 'idle', version: '' }, deliveryView: 'now', delivered: null, deliveredLoading: false, cmdFilter: 'all', cmdTag: 'all', nasStatus: null, nasLoading: false, nasError: '', deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
+    asOf: storage.get('pc_asof') || '', bk: { days: null, laters: null, loading: false, error: '', entry: null }, notif: { items: [], unread: 0, loading: false, error: '', loaded: false }, upd: { phase: 'idle', version: '' }, deliveryView: 'now', delivered: null, deliveredLoading: false, cmdFilter: 'all', cmdTag: 'all', nasStatus: null, nasLoading: false, nasError: '', deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
     showCancelled: true, reset: null, resetError: '', nasSeen: new Set(), madeSent: new Set(), goneAsked: new Set(),
@@ -1780,9 +1891,9 @@ window.printCareCommands = [
   let selectedLogo = logoOptions.includes(savedLogo) ? savedLogo : logoOptions[0];
   const logoPath = logo => imagePath('print-care-' + logo + (logo === 'official' ? '.png' : '.svg'));
   const sections = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'ledger', 'payments', 'expenses'];
-  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles', 'locations', 'systemMap', 'settings', 'appRules', 'commands', 'nasMap', 'backup'];
+  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles', 'locations', 'systemMap', 'settings', 'appRules', 'commands', 'nasMap', 'backup', 'notifications'];
   const sectionImages = { jobRegister: 'job-register', orderBooking: 'order-booking', billing: 'billing', ledger: 'ledger', accounts: 'ledger' };
-  const ruleKeys = ['ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
+  const ruleKeys = ['ruleProd', 'ruleDelivered', 'ruleNotif', 'ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
     'ruleBooking', 'ruleBack', 'ruleStaffPages', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleTaraFiles',
     'rulePayments', 'ruleExpenses', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
   const pageIcons = {
@@ -1798,6 +1909,7 @@ window.printCareCommands = [
     expenses: '<path d="M12 3v11m0 0-4-4m4 4 4-4M5 19h14M7 16v3m10-3v3"/>',
     locations: '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
     accounts: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    notifications: '<path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9Z"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/>',
     backup: '<path d="M12 8v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 9"/><path d="M3 4v5h5"/>',
     nasMap: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
     commands: '<path d="M5 6h14M5 12h14M5 18h9"/><path d="m17 16 2 2 3-4"/>',
@@ -1810,7 +1922,7 @@ window.printCareCommands = [
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   };
   const viewReads = ['apiLedger', 'apiReadyList', 'apiTaraPanel', 'apiTaraFiles', 'apiMoney', 'apiFileLabels', 'apiItemFiles'];
-  const viewFree = /^(apiBackup|apiNasStatus$|apiMyTabs$|apiResume$|apiStatus$|apiLogout$|apiAdminOverview$|apiLocations$|apiResetPlan$|apiOrderIdOptions$|apiBillPreview$|apiInviteInfo$)/;
+  const viewFree = /^(apiBackup|apiNotifications|apiNasStatus$|apiMyTabs$|apiResume$|apiStatus$|apiLogout$|apiAdminOverview$|apiLocations$|apiResetPlan$|apiOrderIdOptions$|apiBillPreview$|apiInviteInfo$)/;
   const api = (name, ...args) => {
     if (state.asOf) {
       if (viewReads.includes(name)) return window.api('apiBackupView', args[0], state.asOf, name, args.slice(1));
@@ -1840,7 +1952,7 @@ window.printCareCommands = [
   const engineSig = () => engineOn() ? JSON.stringify([state.ledger, state.readyData, state.taraItems, state.taraLog, state.money, engStuck().length, state.page]) : '';
   const canUsers = () => isAdmin() || hasPage('users');
   const stuckPages = () => engineOn() && (engStuck().length || state.page === 'syncIssues') ? ['syncIssues'] : [];
-  const visiblePages = () => [...(isAdmin() ? pages : [...(navTabs().length >= 2 ? ['home'] : []), ...navTabs(), ...(locationsAccess() ? ['locations', 'systemMap'] : []), 'settings', 'appRules']), ...stuckPages()];
+  const visiblePages = () => [...(isAdmin() ? pages : [...(navTabs().length >= 2 ? ['home'] : []), ...navTabs(), ...(locationsAccess() ? ['locations', 'systemMap'] : []), 'settings', 'appRules', 'notifications']), ...stuckPages()];
   const navGroups = { accounts: ['ledger', 'payments', 'expenses'], settings: ['settings', 'appRules', 'commands', 'systemMap', 'nasMap', 'locations', 'backup'] };
   const groupOf = page => Object.keys(navGroups).find(name => navGroups[name].includes(page)) || '';
   const groupPages = name => navGroups[name].filter(page => visiblePages().includes(page));
@@ -2686,6 +2798,7 @@ window.printCareCommands = [
     if (state.page === 'locations' && locationsAccess()) return locationsScreen();
     if (state.page === 'commands' && isAdmin()) return commandsScreen();
     if (state.page === 'backup' && isAdmin()) return backupScreen();
+    if (state.page === 'notifications') return notificationsScreen();
     if (state.page === 'nasMap' && isAdmin()) return nasMapScreen();
     if (state.page === 'systemMap' && locationsAccess()) return systemMapScreen();
     if (state.page === 'payments' && hasPage('payments')) return paymentsScreen();
@@ -2845,11 +2958,33 @@ window.printCareCommands = [
     ['rgBilling', ['ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleDelivered', 'ruleLedger']],
     ['rgMoney', ['rulePayments', 'ruleExpenses']],
     ['rgFiles', ['ruleFiles', 'ruleTaraFiles', 'ruleDrive', 'ruleExport', 'ruleLocations']],
-    ['rgSystem', ['ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleProd', 'ruleDelivered']],
+    ['rgSystem', ['ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleNotif']],
     ['rgReset', ['ruleReset']]
   ];
   const commandLog = window.printCareCommands || [];
+  const ruleLog = window.printCareRuleLog || [];
   const cmdLabel = { done: 'cmdDone', doing: 'cmdDoing', standing: 'cmdStanding', changed: 'cmdChanged' };
+
+  function ruleHistoryHtml(key) {
+    const rows = ruleLog.filter(entry => entry[4].includes(key));
+    if (!rows.length) return '';
+    return '<details class="rule-hist"><summary>' + w('ruleHistory', { n: rows.length }) + '</summary><ol>' + rows.map(entry => '<li><span class="tag">' + h(entry[0]) + '</span> <strong>' + h(entry[1]) + '</strong>' + (entry[2] ? '<br><small class="muted">' + w('ruleWas') + ': ' + h(entry[2]) + '</small>' : '') + (entry[3] ? '<br><small>' + w('ruleNow') + ': ' + h(entry[3]) + '</small>' : '') + '</li>').join('') + '</ol></details>';
+  }
+
+  function nasRulesPanel() {
+    const status = state.nasStatus;
+    if (!isAdmin() || !status || !status.connected) return '';
+    const mine = status.commands.filter(item => item.status === 'standing');
+    if (!mine.length) return '';
+    return '<section class="panel module-panel stack"><h2>' + w('ruleNasFinal') + ' (' + mine.length + ')</h2><p class="muted">' + w('ruleNasFinalNote') + '</p><ol class="cmd-list">' + mine.map(item => '<li class="cmd-standing"><span class="cmd-meta"><span class="tag">' + h(item.date) + '</span><span class="tag cmd-tag">' + w('cmdTagNas') + '</span></span> ' + h(state.lang === 'en' ? (item.en || item.hi) : (item.hi || item.en)) + '</li>').join('') + '</ol></section>';
+  }
+
+  function ruleLogPanel() {
+    const nasOld = isAdmin() && state.nasStatus && state.nasStatus.connected ? state.nasStatus.commands.filter(item => item.status === 'changed') : [];
+    if (!ruleLog.length && !nasOld.length) return '';
+    const nasHtml = nasOld.length ? '<h3 class="cmd-day">' + w('ruleOldNas') + ' (' + nasOld.length + ')</h3><ol class="cmd-list">' + nasOld.map(item => '<li class="cmd-changed"><span class="cmd-meta"><span class="tag">' + h(item.date) + '</span><span class="tag cmd-tag">' + w('cmdTagNas') + '</span></span> ' + h(state.lang === 'en' ? (item.en || item.hi) : (item.hi || item.en)) + '</li>').join('') + '</ol>' : '';
+    return '<section class="panel module-panel"><details class="rule-hist"><summary>' + w('ruleLogAll', { n: ruleLog.length }) + '</summary><p class="muted">' + w('ruleLogNote') + '</p>' + nasHtml + '<h3 class="cmd-day">' + w('ruleOldApp') + '</h3><ol>' + ruleLog.map(entry => '<li><span class="tag">' + h(entry[0]) + '</span> <strong>' + h(entry[1]) + '</strong>' + (entry[2] ? '<br><small class="muted">' + w('ruleWas') + ': ' + h(entry[2]) + '</small>' : '') + (entry[3] ? '<br><small>' + w('ruleNow') + ': ' + h(entry[3]) + '</small>' : '') + (entry[5] ? '<br><small class="muted">' + w('ruleWhy') + ': ' + h(entry[5]) + '</small>' : '') + '</li>').join('') + '</ol></details></section>';
+  }
 
   function rulesScreen() {
     const known = new Set(ruleGroups.flatMap(group => group[1]));
@@ -2857,7 +2992,7 @@ window.printCareCommands = [
     return '<main class="content section-page theme-settings">' + sectionHeading('appRules') +
       '<section class="panel module-panel"><p class="rules-note">' + w('ruleTitleCaseNote') + '</p>' + groups.map(([title, keys]) =>
         '<details class="rule-group" open><summary>' + w(title) + ' (' + keys.length + ')</summary><dl class="rules-list">' + keys.map(key =>
-          '<div><dt>' + w(key + 'Title') + '</dt><dd>' + w(key) + '</dd></div>').join('') + '</dl></details>').join('') + '</section>' +
+          '<div><dt>' + w(key + 'Title') + '</dt><dd>' + w(key) + ruleHistoryHtml(key) + '</dd></div>').join('') + '</dl></details>').join('') + '</section>' + nasRulesPanel() + ruleLogPanel() +
       (isAdmin() ? '<section class="panel module-panel"><p>' + w('cmdMoved') + ' <button type="button" class="btn outline compact" data-action="navigate" data-page="commands">' + w('commands') + '</button></p></section>' : '') + '</main>';
   }
 
@@ -2894,7 +3029,7 @@ window.printCareCommands = [
       if (result && result.ok) state.nasStatus = result;
       else state.nasError = t('genericError');
     } catch { state.nasError = t('genericError'); } finally { state.nasLoading = false; }
-    if (state.page === 'nasMap' || state.page === 'commands') render();
+    if (state.page === 'nasMap' || state.page === 'commands' || state.page === 'appRules' || state.page === 'notifications') render();
   }
 
   const bkSrcLabel = source => /^Later-/.test(source) ? source.replace(/^Later-/, '').replace(/\.json\.gz$/, '') : source;
@@ -2958,7 +3093,7 @@ window.printCareCommands = [
       (item.kind ? '<small class="muted">' + h(item.kind) + '</small>' : '') + (item.note ? '<p>' + h(item.note) + '</p>' : '') + (item.updated ? '<small class="muted">' + h(item.updated) + '</small>' : '') + '</div>').join('') + '</div>' : (status && status.connected ? '<p class="muted">' + w('nasMapEmpty') + '</p>' : '');
     const sched = status && status.schedule && status.schedule.length ? '<h3 class="cmd-day">' + w('nasScheduleHeading') + '</h3><ol class="cmd-list">' + status.schedule.map(item => '<li class="cmd-' + (item.state === 'on' ? 'done' : item.state === 'off' ? 'standing' : 'changed') + '"><span class="cmd-meta"><span class="tag">' + h(item.when) + '</span><span class="tag cmd-tag">' + w('nasSched-' + item.state) + '</span></span> ' + h(item.what) + (item.note ? ' <small class="muted">· ' + h(item.note) + '</small>' : '') + '</li>').join('') + '</ol>' : '';
     const log = status && status.log.length ? '<h3 class="cmd-day">' + w('nasLogHeading') + '</h3><ol class="cmd-list">' + status.log.slice(0, 40).map(item => '<li class="cmd-' + (item.result === 'fail' ? 'changed' : item.result === 'skipped' ? 'standing' : 'done') + '"><span class="cmd-meta"><span class="tag">' + h(item.when) + '</span><span class="tag cmd-tag">' + w('nasResult-' + item.result) + '</span></span> ' + h(item.what) + '</li>').join('') + '</ol>' : '';
-    return '<main class="content section-page theme-nasMap">' + sectionHeading('nasMap') + '<section class="panel module-panel stack"><p class="muted">' + w('nasMapNote') + '</p>' + nasHead() + cards + sched + log + '</section></main>';
+    return '<main class="content section-page theme-nasMap">' + sectionHeading('nasMap') + '<section class="panel module-panel stack"><h2>' + w('nasFlowHeading') + '</h2><p class="muted">' + w('nasFlowNote') + '</p><div class="sysmap">' + nasFlowSvg() + '</div></section><section class="panel module-panel stack"><p class="muted">' + w('nasMapNote') + '</p>' + nasHead() + cards + sched + log + '</section></main>';
   }
 
   function deliveriesScreen() {
@@ -3507,7 +3642,7 @@ window.printCareCommands = [
     const initials = String(state.user.name || state.user.username || '').trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join('');
     const today = state.ledger?.today;
     const navSeen = {};
-    const navKeys = visiblePages().map(key => groupOf(key) || key).filter(key => !navSeen[key] && (navSeen[key] = true));
+    const navKeys = visiblePages().map(key => groupOf(key) || key).filter(key => key !== 'notifications' && !navSeen[key] && (navSeen[key] = true));
     const navigation = '<nav id="workspace-navigation" class="workspace-nav" aria-label="' + w('home') + '">' + navKeys.map(key => {
       const grouped = Object.hasOwn(navGroups, key), target = grouped ? groupTarget(key) : key, current = grouped ? groupOf(state.page) === key : state.page === key;
       return '<button type="button" class="btn nav-link theme-' + key + '" data-action="navigate" data-page="' + target + '"' + (current ? ' aria-current="page"' : '') + '>' + pageIcon(key) + w(key) + '</button>';
@@ -3516,7 +3651,7 @@ window.printCareCommands = [
       '<button type="button" class="btn outline compact mobile-menu" data-action="toggle-menu" aria-controls="workspace-navigation" aria-expanded="' + state.menuOpen + '">' + pageIcon('menu') + w('dashboardMenu') + '</button></div>' + versionLine() + navigation +
       '</aside><div class="workspace"><header class="topbar row spread"><div class="identity"><span class="avatar" aria-hidden="true">' + h(initials) + '</span><span class="identity-copy">' + nameText(state.user.name || state.user.username) +
       '<small class="role-tag">' + w(isAdmin() ? 'dashboardAdmin' : 'dashboardStaff') + '</small></span></div>' +
-      '<div class="row topbar-actions">' + (today ? '<time class="date">' + pageIcon('date') + h(dateText(today, 'long')) + '</time>' : '') + language() +
+      '<div class="row topbar-actions">' + (today ? '<time class="date">' + pageIcon('date') + h(dateText(today, 'long')) + '</time>' : '') + bellButton() + language() +
       '<button type="button" class="btn outline compact" data-action="logout">' + pageIcon('signout') + w('logout') + '</button></div></header>' + asOfBanner() + (workspaceScreen()) + '</div></div>';
     for (const element of app.querySelectorAll('[data-image-path]')) {
       const path = element.dataset.imagePath;
@@ -3532,6 +3667,17 @@ window.printCareCommands = [
     if (state.page === 'systemMap' && locationsAccess()) void loadDeskInfo();
     if ((state.page === 'nasMap' || state.page === 'commands') && isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
     if (state.page === 'backup' && isAdmin() && !state.bk.days && !state.bk.loading) void loadBackups();
+    if (state.user && !state.notifStarted) {
+      state.notifStarted = true;
+      if (isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
+      if (!notifOldDesk()) void loadNotifications();
+      setInterval(() => { if (!document.hidden && state.user && !notifOldDesk()) void loadNotifications(); }, 180000);
+    }
+    if (state.page === 'appRules' && isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
+    if (state.page === 'notifications' && state.user) {
+      if (isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
+      if (!state.notif.loaded && !state.notif.loading) void loadNotifications();
+    }
     if (state.page === 'deliveries' && state.deliveryView === 'done' && !state.delivered && !state.deliveredLoading) void loadDelivered();
     if (state.page === 'locations' && locationsAccess()) {
       if (!state.locations && !state.locationsLoading && !state.locationsError) void loadLocations();
@@ -3744,8 +3890,68 @@ window.printCareCommands = [
       else if (u.phase === 'ready') extra = '<button type="button" class="btn compact primary" data-action="upd-apply">' + w('updApply', { v: u.version === 'pending' ? '' : u.version }) + '</button>';
       else if (u.phase === 'checking') extra = '<small>' + w('updChecking') + '</small>';
       else extra = (u.phase === 'uptodate' ? '<small>✓ ' + w('updUptodate') + '</small>' : u.phase === 'error' ? '<small>' + w('updError') + '</small>' : '') + '<button type="button" class="btn compact outline" data-action="upd-check">' + w('updCheck') + '</button>';
-    } else if (d && state.deskVer?.v && verLess(state.deskVer.v, '1.0.25')) extra = '<small>' + w('updOldHint') + '</small>';
+    } else if (d && state.deskVer?.v && verLess(state.deskVer.v, '1.0.25')) {
+      extra = state.deskVer.upd ? '<small>' + w('updReadyOld', { v: state.deskVer.upd === 'pending' ? '' : state.deskVer.upd }) + '</small><button type="button" class="btn compact primary" data-action="upd-close">' + w('updCloseNow') + '</button>' : '<small>' + w('updOldHint') + '</small>';
+    }
     return '<div class="app-version" data-version><p>' + text + '</p>' + extra + '</div>';
+  }
+
+  const notifOldDesk = () => Boolean(window.pcDesk && state.deskVer?.v && verLess(state.deskVer.v, '1.0.26'));
+  const cmdKey = row => row[0] + '|' + String(row[2] || '').slice(0, 60);
+  const ackKey = () => 'pc_cmd_ack_' + (state.user?.username || '');
+  function readAck() { try { const raw = storage.get(ackKey()); return raw ? JSON.parse(raw) : null; } catch { return null; } }
+  let saveAckFailed = false;
+  function saveAck(list) { try { storage.set(ackKey(), JSON.stringify(list.slice(-400))); } catch { saveAckFailed = true; } }
+  function doneCommands() {
+    if (!isAdmin() || state.nasStatus === null) return [];
+    const rows = commandRows().filter(row => row[1] === 'done');
+    let ack = readAck();
+    if (!ack) { ack = rows.map(cmdKey); saveAck(ack); }
+    return rows.filter(row => !ack.includes(cmdKey(row)));
+  }
+  const bellCount = () => (state.notif.unread || 0) + doneCommands().length;
+
+  function bellButton() {
+    const n = bellCount();
+    return '<button type="button" class="btn outline compact bell" data-action="navigate" data-page="notifications" aria-label="' + w('notifications') + '">' + pageIcon('notifications') + '<span class="bell-badge" data-bell' + (n ? '' : ' hidden') + '>' + (n > 99 ? '99+' : n) + '</span></button>';
+  }
+
+  function paintBell() {
+    const tag = document.querySelector('[data-bell]');
+    if (!tag) return;
+    const n = bellCount();
+    tag.hidden = !n;
+    tag.textContent = n > 99 ? '99+' : String(n);
+  }
+
+  async function loadNotifications() {
+    if (!state.user || state.notif.loading) return;
+    state.notif.loading = true;
+    try {
+      const result = await api('apiNotifications', state.token);
+      if (result && result.ok) state.notif = { items: result.items || [], unread: result.unread || 0, loading: false, error: '', loaded: true };
+      else state.notif.error = t('genericError');
+    } catch (error) { state.notif.error = message(error); } finally { state.notif.loading = false; }
+    paintBell();
+    if (state.page === 'notifications') render();
+  }
+
+  function notificationsScreen() {
+    const n = state.notif;
+    let top = '';
+    if (isAdmin()) {
+      const doing = commandRows().filter(row => row[1] === 'doing');
+      const done = doneCommands();
+      top = '<section class="panel module-panel stack"><h2>' + w('notifPending') + ' (' + doing.length + ')</h2><p class="muted">' + w('notifPendingNote') + '</p>' +
+        (doing.length ? '<ol class="cmd-list">' + doing.map(([date, status, hi, en, from]) => '<li class="cmd-doing"><span class="cmd-meta"><span class="tag">' + h(date) + '</span><span class="tag cmd-tag">' + w(from === 'nas' ? 'cmdTagNas' : 'cmdTagApp') + '</span></span> ' + h(state.lang === 'en' ? (en || hi) : (hi || en)) + '</li>').join('') + '</ol>' : '<p class="muted">' + w('notifNoPending') + '</p>') + '</section>' +
+        '<section class="panel module-panel stack"><div class="row spread"><h2>' + w('notifDoneCmds') + ' (' + done.length + ')</h2>' + (done.length ? '<button type="button" class="btn outline compact" data-action="cmd-ack-all">' + w('notifClearAll') + '</button>' : '') + '</div>' +
+        (done.length ? '<ol class="cmd-list">' + done.map(row => '<li class="cmd-done"><span class="cmd-meta"><span class="tag">' + h(row[0]) + '</span><span class="tag cmd-tag">' + w(row[4] === 'nas' ? 'cmdTagNas' : 'cmdTagApp') + '</span></span> ' + h(state.lang === 'en' ? (row[3] || row[2]) : (row[2] || row[3])) + ' <button type="button" class="btn outline compact" data-action="cmd-ack" data-key="' + h(cmdKey(row)) + '">' + w('notifOk') + '</button></li>').join('') + '</ol>' : '<p class="muted">' + w('notifNoDone') + '</p>') + '</section>';
+    }
+    const items = n.items || [];
+    const list = items.length ? '<ol class="cmd-list notif-list">' + items.map(item => '<li class="cmd-standing"><span class="cmd-meta"><span class="tag">' + h(item.when) + '</span></span> <strong>' + nameText(item.name) + '</strong> — ' + h(item.action) +
+      (item.ref ? '<br><small class="muted">' + h(item.ref) + '</small>' : '') + (item.detail ? '<br><small>' + h(item.detail) + '</small>' : '') + ' <button type="button" class="btn outline compact" data-action="notif-clear" data-id="' + h(item.id) + '">' + w('notifOk') + '</button></li>').join('') + '</ol>' : '<p class="muted">' + w(n.loading && !n.loaded ? 'nasLoading' : 'notifNone') + '</p>';
+    const activity = '<section class="panel module-panel stack"><div class="row spread"><h2>' + w('notifWork') + ' (' + items.length + ')</h2>' + (items.length ? '<button type="button" class="btn outline compact" data-action="notif-clear-all">' + w('notifClearAll') + '</button>' : '') + '</div><p class="muted">' + w('notifWorkNote') + '</p>' + (n.error ? '<p class="muted">' + h(n.error) + '</p>' : '') + list + '</section>';
+    return '<main class="content section-page theme-notifications">' + sectionHeading('notifications') + top + activity + '</main>';
   }
 
   function paintVersion() {
@@ -3766,10 +3972,8 @@ window.printCareCommands = [
     try { state.deskEngine = typeof window.pcDesk?.syncState === 'function' ? Boolean((await window.pcDesk.syncState())?.engine) : false; } catch { state.deskEngine = false; }
     try {
       const d = updApi();
-      if (d) {
-        applyUpdStatus(await d.updateStatus());
-        if (typeof d.onUpdReady === 'function') d.onUpdReady(v => { state.upd = { phase: 'ready', version: v }; paintVersion(); });
-      }
+      if (d) applyUpdStatus(await d.updateStatus());
+      if (window.pcDesk && typeof window.pcDesk.onUpdReady === 'function') window.pcDesk.onUpdReady(v => { state.upd = { phase: 'ready', version: v }; state.deskVer = Object.assign({}, state.deskVer, { upd: v }); paintVersion(); });
     } catch {}
     paintVersion();
     if (state.page === 'systemMap') render();
@@ -3800,12 +4004,37 @@ window.printCareCommands = [
       tx('map-ts', 340, 524, 'mapFlowFoot') + '</svg>';
   }
 
+  const svgNode = (cls, x, y, wd, ht, keys) => '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + wd + '" height="' + ht + '" rx="8"/>' + keys.map((key, i) => key ? '<text class="' + (i ? 'map-ts' : 'map-th') + '" x="' + (x + wd / 2) + '" y="' + (y + 20 + i * 18) + '" text-anchor="middle" dominant-baseline="central">' + w(key) + '</text>' : '').join('');
+  const svgLine = (x1, y1, x2, y2, both, dotted) => '<line class="map-arr' + (dotted ? ' map-dot' : '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (both ? ' marker-start="url(#fl-arrow)"' : '') + ' marker-end="url(#fl-arrow)"/>';
+  const svgDefs = '<defs><marker id="fl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
+
+  function fileFlowSvg() {
+    const head = (x, key) => '<text class="map-th" x="' + x + '" y="18" text-anchor="middle" dominant-baseline="central">' + w(key) + '</text>';
+    const rows = [['fl1', 'fl1s'], ['fl2', 'fl2s'], ['fl3', 'fl3s'], ['fl4', 'fl4s']];
+    return '<svg viewBox="0 0 680 540" role="img" aria-label="' + w('fileFlowHeading') + '">' + svgDefs + head(155, 'flApp') + head(525, 'flNas') +
+      rows.map((r, i) => { const y = 40 + i * 104; return svgNode('map-local', 20, y, 270, 76, [r[0] + 'a', r[0] + 'b', r[0] + 'c']) + svgNode('map-box', 390, y, 270, 76, [r[1] + 'a', r[1] + 'b', r[1] + 'c']) + svgLine(290, y + 38, 390, y + 38, true, false); }).join('') +
+      ['flFoot1', 'flFoot2'].map((key, i) => '<text class="map-ts" x="340" y="' + (472 + i * 22) + '" text-anchor="middle" dominant-baseline="central">' + w(key) + '</text>').join('') + '</svg>';
+  }
+
+  function nasFlowSvg() {
+    const jobs = [['nj1', 20], ['nj2', 180], ['nj3', 340], ['nj4', 500]];
+    return '<svg viewBox="0 0 680 540" role="img" aria-label="' + w('nasFlowHeading') + '">' + svgDefs +
+      svgNode('map-local', 10, 20, 150, 76, ['njPc', 'njPcs', 'njPcs2']) + svgNode('map-box', 190, 20, 300, 76, ['njNas', 'njNass', 'njNass2']) + svgNode('map-local', 520, 20, 150, 76, ['njApp', 'njApps', 'njApps2']) +
+      svgLine(160, 58, 190, 58, true, false) + svgLine(520, 58, 490, 58, false, false) +
+      jobs.map(([k, x]) => svgLine(340, 96, x + 75, 150, false, false) + svgNode('map-local', x, 150, 150, 92, [k, k + 's', k + 's2']) + svgLine(x + 75, 242, 340, 300, false, true)).join('') +
+      svgNode('map-google', 190, 300, 300, 66, ['njDrive', 'njDrives', 'njDrives2']) +
+      svgLine(190, 333, 120, 400, false, false) + svgNode('map-box', 20, 400, 200, 70, ['njTara', 'njTaras', 'njTaras2']) +
+      svgNode('map-box', 250, 400, 410, 70, ['njRule', 'njRules', 'njRules2']) +
+      '<text class="map-ts" x="340" y="500" text-anchor="middle" dominant-baseline="central">' + w('njFoot') + '</text></svg>';
+  }
+
   function systemMapScreen() {
     const desk = Boolean(window.pcDesk);
     const here = w('mapHere', { name: state.user?.name || state.user?.username || '', v: desk ? (state.deskVer?.v || dash) : t('mapWeb'), engine: t(desk && state.deskEngine ? 'engineOn' : 'engineOff') });
     return '<main class="content section-page theme-systemMap">' + sectionHeading('systemMap') + '<section class="panel module-panel stack"><p class="muted">' + here + '</p><div class="sysmap">' + systemMapSvg() +
       '</div><p class="muted">' + w('mapUpdated', { when: MAP_UPDATED }) + '</p></section>' +
       '<section class="panel module-panel stack"><h2>' + w('mapFlowHeading') + '</h2><div class="sysmap">' + orderFlowSvg() + '</div></section>' +
+      '<section class="panel module-panel stack"><h2>' + w('fileFlowHeading') + '</h2><p class="muted">' + w('fileFlowNote') + '</p><div class="sysmap">' + fileFlowSvg() + '</div></section>' +
       '<section class="panel module-panel stack"><h2>' + w('mapNextHeading') + '</h2><ul class="map-next"><li>' + w('mapNextPeer') + '</li><li>' + w('mapNextBackup') + '</li></ul></section></main>';
   }
 
@@ -5525,6 +5754,45 @@ window.printCareCommands = [
           await desk.zbShow(rel);
           break;
         }
+        case 'notif-clear': {
+          const id = Number(control.dataset.id);
+          const r = await api('apiNotificationsClear', state.token, [id]);
+          if (!r || !r.ok) throw new Error(t('genericError'));
+          state.notif.items = state.notif.items.filter(item => item.id !== id);
+          state.notif.unread = state.notif.items.length;
+          paintBell();
+          render();
+          return;
+        }
+        case 'notif-clear-all': {
+          const r = await api('apiNotificationsClear', state.token, 'all');
+          if (!r || !r.ok) throw new Error(t('genericError'));
+          state.notif.items = [];
+          state.notif.unread = 0;
+          paintBell();
+          render();
+          return;
+        }
+        case 'cmd-ack': {
+          if (!isAdmin()) return;
+          saveAck([...(readAck() || []), control.dataset.key]);
+          paintBell();
+          render();
+          return;
+        }
+        case 'cmd-ack-all': {
+          if (!isAdmin()) return;
+          saveAck([...(readAck() || []), ...doneCommands().map(cmdKey)]);
+          paintBell();
+          render();
+          return;
+        }
+        case 'upd-close': {
+          if (!window.pcDesk) return;
+          if (!await ask(w('updCloseNow'), t('updCloseConfirm'))) return;
+          window.close();
+          return;
+        }
         case 'upd-check': {
           const d = updApi();
           if (!d || state.upd.phase === 'checking' || state.upd.phase === 'applying') return;
@@ -5792,6 +6060,22 @@ window.printCareCommands = [
     if (typeof window.pcDesk.onSync === 'function') { try { window.pcDesk.onSync(engApply); } catch {} }
     void engPull();
   }
+  function labelCells(root) {
+    for (const table of root.querySelectorAll('table:not(.ledger):not(.no-cards)')) {
+      const head = table.tHead && table.tHead.rows[table.tHead.rows.length - 1];
+      if (!head) continue;
+      const names = Array.from(head.cells).map(cell => cell.textContent.trim());
+      for (const row of table.tBodies.length ? table.tBodies[0].rows : []) {
+        let column = 0;
+        for (const cell of row.cells) {
+          if (!cell.hasAttribute('data-label') && names[column] && cell.colSpan === 1) cell.setAttribute('data-label', names[column]);
+          column += cell.colSpan;
+        }
+      }
+    }
+  }
+  let labelTimer = 0;
+  new MutationObserver(() => { if (!labelTimer) labelTimer = window.requestAnimationFrame(() => { labelTimer = 0; labelCells(document.body); }); }).observe(document.body, { childList: true, subtree: true });
   render();
   void boot();
 })();
