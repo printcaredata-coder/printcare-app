@@ -762,7 +762,37 @@ body.is-busy { cursor: progress; }
 .master-shell .theme-accounts { --module-color: #534ab7; --module-tint: #eeedfe; }
 .group-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .group-tabs .btn[aria-current="page"] { cursor: default; }
+@media (min-width: 821px) {
+  .master-shell .workspace:has(.theme-ledger) { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .master-shell .workspace:has(.theme-ledger) > .topbar { flex: none; }
+  .master-shell .workspace:has(.theme-ledger) > main.theme-ledger { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .master-shell main.theme-ledger > :is(.group-tabs, .summary, .banner) { flex: none; }
+  .master-shell main.theme-ledger > .panel { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .master-shell main.theme-ledger > .panel > .scroll { flex: 1; min-height: 0; overflow: auto; }
+  .master-shell main.theme-ledger > .panel > .add-client { flex: none; }
+  .master-shell main.theme-ledger table.ledger thead th { position: sticky; top: 0; z-index: 2; }
+  .master-shell .workspace:has(> main > .group-tabs):not(:has(.theme-ledger)) { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  .master-shell .workspace:has(> main > .group-tabs):not(:has(.theme-ledger)) > .topbar { flex: none; }
+  .master-shell .workspace > main:has(> .group-tabs):not(.theme-ledger) { flex: 1; min-height: 0; overflow: auto; }
+  .master-shell main:has(> .group-tabs):not(.theme-ledger) > .group-tabs { position: sticky; top: 0; z-index: 5; margin: 0; padding: 4px 0 8px; background: var(--master-page, #f2f5ff); }
+  .master-shell main:has(> .group-tabs):not(.theme-ledger) > .group-tabs + * { position: sticky; top: 46px; z-index: 4; background: var(--master-page, #f2f5ff); }
+}
 
+
+.master-shell .theme-commands { --module-color: #534ab7; --module-tint: #eeedfe; }
+.cmd-filters { flex-wrap: wrap; gap: 8px; }
+.cmd-day { margin: 14px 0 6px; font-size: 1rem; }
+.master-shell .theme-nasMap { --module-color: #185fa5; --module-tint: #e6f1fb; }
+.nas-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.nas-card { border: 1px solid var(--line, #d9e2dc); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; }
+.nas-card p { margin: 0; }
+.nas-card.nas-ok { border-color: #5dcaa5; background: #f2fbf7; }
+.nas-card.nas-warn { border-color: #ef9f27; background: #fff8ec; }
+.nas-card.nas-off { border-color: #e24b4a; background: #fff1f1; }
+.master-shell .theme-backup { --module-color: #993c1d; --module-tint: #faece7; }
+.asof-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px clamp(15px, 2.5vw, 45px); background: #fff3cd; color: #5c4400; border-bottom: 2px solid #e0b100; flex: none; }
+body:has(.asof-banner) main :is(form[data-form]:not([data-form="bk-entry"]) button[type="submit"], [data-action="complete-order"]) { opacity: .4; pointer-events: none; }
+.bk-actions { white-space: nowrap; text-align: right; }
 
 
 .pc-boot-hide { visibility: hidden; }
@@ -1288,7 +1318,7 @@ window.printCareWords = {
   freightNoTax: ["फ्रेट पर GST नहीं लगता।", "Freight has no GST."],
   deliveriesSummary: ["बिल से डिलीवरी दर्ज करें और इतिहास देखें।", "Deliver against bills and review delivery history."],
   taraFilesSummary: ["तारा की प्रिंट फ़ाइलें देखें।", "Find print files assigned to Tara."],
-  ruleNavigation: ["हर यूज़र को उसके अनुमति वाले पन्ने और सेटिंग्स दिखते हैं। मेन्यू में जॉब रजिस्टर, ऑर्डर बुकिंग, रेडी स्टॉक, बिलिंग, डिलीवरी, अकाउंट्स, तारा की फाइलें और सेटिंग हैं। अकाउंट्स के अंदर ऊपर की टैब-पट्टी में लेजर, पेमेंट और ख़र्च-होल्डर हैं; सेटिंग के अंदर टैब-पट्टी में सेटिंग, ऐप के नियम, सिस्टम का नक्शा और फ़ाइलों की जगह हैं। स्टाफ़ के दो या ज़्यादा पन्ने होने पर होम में उन्हीं पन्नों के कार्ड दिखते हैं।", "Each user sees their permitted pages and Settings. The menu has Job Register, Order Booking, Ready Stock, Billing, Delivery, Accounts, Tara’s Files and Settings. Inside Accounts a tab strip at the top holds Ledger, Payments and Expenses-Holders; inside Settings a tab strip holds Settings, App Rules, System Map and Locations. Staff with two or more pages get Home cards for those pages."],
+  ruleNavigation: ["हर यूज़र को उसके अनुमति वाले पन्ने और सेटिंग्स दिखते हैं। मेन्यू में जॉब रजिस्टर, ऑर्डर बुकिंग, रेडी स्टॉक, बिलिंग, डिलीवरी, अकाउंट्स, तारा की फाइलें और सेटिंग हैं। अकाउंट्स के अंदर ऊपर की टैब-पट्टी में लेजर, पेमेंट और ख़र्च-होल्डर हैं; सेटिंग के अंदर टैब-पट्टी में सेटिंग, ऐप के नियम, सिस्टम का नक्शा और डेटा लोकेशन हैं। स्टाफ़ के दो या ज़्यादा पन्ने होने पर होम में उन्हीं पन्नों के कार्ड दिखते हैं।", "Each user sees their permitted pages and Settings. The menu has Job Register, Order Booking, Ready Stock, Billing, Delivery, Accounts, Tara’s Files and Settings. Inside Accounts a tab strip at the top holds Ledger, Payments and Expenses-Holders; inside Settings a tab strip holds Settings, App Rules, System Map and Locations. Staff with two or more pages get Home cards for those pages."],
   ruleStaffPagesTitle: ["स्टाफ़ के पन्ने और अधिकार", "Staff Pages and Permissions"],
   ruleStaffPages: ["भावना को सभी काम के पन्ने, पेमेंट और ख़र्च समेत, और रकम की पहुँच है। अंजलि को जॉब रजिस्टर बिना रकम के और अपना खाता मिलता है। तारा को रेडी स्टॉक और तारा की फाइलें, और बाकी स्टाफ़ को रेडी स्टॉक मिलता है। पेमेंट या ख़र्च का पन्ना किसी और को देने पर उसे सिर्फ़ वही दिखता है। एडमिन यूज़र पैनल से हर यूज़र के पन्ने बदल सकता है; \"यूज़र पैनल\" की अनुमति पाने वाला यूज़र पैनल में यूज़र बना और ब्लॉक कर सकता है पर अनुमतियाँ नहीं बदल सकता।", "Bhavna has all operational pages, including Payments and Expenses, and financial access. Anjali has Job Register without amounts and her own account. Tara has Ready Stock and Tara’s Files, and other staff have Ready Stock. Granting the Payments or Expenses page shows only that page. Admins can change every user’s pages in the User Panel; a user granted the User Panel permission can create and block users but cannot change permissions."],
   ruleClients: ["जॉब रजिस्टर और ऑर्डर बुकिंग में सभी क्लाइंट दिखते हैं। फ़ोल्डर बनाएँ, लेजर में जोड़ें और ओपनिंग बैलेंस भरें के बटन अनुमति के अनुसार काम पूरा होने तक दिखते हैं। आइटम या ऑर्डर बनाने के लिए क्लाइंट लेजर में जुड़ा होना चाहिए। ओपनिंग बैलेंस वैकल्पिक है। क्लाइंट हटाने से पहले पुष्टि और ओपनिंग रकम की चेतावनी मिलती है।", "Job Register and Order Booking show all clients. Folder creation, ledger linking and opening balance controls appear as permitted until each step is complete. Link the client to Ledger before creating an item or order. An opening balance is optional. Removing a client requires confirmation and warns about clearing the opening balance."],
@@ -1300,12 +1330,12 @@ window.printCareWords = {
   leave: ['वापस जाएँ', 'Leave'],
   ruleBackTitle: ['वापस जाना', 'Going Back'],
   ruleBack: ['अंदर के पन्नों पर वापस का बटन है। लिखने वाले खाने से बाहर Backspace या Alt+← दबाकर भी पिछली स्क्रीन पर जा सकते हैं। Esc खुला डायलॉग बंद करता है। बिना सेव बदलाव हों तो ऐप पुष्टि माँगता है।', 'Use Back on internal pages or press Backspace or Alt+← outside an editing field. Esc closes an open dialog. The app asks before discarding unsaved changes.'],
-  locations: ['फ़ाइलों की जगह', 'Locations'],
+  locations: ['डेटा लोकेशन', 'Data Location'],
   systemMap: ['सिस्टम का नक्शा', 'System Map'],
   accounts: ['अकाउंट्स', 'Accounts'],
   accountsSummary: ['लेजर, पेमेंट और ख़र्च एक जगह', 'Ledger, payments and expenses in one place'],
   ruleCommandsTitle: ['नियम और आदेशों की सूची', 'Rules and command list'],
-  ruleCommands: ['ऐप के नियम पन्ने पर ऐप के सारे नियम विषय के हिसाब से समूहों में एक ही जगह मिलते हैं, और उसके नीचे आपके दिए आदेशों की छोटी सूची है (हर आदेश की एक लाइन, तारीख़ और स्थिति के साथ: हो गया, चल रहा, हमेशा का नियम, या बदला)। नया आदेश ऊपर जुड़ता है; कोई आदेश बाद में बदले तो पुराने पर ‘बदला’ लगता है और उसी में लिखा रहता है कि अब क्या चल रहा है।', 'The App Rules page holds all the app rules in one place, grouped by topic, and below it a short list of the commands you gave (one line each, with a date and a status: Done, In progress, Standing rule, or Changed). A new command is added at the top; if a command is changed later, the old one is marked Changed and says what applies now.'],
+  ruleCommands: ['ऐप के नियम पन्ने पर ऐप के सारे नियम विषय के हिसाब से समूहों में एक ही जगह मिलते हैं। सेटिंग में अलग टैब ‘आदेश-सूची’ है: आपके दिए आदेश, हर एक की एक लाइन, तारीख़ और स्थिति के साथ। क्रम: पहले चल रहे (बाकी), फिर हमेशा के नियम, फिर बदले हुए, सबसे नीचे हो चुके; हर समूह में सबसे नया ऊपर। कोई आदेश बाद में बदले तो पुराने पर ‘बदला’ लगता है और उसी में लिखा रहता है कि अब क्या चल रहा है।', 'The App Rules page holds all the app rules in one place, grouped by topic. Settings has a separate Command List tab: the commands you gave, one line each, with a date and status. Order: in progress first, then standing rules, then changed ones, completed at the bottom; newest first within each group. If a command is changed later, the old one is marked Changed and says what applies now.'],
   rgGeneral: ['सामान्य और यूज़र', 'General and users'],
   rgOrders: ['क्लाइंट, जॉब और ऑर्डर', 'Clients, jobs and orders'],
   rgBilling: ['रेडी, बिल, डिलीवरी और लेजर', 'Ready stock, bills, delivery and ledger'],
@@ -1314,8 +1344,65 @@ window.printCareWords = {
   rgSystem: ['रफ़्तार, ऑफ़लाइन और नक्शा', 'Speed, offline and map'],
   rgReset: ['रीसेट', 'Reset'],
   rgOther: ['बाकी', 'Other'],
+  commands: ['आदेश-सूची', 'Command List'],
+  backup: ['बैकअप और टाइम-मशीन', 'Backup and Time Machine'],
+  viewOnly: ['पुराना रूप देखते समय कुछ बदला नहीं जा सकता। पहले “वापस आज पर” दबाइए।', 'Nothing can be changed while viewing an old state. Press “Back to today” first.'],
+  asOfBanner: ['आप ऐप का पुराना रूप देख रहे हैं: {when}। इसमें कुछ बदला नहीं जा सकता।', 'You are viewing an old state of the app: {when}. Nothing can be changed here.'],
+  asOfExit: ['वापस आज पर', 'Back to today'],
+  asOfSet: ['ऐप को इसी तारीख़ पर करो', 'Set the app to this date'],
+  bkNote: ['हर दिन की कॉपी से ऐप का उस दिन का रूप देख सकते हैं। ग़लती दिखे तो ऐप को उस तारीख़ पर कर सकते हैं (उसके बाद का डेटा “आगे की कॉपी” में सुरक्षित रहता है), या सिर्फ़ कुछ एंट्री वापस ला सकते हैं। आख़िरी 30 दिन रहते हैं। कॉपी रात की पहली सिंक पर बनती है, इसलिए किसी दिन की ग़लती सुधारनी हो तो उससे पहले का दिन चुनिए।', 'Each daily copy lets you view the app as it was that day. If you spot a mistake you can set the app to that date (later data is kept safe as a later copy) or bring back just a few entries. The last 30 days are kept. The copy is made at the first sync of the day, so to fix something done on a day, pick the day before.'],
+  bkDays: ['रोज़ की कॉपियाँ', 'Daily copies'],
+  bkNoDays: ['अभी कोई रोज़ की कॉपी नहीं है।', 'There is no daily copy yet.'],
+  bkLater: ['आगे की कॉपियाँ', 'Later copies'],
+  bkLaterNote: ['ऐप को पुरानी तारीख़ पर करने से ठीक पहले की हालत यहाँ अपने-आप रखी जाती है। इनसे एक-एक एंट्री वापस लाई जा सकती है, या पूरी ऐप फिर इसी पर लाई जा सकती है (उस बीच का नया काम हट जाएगा)।', 'Just before the app is set to an older date its state is kept here automatically. You can bring back single entries from it, or set the whole app to it again (work done in between would go).'],
+  bkNoLater: ['अभी कोई आगे की कॉपी नहीं है।', 'There is no later copy yet.'],
+  bkView: ['इसका रूप देखो', 'View this state'],
+  bkEntry: ['एंट्री वापस लाओ', 'Bring back entries'],
+  bkSet: ['ऐप को इस तारीख़ पर करो', 'Set app to this date'],
+  bkSetLater: ['ऐप को इस पर करो', 'Set app to this'],
+  bkTab: ['टैब', 'Tab'],
+  bkNow: ['अभी', 'Now'],
+  bkThen: ['तब', 'Then'],
+  bkStatus: ['स्थिति', 'Status'],
+  bkMissing: ['अभी नहीं है', 'Missing now'],
+  bkChanged: ['बदली हुई', 'Changed'],
+  bkTruncated: ['सिर्फ़ पहली 500 पंक्तियाँ दिखाई गई हैं।', 'Only the first 500 rows are shown.'],
+  bkEntryHeading: ['एंट्री वापस लाओ', 'Bring back entries'],
+  bkEntryNote: ['टैब चुनिए, फिर जो एंट्री वापस चाहिए उन पर टिक करिए। जो एंट्री दूसरी चीज़ों पर टिकी हैं (रेडी, डिलीवरी, बिल) उनके लिए सिर्फ़ पूरी ऐप को तारीख़ पर करना चलता है।', 'Pick a tab, then tick the entries to bring back. Entries that depend on other things (ready, delivery, bills) can only be restored by setting the whole app to a date.'],
+  bkEntryNone: ['इस टैब में वापस लाने लायक कुछ नहीं मिला।', 'Nothing to bring back in this tab.'],
+  bkEntryDo: ['चुनी हुई एंट्री वापस लाओ', 'Bring back the ticked entries'],
+  bkPickEntries: ['पहले कम से कम एक एंट्री पर टिक करिए।', 'Tick at least one entry first.'],
+  bkEntryConfirm: ['{n} एंट्री वापस लाई जाएँगी। ठीक है?', '{n} entries will be brought back. Continue?'],
+  bkEntryDone: ['{n} एंट्री वापस आ गईं।', '{n} entries brought back.'],
+  bkRestoreTitle: ['ऐप को पुरानी तारीख़ पर करना', 'Set the app to an older date'],
+  bkRestoreWarn: ['उस तारीख़ के बाद की सारी एंट्री ऐप से हट जाएँगी। उससे ठीक पहले की पूरी हालत “आगे की कॉपी” में रखी जाएगी, ताकि बाद में एक-एक एंट्री वापस लाई जा सके। सारे कंप्यूटर अपने-आप इसी तारीख़ पर आ जाएँगे; जो एंट्री किसी कंप्यूटर से भेजी नहीं गई थी वह अलग सूची में रहेगी।', 'Every entry made after that date will leave the app. The full state just before is kept as a later copy so entries can be brought back one by one. All computers follow automatically; entries not yet sent from a computer stay in a separate list.'],
+  bkRestoreHow: ['ऐप {when} पर की जाएगी। आगे की कॉपी का नाम: {later}', 'The app will be set to {when}. Later copy name: {later}'],
+  bkRestoreNumbers: ['बिल, ऑर्डर, पेमेंट आदि के नंबर दोबारा इस्तेमाल नहीं होंगे।', 'Bill, order and payment numbers will not be reused.'],
+  bkRestoreDo: ['ऐप को इस तारीख़ पर करो', 'Set the app to this date'],
+  bkRestoreDone: ['हो गया। ऐप अब उस तारीख़ पर है।', 'Done. The app is now at that date.'],
+  bkLaterSaved: ['आगे की कॉपी: {name}', 'Later copy: {name}'],
+  nasMap: ['NAS का नक्शा', 'NAS Map'],
+  nasCommands: ['NAS आदेश-सूची', 'NAS Commands'],
+  nasLoading: ['NAS की जानकारी आ रही है…', 'Loading NAS information…'],
+  nasNotConnected: ['NAS की स्थिति वाली शीट अभी जुड़ी नहीं है, इसलिए यहाँ कुछ नहीं दिख रहा।', 'The NAS status sheet is not connected yet, so nothing shows here.'],
+  nasMissing: ['शीट जुड़ी है, पर इन टैब की जानकारी नहीं मिली: {n}', 'The sheet is connected, but these tabs were not found: {n}'],
+  nasConnected: ['NAS की जानकारी NAS वाली चैट से आती है; ऐप इसमें कुछ नहीं बदलती।', 'The NAS information comes from the NAS chat; the app never changes it.'],
+  nasRefresh: ['ताज़ा करो', 'Refresh'],
+  nasMapNote: ['NAS की हालत: कौन-सी चीज़ चालू है, कौन-सी दिक़्क़त में, कौन-सी बंद। नीचे NAS पर हुए काम का लॉग है।', 'The state of the NAS: what is working, what has trouble, what is off. Below is the log of work done on the NAS.'],
+  nasCommandsNote: ['NAS पर आपके दिए आदेश: क्या चल रहा है, क्या हो गया, क्या बदला। नया ऊपर।', 'Commands you gave for the NAS: what is in progress, what is done, what changed. Newest first.'],
+  nasMapEmpty: ['नक्शे में अभी कोई चीज़ नहीं लिखी गई।', 'Nothing has been written to the map yet.'],
+  nasLogHeading: ['NAS पर हुआ काम', 'Work done on the NAS'],
+  'nasState-ok': ['✓ चालू', '✓ Working'],
+  'nasState-warn': ['⚠ दिक़्क़त', '⚠ Trouble'],
+  'nasState-off': ['✕ बंद', '✕ Off'],
+  'nasResult-ok': ['✓ हुआ', '✓ Done'],
+  'nasResult-fail': ['✕ फ़ेल', '✕ Failed'],
+  'nasResult-skipped': ['↷ छोड़ा', '↷ Skipped'],
+  cmdAll: ['सब', 'All'],
+  cmdNone: ['इस स्थिति का कोई आदेश नहीं।', 'No command with this status.'],
+  cmdMoved: ['आपके आदेशों की सूची अब अलग पन्ने पर है:', 'Your command list now has its own page:'],
   cmdTitle: ['आपके आदेश (छोटी सूची)', 'Your commands (short list)'],
-  cmdNote: ['नया आदेश ऊपर जुड़ता है। "बदला" वाले आदेश के आगे लिखा है कि अब क्या चल रहा है।', 'A new command is added at the top. A command marked Changed says what applies now.'],
+  cmdNote: ['शुरू से अब तक के आपके आदेश, तारीख़ के हिसाब से, सबसे नया ऊपर। चल रहा = बन रहा है; हो गया = बनकर लाइव; बदला = आगे नया आदेश आया (उसी में लिखा है अब क्या चलता है); चलता नियम = हमेशा लागू।', 'Your commands from the start, by date, newest first. In progress = being built; Done = built and live; Changed = replaced by a later command (the line says what applies now); Standing = always in force.'],
   cmdDone: ['✓ हो गया', '✓ Done'],
   cmdDoing: ['⏳ चल रहा / लाइव बाकी', '⏳ In progress / not live'],
   cmdStanding: ['📌 हमेशा का नियम', '📌 Standing rule'],
@@ -1349,7 +1436,14 @@ window.printCareWords = {
   mapFlowFoot: ['कम या ज़्यादा बने माल की गिनती रेडी स्टॉक में; कम भेजना डिलीवरी में', 'Less or more made than ordered is counted in Ready Stock; sending less is done in Delivery'],
   mapWeb: ['वेब (Chrome / फ़ोन)', 'Web (Chrome / phone)'],
   ruleSystemMapTitle: ['सिस्टम का नक्शा', 'System Map'],
-  ruleSystemMap: ['"सिस्टम का नक्शा" पन्ना दिखाता है कि आपका, भावना का और अंजलि का कंप्यूटर कैसे काम करता है: हर कंप्यूटर में ऐप की लोकल कॉपी और भेजने की कतार, पीछे से Google से अपने-आप सिंक, और फ़ाइलें NAS में। पन्ने पर नक्शे की आख़िरी अपडेट की तारीख़ लिखी रहती है; सिस्टम में कोई भी बदलाव होने पर नक्शा उसी बदलाव में अपडेट किया जाता है। पन्ना उन्हें दिखता है जिन्हें "फ़ाइलों की जगह" पन्ना दिखता है।', 'The System Map page shows how your, Bhavna’s and Anjali’s computers work: each computer keeps a local copy of the app data and a send queue, syncs with Google automatically in the background, and files live on the NAS. The page shows the date the map was last updated; whenever the system changes, the map is updated in the same change. The page is visible to the same people who see the Locations page.'],
+  mapNextHeading: ['जो बन रहा है (अभी लाइव नहीं)', 'In progress (not live yet)'],
+  mapNextPeer: ['सीधा लोकल कनेक्शन: एक ही दफ़्तर-नेटवर्क के PC एंट्री एक-दूसरे को सेकंडों में सीधे भेजेंगे; Google मास्टर रहेगा और सीधा रास्ता टूटे तो Google वाला रास्ता चलेगा।', 'Direct local link: PCs on the same office network will send entries to each other within seconds; Google stays the master and the Google path takes over if the direct one breaks.'],
+  mapNextBackup: ['बैकअप: रोज़ की कॉपी, आख़िरी 30 दिन, Drive और NAS पर; आगे ऐप को किसी तारीख़ पर देखना और रिस्टोर करना।', 'Backups: a daily copy, the last 30 days, on Drive and the NAS; later, viewing and restoring the app to a past date.'],
+  ruleNas: ['सेटिंग में “NAS का नक्शा” और “NAS आदेश-सूची” (सिर्फ़ एडमिन को) NAS की हालत, NAS पर आपके दिए आदेश और NAS पर हुए काम दिखाते हैं। यह जानकारी NAS वाली चैट एक Google शीट “NAS STATUS” (टैब Map, Commands, Log) में लिखती है; ऐप उसे सिर्फ़ पढ़ती है, उसमें कभी कुछ नहीं बदलती। शीट जुड़ी न हो तो पन्ने पर यही लिखा आता है। आदेश-सूची की तरह यहाँ भी क्रम है: चल रहे, हमेशा के नियम, बदले, हो चुके।', 'Settings has NAS Map and NAS Commands pages (admin only) showing the state of the NAS, the commands you gave for it and the work done on it. The NAS chat writes this into a Google sheet “NAS STATUS” (tabs Map, Commands, Log); the app only reads it and never changes it. If the sheet is not connected the page says so. As with the command list: in progress first, then standing, changed, completed.'],
+  ruleNasTitle: ['NAS का नक्शा और NAS आदेश', 'NAS Map and NAS Commands'],
+  ruleBackup: ['सेटिंग में “बैकअप और टाइम-मशीन” (सिर्फ़ एडमिन)। ऐप हर दिन की एक कॉपी रखती है, हमेशा आख़िरी 30 दिन (पुरानी अपने-आप Drive के कूड़े में); दफ़्तर के कंप्यूटर पर चाहें तो वही कॉपी NAS या D: के फ़ोल्डर में भी उतरती है। तारीख़ चुनकर ऐप का उस दिन का रूप सिर्फ़ देखा जा सकता है (कुछ बदला नहीं जा सकता)। “ऐप को इस तारीख़ पर करो” के लिए RESTORE टाइप करना पड़ता है: पहले उसी पल की पूरी हालत “आगे की कॉपी” में रखी जाती है, फिर Google का डेटा उस तारीख़ जैसा होता है और सारे कंप्यूटर उसी पर आते हैं। जो एंट्री किसी कंप्यूटर से भेजी नहीं गई थी वह अलग सूची में रहती है। नंबर दोबारा इस्तेमाल नहीं होते। आगे की कॉपी या किसी दिन की कॉपी से पेमेंट, ख़र्च, ट्रांसफ़र, क्लाइंट, जॉब रजिस्टर और ऑर्डर की एक-एक एंट्री भी वापस लाई जा सकती है; रेडी, डिलीवरी और बिल के लिए सिर्फ़ पूरी ऐप को तारीख़ पर करना चलता है।', 'Settings has Backup and Time Machine (admin only). The app keeps one copy a day, always the last 30 days (older ones go to the Drive trash automatically); on the office computer the same copy can also be saved to a NAS or D: folder. You can pick a date and only view the app as it was (nothing can be changed). Setting the app to a date needs typing RESTORE: first the full state at that moment is kept as a later copy, then the Google data becomes that date and all computers follow. Entries not yet sent from a computer stay in a separate list. Numbers are never reused. Single payments, expenses, transfers, clients, job register rows and orders can also be brought back from a later copy or a daily copy; for ready, delivery and bills only setting the whole app to a date works.'],
+  ruleBackupTitle: ['बैकअप और टाइम-मशीन', 'Backup and Time Machine'],
+  ruleSystemMap: ['"सिस्टम का नक्शा" पन्ना दिखाता है कि आपका, भावना का और अंजलि का कंप्यूटर कैसे काम करता है: हर कंप्यूटर में ऐप की लोकल कॉपी और भेजने की कतार, पीछे से Google से अपने-आप सिंक, और फ़ाइलें NAS में। पन्ने पर नक्शे की आख़िरी अपडेट की तारीख़ लिखी रहती है; सिस्टम में कोई भी बदलाव होने पर नक्शा उसी बदलाव में अपडेट किया जाता है। पन्ना उन्हें दिखता है जिन्हें "डेटा लोकेशन" पन्ना दिखता है।', 'The System Map page shows how your, Bhavna’s and Anjali’s computers work: each computer keeps a local copy of the app data and a send queue, syncs with Google automatically in the background, and files live on the NAS. The page shows the date the map was last updated; whenever the system changes, the map is updated in the same change. The page is visible to the same people who see the Locations page.'],
   locExcel: ['Excel एक्सपोर्ट', 'Excel Export'],
   locExcelNote: ['ऐप में हर सेव के बाद लाइव शीट अपने-आप अपडेट होती है। ऐप ख़राब हो जाए तब भी डेटा यहाँ सुरक्षित है।', 'The live sheet updates automatically after every save. Your data stays safe here even if the app fails.'],
   exportDownload: ['Excel डाउनलोड (सारी शीट)', 'Download Excel (all sheets)'],
@@ -1435,10 +1529,10 @@ window.printCareWords = {
   resetDisableDo: ['हमेशा के लिए हटाओ', 'Remove Permanently'],
   resetDisabledDone: ['रीसेट बटन हटा दिया गया।', 'The reset button has been removed.'],
   ruleDriveTitle: ['ड्राइव में एक फ़ोल्डर — पक्का नियम', 'One Drive Folder — Fixed Rule'],
-  ruleDrive: ['ऐप से जुड़ी सारी फाइलें, नई भी, Google Drive में एक ही फ़ोल्डर PRINT CARE SYSTEM / APP में रहती हैं। उसकी जगह फ़ाइलों की जगह पन्ने पर दिखती है। यह पक्का नियम है और आगे बदलता नहीं। क्लाइंट की फाइलें NAS पर रहती हैं।', 'All app-related files, including new ones, live in one Google Drive folder, PRINT CARE SYSTEM / APP. Its location appears on the Locations page. This is a fixed rule and does not change. Client files stay on the NAS.'],
+  ruleDrive: ['ऐप से जुड़ी सारी फाइलें, नई भी, Google Drive में एक ही फ़ोल्डर PRINT CARE SYSTEM / APP में रहती हैं। उसकी जगह डेटा लोकेशन पन्ने पर दिखती है। यह पक्का नियम है और आगे बदलता नहीं। क्लाइंट की फाइलें NAS पर रहती हैं।', 'All app-related files, including new ones, live in one Google Drive folder, PRINT CARE SYSTEM / APP. Its location appears on the Locations page. This is a fixed rule and does not change. Client files stay on the NAS.'],
   ruleExportTitle: ['Excel एक्सपोर्ट और लाइव शीट', 'Excel Export and Live Sheet'],
   ruleExport: ['हर सेव के बाद लाइव Excel (Google Sheet) अपने-आप अपडेट होती है और रोज़ की Excel कॉपी बैकअप फ़ोल्डर में जाती है। एडमिन और बिलिंग या लेजर वाले यूज़र सारी शीट वाली Excel डाउनलोड कर सकते हैं: जॉब रजिस्टर, ऑर्डर बुकिंग, बिलिंग, रेडी स्टॉक, डिलीवरी, लेजर, तारा के पन्ने, पेमेंट, ख़र्च और होल्डर।', 'After every save the live Excel (Google Sheet) updates automatically and a daily Excel copy goes to the backup folder. Admins and users with Billing or Ledger access can download the full Excel: Job Register, Order Booking, Billing, Ready Stock, Delivery, Ledger, Tara Pages, Payments, Expenses and Holders.'],
-  ruleLocationsTitle: ['फ़ाइलों की जगह', 'Locations'],
+  ruleLocationsTitle: ['डेटा लोकेशन', 'Locations'],
   ruleLocations: ['यह पन्ना Drive फ़ोल्डर, बैकअप, लाइव Excel और NAS का पता दिखाता है। डेस्कटॉप ऐप में NAS का फ़ोल्डर Explorer में खुलता है और ऐप के अंदर फ़ोल्डर देखे जा सकते हैं। यहाँ सिर्फ़ देखना और खोलना है। जिनके पास सिर्फ़ जॉब रजिस्टर है उन्हें इस पन्ने पर सिर्फ़ NAS वाला हिस्सा दिखता है। आइटम का फ़ोल्डर बनाते समय ऐप पहले देखती है कि उसी आईडी (जैसे Client - 1.) का फ़ोल्डर पहले से है या नहीं; एक हो तो नया नहीं बनाती, उसी का नाम आइटम के नाम से मिला देती है; एक से ज़्यादा हों तो रुककर बताती है।', 'This page shows the Drive folder, backups, live Excel and NAS path. In the desktop app the NAS folder opens in Explorer and folders can be browsed inside the app. It is view and open only. Users with only Job Register see just the NAS part of this page. When creating an item folder the app first checks whether a folder with the same ID (such as Client - 1.) already exists; if exactly one does, it does not create a new one but renames that one to match the item name; if several exist it stops and tells you.'],
   ruleCancelTitle: ['ऑर्डर कैंसिल', 'Cancelling Orders'],
   ruleCancel: ['ऑर्डर कैंसिल करने के लिए कारण लिखना ज़रूरी है। कैंसिल ऑर्डर का OB नंबर किसी दूसरे ऑर्डर को नहीं मिलता। वह रद्द दिखता है और रकम, पेंडिंग, रेडी, बिल और डिलीवरी में नहीं गिना जाता। जिसका माल रेडी, बिल में या डिलीवर्ड हो चुका है उसे कैंसिल नहीं कर सकते।', 'Cancelling an order requires a reason. A cancelled order’s OB number is never given to another order. It shows as cancelled and is not counted in amounts, pending work, ready stock, bills or deliveries. An order with ready, billed or delivered stock cannot be cancelled.'],
@@ -1543,14 +1637,20 @@ window.printCareWords = {
   ruleExpensesTitle: ['ख़र्च, ट्रांसफ़र और होल्डर', 'Expenses, Transfers and Holders'],
   ruleExpenses: ['जिसके पास पैसा है वही होल्डर ख़र्च दर्ज करता है: रकम, किसे दिया, श्रेणी और तारीख। होल्डर का बैलेंस = आई पेमेंट − ख़र्च − आगे दी + मिली, और माइनस भी दिख सकता है। ट्रांसफ़र एक होल्डर से दूसरे को पैसा देता है और दोनों का बैलेंस बदलता है। ख़र्च और ट्रांसफ़र हटते नहीं, कारण के साथ रद्द होते हैं और उनके नंबर दोबारा नहीं मिलते। श्रेणियाँ एडमिन बदल सकता है। वेतन अलग रहता है।', 'The holder who has the money records expenses: amount, paid to, category and date. A holder’s balance = payments received − expenses − sent + received in, and it can show negative. A transfer moves money from one holder to another and changes both balances. Expenses and transfers are never deleted; they are cancelled with a reason and their numbers are never reused. Admins can change the categories. Salaries stay separate.'],
   ruleSpeedTitle: ['ऐप की रफ़्तार', 'App speed'],
-  ruleSpeed: ['Chrome (ब्राउज़र या फ़ोन): पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। लॉगिन के बाद ऐप पीछे से पूरा डेटा एक बार उतार लेती है और हर आधे मिनट में देखती है कि कुछ बदला या नहीं, बदला हो तो अपने-आप ताज़ा हो जाता है। डेटा की याद हर यूज़र की अलग रहती है और लॉगआउट या दोबारा लॉगिन पर नहीं मिटती, इसलिए लॉगिन के तुरंत बाद पन्ने कॉपी से खुलते हैं; सेव के बाद बाकी पन्नों की याद मिटती नहीं, पुरानी दिखकर पीछे से ताज़ा हो जाती है। नीचे बाएँ पट्टी में डेटा की हालत दिखती है (उतर रहा है, सेव हो रहा है, ताज़ा, या नेट नहीं)। Chrome में नेट न हो तो नया सेव नहीं होता और साफ़ संदेश आता है। Chrome में नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है। डेस्कटॉप सॉफ़्टवेयर (ऑफ़लाइन-पहले): पूरा डेटा इसी कंप्यूटर के फ़ोल्डर में रहता है और हर पन्ना, हर सेव और बिल बनाना भी वहीं की कॉपी से होता है, इसलिए नेट कटने पर भी काम चलता रहता है; ऊपर की याद, साथ वाला सेव और आधे मिनट की जाँच डेस्कटॉप में नहीं चलतीं। हर सेव पहले कॉपी में लगता है और भेजने की कतार में जाता है; नेट होने पर ऐप पीछे से अपने-आप Google को भेजती है और Google का ताज़ा डेटा उतारती है। पहली बार (या कॉपी ख़ाली हो तो) पूरी स्क्रीन पर "डेटा उतर रहा है" दिखती है और उसके लिए नेट चाहिए; पूरा होते ही ऐप अपने-आप खुल जाती है। नीचे बाएँ पट्टी में दिखता है: डेटा उतर रहा है, ताज़ा, "N भेजने बाकी" या "नेट नहीं — काम चलता रहेगा"। जो बदलाव Google नहीं मानता (जैसे किसी और ने उसी बीच वही चीज़ बदल दी) वह अटक जाता है: पट्टी में "N अटके हैं" दिखता है, छूने पर अटके हुए पन्ने में हर एक का सार और कारण दिखता है, और "फिर कोशिश" या "छोड़ दो" चुनना होता है; छोड़ने से पहले पूछा जाता है, और छोड़ा हुआ बदलाव Google पर नहीं जाता तथा आपकी कॉपी से हट जाता है। दूसरों के बदलाव कॉपी में आते ही स्क्रीन अपने-आप ताज़ा होती है, पर लिखते समय या खिड़की खुली हो तो नहीं बदलती। नंबर कंप्यूटर के पहले से रखे हिस्से से मिलते हैं। यूज़र, पन्नों की अनुमति, पासवर्ड और इनवाइट के काम सिर्फ़ नेट होने पर सीधे Google से होते हैं। डेटा कंप्यूटर के "Print Care Data" फ़ोल्डर में रहता है, उसे हटाना नहीं; फ़ाइलों की जगह पन्ने के "आपका डेटा" कार्ड में फ़ोल्डर का पता, खोलने का बटन, आख़िरी ताज़ा, "अभी ताज़ा करो" और भेजने बाकी / अटके की गिनती है।', 'Chrome (browser or phone): pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. After sign-in the app downloads all your data once in the background and checks every half minute whether anything changed, refreshing by itself. The saved copy is kept separately for each user and is not erased on sign-out or sign-in, so right after sign-in pages open from the copy; after a save the other pages are not erased but shown from the copy and refreshed behind the scenes. A strip at the bottom left shows the data state (downloading, saving, fresh, or no internet). In Chrome, with no internet new saves are refused with a clear message. In Chrome numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call. Desktop app (offline first): all data lives in a folder on this computer, and every page, every save and even making a bill work from that copy, so work continues when the internet drops; the saved-page memory above, the combined save and the half-minute check do not run in the desktop app. Every save first goes into the copy and into a send queue; when the internet is there the app sends the queue to Google by itself in the background and downloads Google\'s fresh data. On the first run (or if the copy is empty) a full screen says Downloading Your Data and needs internet; the app opens by itself when it finishes. The strip at the bottom left shows: downloading data, fresh, N waiting to send, or no internet: work continues. A change Google refuses (for example someone else changed the same thing in the meantime) becomes stuck: the strip shows N stuck, touching it opens the Stuck Changes page with each one\'s summary and reason, and you choose Try Again or Discard; you are asked before discarding, and a discarded change does not go to Google and is removed from your copy. When other people\'s changes reach the copy the screen refreshes by itself, but not while you are typing or a window is open. Numbers come from blocks the computer reserved beforehand. User and page-permission changes, passwords and invites work only with internet, straight with Google. The data stays in the Print Care Data folder; never delete it. The Your Data card on the Files Locations page shows the folder address, an open button, last refresh, Refresh Now and the counts of waiting and stuck changes.'],
+  ruleSpeed: ['Chrome (ब्राउज़र या फ़ोन): पन्ने पिछली बार की याद से तुरंत खुलते हैं और पीछे से Google का ताज़ा डेटा आकर अपने-आप बदल देता है, पर आप कुछ लिख रहे हों या खिड़की खुली हो तो स्क्रीन नहीं बदलती। कोई भी सेव, रद्द या बदलाव होते ही याद मिट जाती है, इसलिए सेव के बाद हमेशा ताज़ा डेटा दिखता है। सेव और उसके बाद का ताज़ा डेटा एक ही कॉल में जाते हैं, इसलिए सेव तेज़ होता है। आइटम, ऑर्डर या रेडी एंट्री खोलने के बाद किसी और ने वही बदल दी हो तो आपका बदलाव रुक जाता है और "पन्ना ताज़ा करके दोबारा बदलें" का संदेश आता है, किसी का बदलाव चुपचाप ऊपर से नहीं चढ़ता। लॉगिन के बाद ऐप पीछे से पूरा डेटा एक बार उतार लेती है और हर आधे मिनट में देखती है कि कुछ बदला या नहीं, बदला हो तो अपने-आप ताज़ा हो जाता है। डेटा की याद हर यूज़र की अलग रहती है और लॉगआउट या दोबारा लॉगिन पर नहीं मिटती, इसलिए लॉगिन के तुरंत बाद पन्ने कॉपी से खुलते हैं; सेव के बाद बाकी पन्नों की याद मिटती नहीं, पुरानी दिखकर पीछे से ताज़ा हो जाती है। नीचे बाएँ पट्टी में डेटा की हालत दिखती है (उतर रहा है, सेव हो रहा है, ताज़ा, या नेट नहीं)। Chrome में नेट न हो तो नया सेव नहीं होता और साफ़ संदेश आता है। Chrome में नंबर सिर्फ़ सर्वर देता है। एडमिन Ctrl+Alt+P से हर कॉल की रफ़्तार देख सकता है। डेस्कटॉप सॉफ़्टवेयर (ऑफ़लाइन-पहले): पूरा डेटा इसी कंप्यूटर के फ़ोल्डर में रहता है और हर पन्ना, हर सेव और बिल बनाना भी वहीं की कॉपी से होता है, इसलिए नेट कटने पर भी काम चलता रहता है; ऊपर की याद, साथ वाला सेव और आधे मिनट की जाँच डेस्कटॉप में नहीं चलतीं। हर सेव पहले कॉपी में लगता है और भेजने की कतार में जाता है; नेट होने पर ऐप पीछे से अपने-आप Google को भेजती है और Google का ताज़ा डेटा उतारती है। पहली बार (या कॉपी ख़ाली हो तो) पूरी स्क्रीन पर "डेटा उतर रहा है" दिखती है और उसके लिए नेट चाहिए; पूरा होते ही ऐप अपने-आप खुल जाती है। नीचे बाएँ पट्टी में दिखता है: डेटा उतर रहा है, ताज़ा, "N भेजने बाकी" या "नेट नहीं — काम चलता रहेगा"। जो बदलाव Google नहीं मानता (जैसे किसी और ने उसी बीच वही चीज़ बदल दी) वह अटक जाता है: पट्टी में "N अटके हैं" दिखता है, छूने पर अटके हुए पन्ने में हर एक का सार और कारण दिखता है, और "फिर कोशिश" या "छोड़ दो" चुनना होता है; छोड़ने से पहले पूछा जाता है, और छोड़ा हुआ बदलाव Google पर नहीं जाता तथा आपकी कॉपी से हट जाता है। दूसरों के बदलाव कॉपी में आते ही स्क्रीन अपने-आप ताज़ा होती है, पर लिखते समय या खिड़की खुली हो तो नहीं बदलती। नंबर कंप्यूटर के पहले से रखे हिस्से से मिलते हैं। यूज़र, पन्नों की अनुमति, पासवर्ड और इनवाइट के काम सिर्फ़ नेट होने पर सीधे Google से होते हैं। डेटा कंप्यूटर के "Print Care Data" फ़ोल्डर में रहता है, उसे हटाना नहीं; डेटा लोकेशन पन्ने के "आपका डेटा" कार्ड में फ़ोल्डर का पता, खोलने का बटन, आख़िरी ताज़ा, "अभी ताज़ा करो" और भेजने बाकी / अटके की गिनती है।', 'Chrome (browser or phone): pages open at once from the last saved copy, then fresh data from Google replaces it by itself, but the screen does not change while you are typing or a window is open. Any save, cancel or change clears the copy, so after a save you always see fresh data. A save and the fresh data after it travel in one call, so saving is faster. If someone else changed the same item, order or ready entry after you opened it, your change is refused with a message to refresh and try again; no change is overwritten silently. After sign-in the app downloads all your data once in the background and checks every half minute whether anything changed, refreshing by itself. The saved copy is kept separately for each user and is not erased on sign-out or sign-in, so right after sign-in pages open from the copy; after a save the other pages are not erased but shown from the copy and refreshed behind the scenes. A strip at the bottom left shows the data state (downloading, saving, fresh, or no internet). In Chrome, with no internet new saves are refused with a clear message. In Chrome numbers come only from the server. Admin can press Ctrl+Alt+P to see the speed of every call. Desktop app (offline first): all data lives in a folder on this computer, and every page, every save and even making a bill work from that copy, so work continues when the internet drops; the saved-page memory above, the combined save and the half-minute check do not run in the desktop app. Every save first goes into the copy and into a send queue; when the internet is there the app sends the queue to Google by itself in the background and downloads Google\'s fresh data. On the first run (or if the copy is empty) a full screen says Downloading Your Data and needs internet; the app opens by itself when it finishes. The strip at the bottom left shows: downloading data, fresh, N waiting to send, or no internet: work continues. A change Google refuses (for example someone else changed the same thing in the meantime) becomes stuck: the strip shows N stuck, touching it opens the Stuck Changes page with each one\'s summary and reason, and you choose Try Again or Discard; you are asked before discarding, and a discarded change does not go to Google and is removed from your copy. When other people\'s changes reach the copy the screen refreshes by itself, but not while you are typing or a window is open. Numbers come from blocks the computer reserved beforehand. User and page-permission changes, passwords and invites work only with internet, straight with Google. The data stays in the Print Care Data folder; never delete it. The Your Data card on the Files Locations page shows the folder address, an open button, last refresh, Refresh Now and the counts of waiting and stuck changes.'],
   ruleResetTitle: ['ऐप रीसेट', 'App Reset'],
   ruleReset: ['सेटिंग्स में एडमिन डेमो के बाद ऐप रीसेट करके सारा काम का डेटा, पेमेंट, ख़र्च, ट्रांसफ़र और होल्डर समेत, हटा सकता है और नंबर फिर 1 से शुरू होते हैं। इसके लिए RESET टाइप करना पड़ता है और हटाने से पहले Excel कॉपी बैकअप में रखी जाती है। यूज़र, अनुमतियाँ और फ़ाइल-लेबल बने रहते हैं। ऐप के बनाए ख़ाली NAS फ़ोल्डर हटते हैं, फाइलों वाले बचे रहते हैं। हटाने का बटन हमेशा के लिए हटाया जा सकता है, और हटाने के बाद रीसेट बटन ऐप में नहीं रहता।', 'In Settings an admin can reset the app after a demo to remove all work data, including payments, expenses, transfers and holders, and restart numbering at 1. This needs typing RESET, and an Excel copy is saved to the backup folder first. Users, permissions and file labels are kept. Empty NAS folders created by the app are removed; folders with files remain. The button can be removed permanently, after which reset no longer exists in the app.'],
 };
 
 window.printCareCommands = [
+  ['2-Dec-2026', 'doing', 'सेटिंग में “डेटा लोकेशन” (पहले: फ़ाइलों की जगह), और NAS का नक्शा + NAS आदेश-सूची के अलग टैब; NAS वाली चैट की जानकारी एक शीट से ऐप में दिखे; NAS चैट के लिए प्रॉम्प्ट मैं बनाऊँ, कमांड मैं ख़ुद नहीं दूँगा।', 'In Settings: “Data Location” (formerly Files Locations), plus separate NAS Map and NAS Commands tabs; the NAS chat’s information shows in the app from a sheet; I write the prompt for the NAS chat, I do not give it commands myself.'],
+  ['2-Dec-2026', 'doing', 'हर PC पर सीधा लोकल नेटवर्क कनेक्शन: भावना / अंजलि / मेरा PC एक-दूसरे को एंट्री सेकंडों में सीधे भेजें, Google पीछे से मास्टर; टूटे तो अपने-आप Google वाला रास्ता।', 'Direct local-network link between PCs: Bhavna, Anjali and my PC send entries to each other within seconds, Google stays the master in the background; if it breaks, fall back to Google automatically.'],
+  ['2-Dec-2026', 'doing', 'बैकअप (सेटिंग में “बैकअप और टाइम-मशीन”, लोकल पर बन चुका, लाइव बाकी): रोज़ की कॉपी, हमेशा आख़िरी 30 दिन (अपने-आप सफ़ाई), Drive + NAS पर; ऐप को किसी तारीख़ पर देखना (सिर्फ़-देखना) और एडमिन उसे उसी तारीख़ पर कर सके (आगे का डेटा अलग कॉपी में, एंट्री-दर-एंट्री वापस)।', 'Backups: a daily copy, always the last 30 days (auto cleanup), on Drive + NAS; view the app on a past date (read-only) and let the admin set the app to that date (later data kept in a separate copy, restorable entry by entry).'],
+  ['2-Dec-2026', 'doing', 'बिल की लाइन पर “डिलीवर्ड” बटन (बिना बिल भी माल जा सके) और अलग “डिलीवर्ड” टैब; रेडी स्टॉक बुक से ज़्यादा नहीं, ज़्यादा पर नोट।', 'A “Delivered” button on a bill line (goods can go without a bill too) and a separate Delivered tab; Ready Stock never above the booked quantity, a note when more.'],
+  ['2-Dec-2026', 'doing', 'अकाउंट्स (और ऐसे पन्नों) में ऊपर का हिस्सा फिक्स, नीचे की चीज़ें स्क्रॉल।', 'On Accounts (and similar pages) the top part stays fixed, the rest scrolls.'],
+  ['2-Dec-2026', 'doing', 'आदेशों की सूची सेटिंग की टैब-पट्टी में अलग “आदेश-सूची” टैब; क्रम: चल रहे, हमेशा के नियम, बदले, हो चुके।', 'The command list gets its own Command List tab in the Settings tab strip; order: in progress, standing, changed, completed.'],
   ['2-Dec-2026', 'doing', 'रेडी स्टॉक से लेजर तक का नया क्रम: रेडी में बना माल (कम / ज़्यादा, एक्स्ट्रा का नोट, कंप्लीट पर लाइन नीचे, नया ऊपर) → डिलीवरी में टिक + मात्रा → बिल → बिल डन → लेजर।', 'New order-to-ledger flow: Ready Stock takes the made count (less / more, extra noted, line moves down on complete, newest on top) → Delivery with tick + quantity → Bill → Bill Done → Ledger.'],
-  ['2-Dec-2026', 'doing', 'नया मेन्यू: ऐप डिटेल / सेटिंग में (ऐप के नियम, सिस्टम का नक्शा, फ़ाइलों की जगह); अकाउंट्स टैब में लेजर + पेमेंट + ख़र्च-होल्डर; तारा की फाइलें और बिलिंग बाहर।', 'New menu: App Details / Settings hold (App Rules, System Map, Files Locations); an Accounts tab holds Ledger + Payments + Expenses-Holders; Tara Files and Billing stay outside.'],
+  ['2-Dec-2026', 'doing', 'नया मेन्यू: ऐप डिटेल / सेटिंग में (ऐप के नियम, सिस्टम का नक्शा, डेटा लोकेशन); अकाउंट्स टैब में लेजर + पेमेंट + ख़र्च-होल्डर; तारा की फाइलें और बिलिंग बाहर।', 'New menu: App Details / Settings hold (App Rules, System Map, Files Locations); an Accounts tab holds Ledger + Payments + Expenses-Holders; Tara Files and Billing stay outside.'],
   ['2-Dec-2026', 'doing', 'सब नियम एक जगह (ऐप के नियम) और आपके आदेशों की छोटी सूची; अभी लाइव नहीं।', 'All rules in one place (App Rules) plus a short list of your commands; not live yet.'],
   ['2-Dec-2026', 'doing', 'सिस्टम का नक्शा ऐप में रखो और हमेशा अपडेट रखो।', 'Keep the System Map inside the app and always up to date.'],
   ['2-Dec-2026', 'done', 'लाइव Excel शीट भावना के डेटा से पीछे थी: ठीक करो।', 'The live Excel sheet lagged behind Bhavna’s data: fix it.'],
@@ -1610,7 +1710,7 @@ window.printCareCommands = [
     page: 'home', bookingClient: '', registerClient: '', readyData: null, billDraft: null, billNo: '', permissionUser: '',
     adminOverview: null, adminOverviewError: '',
     tabs: [], taraItems: null, taraLog: [], taraManager: false, taraToday: '', taraError: '', taraClient: '', taraSearch: '', fileLabels: null, labelDraft: [], fileLists: new Map(), openFiles: new Set(),
-    deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
+    asOf: storage.get('pc_asof') || '', bk: { days: null, laters: null, loading: false, error: '', entry: null }, cmdFilter: 'all', nasCmdFilter: 'all', nasStatus: null, nasLoading: false, nasError: '', deliveryFilter: 'all', deliveryClient: '', deliverySearch: '', deliveryExpanded: null,
     menuOpen: false,
     locations: null, locationsError: '', locationsLoading: false, exporting: false, nasRel: 'PRINT CARE APP', nasDirs: new Map(),
     showCancelled: true, reset: null, resetError: '', nasSeen: new Set(), madeSent: new Set(), goneAsked: new Set(),
@@ -1625,11 +1725,11 @@ window.printCareCommands = [
   let selectedLogo = logoOptions.includes(savedLogo) ? savedLogo : logoOptions[0];
   const logoPath = logo => imagePath('print-care-' + logo + (logo === 'official' ? '.png' : '.svg'));
   const sections = ['jobRegister', 'orderBooking', 'readyStock', 'billing', 'ledger', 'payments', 'expenses'];
-  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles', 'locations', 'systemMap', 'settings', 'appRules'];
+  const pages = ['home', 'jobRegister', 'orderBooking', 'readyStock', 'billing', 'deliveries', 'ledger', 'payments', 'expenses', 'taraFiles', 'locations', 'systemMap', 'settings', 'appRules', 'commands', 'nasMap', 'nasCommands', 'backup'];
   const sectionImages = { jobRegister: 'job-register', orderBooking: 'order-booking', billing: 'billing', ledger: 'ledger', accounts: 'ledger' };
   const ruleKeys = ['ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders',
     'ruleBooking', 'ruleBack', 'ruleStaffPages', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleTaraFiles',
-    'rulePayments', 'ruleExpenses', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
+    'rulePayments', 'ruleExpenses', 'ruleDrive', 'ruleExport', 'ruleLocations', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleNavigation', 'ruleUsers', 'ruleMaintenance'];
   const pageIcons = {
     home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
     jobRegister: '<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6m-6 4h6m-6 3h4"/>',
@@ -1643,6 +1743,10 @@ window.printCareCommands = [
     expenses: '<path d="M12 3v11m0 0-4-4m4 4 4-4M5 19h14M7 16v3m10-3v3"/>',
     locations: '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
     accounts: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    backup: '<path d="M12 8v5l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3 9"/><path d="M3 4v5h5"/>',
+    nasMap: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+    nasCommands: '<path d="M5 6h14M5 12h14M5 18h9"/><path d="m17 16 2 2 3-4"/>',
+    commands: '<path d="M5 6h14M5 12h14M5 18h9"/><path d="m17 16 2 2 3-4"/>',
     systemMap: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4m0 0-6 5.5m6-5.5 6 5.5"/>',
     settings: '<path d="m10 3-.8 2.5-2 .9-2.4-.8-2 3.5 1.6 1.8v2.2L2.8 15l2 3.5 2.4-.8 2 .9L10 21h4l.8-2.4 2-.9 2.4.8 2-3.5-1.6-1.9v-2.2l1.6-1.8-2-3.5-2.4.8-2-.9L14 3z"/><circle cx="12" cy="12" r="3"/>',
     appRules: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 9 1.5 1.5L11 8m2 2h4m-10 5 1.5 1.5L11 14m2 2h4"/>',
@@ -1651,7 +1755,15 @@ window.printCareCommands = [
     signout: '<path d="M10 17l5-5-5-5m5 5H3M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   };
-  const api = (name, ...args) => window.api(name, ...args);
+  const viewReads = ['apiLedger', 'apiReadyList', 'apiTaraPanel', 'apiTaraFiles', 'apiMoney', 'apiFileLabels', 'apiItemFiles'];
+  const viewFree = /^(apiBackup|apiNasStatus$|apiMyTabs$|apiResume$|apiStatus$|apiLogout$|apiAdminOverview$|apiLocations$|apiResetPlan$|apiOrderIdOptions$|apiBillPreview$|apiInviteInfo$)/;
+  const api = (name, ...args) => {
+    if (state.asOf) {
+      if (viewReads.includes(name)) return window.api('apiBackupView', args[0], state.asOf, name, args.slice(1));
+      if (!viewFree.test(name)) return Promise.reject(new Error(t('viewOnly')));
+    }
+    return window.api(name, ...args);
+  };
   const t = (key, values = {}) => words[key][state.lang === 'en' ? 1 : 0].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
   const h = value => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
   const w = (key, values) => h(t(key, values));
@@ -1675,7 +1787,7 @@ window.printCareCommands = [
   const canUsers = () => isAdmin() || hasPage('users');
   const stuckPages = () => engineOn() && (engStuck().length || state.page === 'syncIssues') ? ['syncIssues'] : [];
   const visiblePages = () => [...(isAdmin() ? pages : [...(navTabs().length >= 2 ? ['home'] : []), ...navTabs(), ...(locationsAccess() ? ['locations', 'systemMap'] : []), 'settings', 'appRules']), ...stuckPages()];
-  const navGroups = { accounts: ['ledger', 'payments', 'expenses'], settings: ['settings', 'appRules', 'systemMap', 'locations'] };
+  const navGroups = { accounts: ['ledger', 'payments', 'expenses'], settings: ['settings', 'appRules', 'commands', 'systemMap', 'nasMap', 'nasCommands', 'locations', 'backup'] };
   const groupOf = page => Object.keys(navGroups).find(name => navGroups[name].includes(page)) || '';
   const groupPages = name => navGroups[name].filter(page => visiblePages().includes(page));
   const groupLast = {};
@@ -2516,6 +2628,10 @@ window.printCareCommands = [
     if (state.page === 'syncIssues' && engineOn()) return stuckScreen();
     if (state.page === 'taraFiles') return taraScreen();
     if (state.page === 'locations' && locationsAccess()) return locationsScreen();
+    if (state.page === 'commands' && isAdmin()) return commandsScreen();
+    if (state.page === 'backup' && isAdmin()) return backupScreen();
+    if (state.page === 'nasMap' && isAdmin()) return nasMapScreen();
+    if (state.page === 'nasCommands' && isAdmin()) return nasCommandsScreen();
     if (state.page === 'systemMap' && locationsAccess()) return systemMapScreen();
     if (state.page === 'payments' && hasPage('payments')) return paymentsScreen();
     if (state.page === 'expenses' && hasPage('expenses')) return expensesScreen();
@@ -2674,7 +2790,7 @@ window.printCareCommands = [
     ['rgBilling', ['ruleReady', 'ruleBilling', 'ruleDelivery', 'ruleLedger']],
     ['rgMoney', ['rulePayments', 'ruleExpenses']],
     ['rgFiles', ['ruleFiles', 'ruleTaraFiles', 'ruleDrive', 'ruleExport', 'ruleLocations']],
-    ['rgSystem', ['ruleSpeed', 'ruleSystemMap', 'ruleCommands']],
+    ['rgSystem', ['ruleSpeed', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup']],
     ['rgReset', ['ruleReset']]
   ];
   const commandLog = window.printCareCommands || [];
@@ -2683,12 +2799,104 @@ window.printCareCommands = [
   function rulesScreen() {
     const known = new Set(ruleGroups.flatMap(group => group[1]));
     const groups = [...ruleGroups.map(group => [group[0], group[1].filter(key => ruleKeys.includes(key))]), ['rgOther', ruleKeys.filter(key => !known.has(key))]].filter(group => group[1].length);
-    const commands = commandLog.map(([date, status, hi, en]) => '<li class="cmd-' + h(status) + '"><span class="cmd-meta"><span class="tag">' + h(date) + '</span> <span class="tag cmd-tag">' + w(cmdLabel[status] || 'cmdDoing') + '</span></span> ' + h(state.lang === 'en' ? en : hi) + '</li>').join('');
     return '<main class="content section-page theme-settings">' + sectionHeading('appRules') +
       '<section class="panel module-panel"><p class="rules-note">' + w('ruleTitleCaseNote') + '</p>' + groups.map(([title, keys]) =>
         '<details class="rule-group" open><summary>' + w(title) + ' (' + keys.length + ')</summary><dl class="rules-list">' + keys.map(key =>
           '<div><dt>' + w(key + 'Title') + '</dt><dd>' + w(key) + '</dd></div>').join('') + '</dl></details>').join('') + '</section>' +
-      '<section class="panel module-panel stack"><h2>' + w('cmdTitle') + '</h2><p class="muted">' + w('cmdNote') + '</p><ol class="cmd-list">' + commands + '</ol></section></main>';
+      (isAdmin() ? '<section class="panel module-panel"><p>' + w('cmdMoved') + ' <button type="button" class="btn outline compact" data-action="navigate" data-page="commands">' + w('commands') + '</button></p></section>' : '') + '</main>';
+  }
+
+  function commandBoard(rows, filterNow, action) {
+    const kinds = ['doing', 'standing', 'changed', 'done'];
+    const filter = kinds.includes(filterNow) ? filterNow : 'all';
+    const chips = ['all', ...kinds].map(kind => '<button type="button" class="btn compact ' + (kind === filter ? 'primary' : 'outline') + '" data-action="' + action + '" data-filter="' + kind + '"' + (kind === filter ? ' aria-pressed="true"' : ' aria-pressed="false"') + '>' + w(kind === 'all' ? 'cmdAll' : cmdLabel[kind]) + ' (' + (kind === 'all' ? rows.length : rows.filter(row => row[1] === kind).length) + ')</button>').join(' ');
+    const lines = kinds.filter(kind => filter === 'all' || filter === kind).map(kind => {
+      const part = rows.filter(row => row[1] === kind);
+      return part.length ? '<h3 class="cmd-day">' + w(cmdLabel[kind]) + ' (' + part.length + ')</h3><ol class="cmd-list">' + part.map(([date, status, hi, en]) => '<li class="cmd-' + h(status) + '"><span class="cmd-meta"><span class="tag">' + h(date) + '</span></span> ' + h(state.lang === 'en' ? (en || hi) : (hi || en)) + '</li>').join('') + '</ol>' : '';
+    }).join('') || '<p class="muted">' + w('cmdNone') + '</p>';
+    return '<div class="row cmd-filters">' + chips + '</div>' + lines;
+  }
+
+  function commandsScreen() {
+    return '<main class="content section-page theme-commands">' + sectionHeading('commands') + '<section class="panel module-panel stack"><p class="muted">' + w('cmdNote') + '</p>' + commandBoard(commandLog, state.cmdFilter, 'cmd-filter') + '</section></main>';
+  }
+
+  async function loadNasStatus() {
+    state.nasLoading = true;
+    state.nasError = '';
+    try {
+      const result = await api('apiNasStatus', state.token);
+      if (result && result.ok) state.nasStatus = result;
+      else state.nasError = t('genericError');
+    } catch { state.nasError = t('genericError'); } finally { state.nasLoading = false; }
+    if (state.page === 'nasMap' || state.page === 'nasCommands') render();
+  }
+
+  const bkSrcLabel = source => /^Later-/.test(source) ? source.replace(/^Later-/, '').replace(/\.json\.gz$/, '') : source;
+
+  function asOfBanner() {
+    if (!state.asOf || !isAdmin()) return '';
+    return '<div class="asof-banner" role="status"><strong>' + w('asOfBanner', { when: bkSrcLabel(state.asOf) }) + '</strong><span><button type="button" class="btn compact outline" data-action="asof-exit">' + w('asOfExit') + '</button> <button type="button" class="btn compact primary" data-action="bk-restore" data-source="' + h(state.asOf) + '">' + w('asOfSet') + '</button></span></div>';
+  }
+
+  async function loadBackups() {
+    state.bk.loading = true;
+    state.bk.error = '';
+    try {
+      const [days, laters] = await Promise.all([api('apiBackupSnapList', state.token), api('apiBackupLaterList', state.token)]);
+      state.bk.days = Array.isArray(days) ? days : (days?.items || []);
+      state.bk.laters = Array.isArray(laters) ? laters : (laters?.items || []);
+    } catch (error) { state.bk.error = message(error); state.bk.days = []; state.bk.laters = []; } finally { state.bk.loading = false; }
+    if (state.page === 'backup') render();
+  }
+
+  function bkSize(size) { return Math.max(1, Math.round(Number(size || 0) / 1024)) + ' KB'; }
+
+  function bkEntryHtml() {
+    const entry = state.bk.entry;
+    if (!entry) return '';
+    const tabs = (entry.tabs || []).map(item => '<button type="button" class="btn compact ' + (item.tab === entry.tab ? 'primary' : 'outline') + '" data-action="bk-entry-tab" data-tab="' + h(item.tab) + '">' + h(item.label || item.tab) + '</button>').join(' ');
+    let body = '';
+    if (entry.loading) body = '<p class="muted">' + w('nasLoading') + '</p>';
+    else if (entry.plan) {
+      const rows = entry.plan.rows || [];
+      body = rows.length ? '<form data-form="bk-entry"><div class="scroll"><table><thead><tr><th></th><th>' + h(entry.plan.keyName || '') + '</th><th>' + w('bkStatus') + '</th><th>' + w('bkThen') + '</th><th></th></tr></thead><tbody>' + rows.map(row => '<tr><td><input type="checkbox" data-bk-key="' + h(row.key) + '"' + (row.blocked ? ' disabled' : '') + '></td><td>' + nameText(row.key) + '</td><td><span class="tag">' + w(row.status === 'changed' ? 'bkChanged' : 'bkMissing') + '</span></td><td><small>' +
+        h(Object.values(row.then || {}).filter(value => value !== '' && value != null).slice(0, 6).join(' · ')) + '</small></td><td>' + (row.blocked ? '<small class="muted">' + h(row.blocked) + '</small>' : '') + '</td></tr>').join('') + '</tbody></table></div>' +
+        (entry.plan.truncated ? '<p class="muted">' + w('bkTruncated') + '</p>' : '') + '<div><button type="button" class="btn primary compact" data-action="bk-entry-do">' + w('bkEntryDo') + '</button></div></form>' : '<p class="muted">' + w('bkEntryNone') + '</p>';
+    }
+    return '<section class="panel module-panel stack"><h2>' + w('bkEntryHeading') + ' · ' + h(bkSrcLabel(entry.source)) + '</h2><p class="muted">' + w('bkEntryNote') + '</p><div class="row cmd-filters">' + tabs + '</div>' + body + '</section>';
+  }
+
+  function backupScreen() {
+    const bk = state.bk;
+    const dayRows = (bk.days || []).map(item => '<tr><td><strong>' + h(item.date) + '</strong></td><td>' + h(bkSize(item.size)) + '</td><td class="bk-actions"><button type="button" class="btn compact outline" data-action="asof-enter" data-source="' + h(item.date) + '">' + w('bkView') + '</button> <button type="button" class="btn compact outline" data-action="bk-entry" data-source="' + h(item.date) + '">' + w('bkEntry') + '</button> <button type="button" class="btn compact primary" data-action="bk-restore" data-source="' + h(item.date) + '">' + w('bkSet') + '</button></td></tr>').join('');
+    const laterRows = (bk.laters || []).map(item => '<tr><td><strong>' + h(item.at || bkSrcLabel(item.name)) + '</strong></td><td>' + h(bkSize(item.size)) + '</td><td class="bk-actions"><button type="button" class="btn compact outline" data-action="asof-enter" data-source="' + h(item.name) + '">' + w('bkView') + '</button> <button type="button" class="btn compact outline" data-action="bk-entry" data-source="' + h(item.name) + '">' + w('bkEntry') + '</button> <button type="button" class="btn compact primary" data-action="bk-restore" data-source="' + h(item.name) + '">' + w('bkSetLater') + '</button></td></tr>').join('');
+    const note = bk.loading && !bk.days ? '<p class="muted">' + w('nasLoading') + '</p>' : bk.error ? '<p class="muted">' + h(bk.error) + '</p>' : '';
+    return '<main class="content section-page theme-backup">' + sectionHeading('backup') + '<section class="panel module-panel stack"><p class="muted">' + w('bkNote') + '</p>' + note +
+      '<div><button type="button" class="btn outline compact" data-action="bk-refresh">' + w('nasRefresh') + '</button></div>' +
+      '<h3 class="cmd-day">' + w('bkDays') + '</h3>' + (dayRows ? '<div class="scroll"><table><tbody>' + dayRows + '</tbody></table></div>' : (bk.days ? '<p class="muted">' + w('bkNoDays') + '</p>' : '')) +
+      '<h3 class="cmd-day">' + w('bkLater') + '</h3><p class="muted">' + w('bkLaterNote') + '</p>' + (laterRows ? '<div class="scroll"><table><tbody>' + laterRows + '</tbody></table></div>' : (bk.laters ? '<p class="muted">' + w('bkNoLater') + '</p>' : '')) +
+      '</section>' + bkEntryHtml() + '</main>';
+  }
+
+  function nasHead(page) {
+    const status = state.nasStatus;
+    const note = state.nasLoading && !status ? w('nasLoading') : state.nasError ? h(state.nasError) : !status ? '' : !status.connected ? w('nasNotConnected') : status.missing && status.missing.length ? w('nasMissing', { n: status.missing.join(', ') }) : w('nasConnected');
+    return '<p class="muted">' + note + '</p><div><button type="button" class="btn outline compact" data-action="nas-refresh">' + w('nasRefresh') + '</button></div>';
+  }
+
+  function nasMapScreen() {
+    const status = state.nasStatus;
+    const cards = status && status.map.length ? '<div class="nas-cards">' + status.map.map(item => '<div class="nas-card nas-' + h(item.state) + '"><strong>' + nameText(item.name) + '</strong><span class="tag">' + w('nasState-' + item.state) + '</span>' +
+      (item.kind ? '<small class="muted">' + h(item.kind) + '</small>' : '') + (item.note ? '<p>' + h(item.note) + '</p>' : '') + (item.updated ? '<small class="muted">' + h(item.updated) + '</small>' : '') + '</div>').join('') + '</div>' : (status && status.connected ? '<p class="muted">' + w('nasMapEmpty') + '</p>' : '');
+    const log = status && status.log.length ? '<h3 class="cmd-day">' + w('nasLogHeading') + '</h3><ol class="cmd-list">' + status.log.slice(0, 40).map(item => '<li class="cmd-' + (item.result === 'fail' ? 'changed' : item.result === 'skipped' ? 'standing' : 'done') + '"><span class="cmd-meta"><span class="tag">' + h(item.when) + '</span><span class="tag cmd-tag">' + w('nasResult-' + item.result) + '</span></span> ' + h(item.what) + '</li>').join('') + '</ol>' : '';
+    return '<main class="content section-page theme-nasMap">' + sectionHeading('nasMap') + '<section class="panel module-panel stack"><p class="muted">' + w('nasMapNote') + '</p>' + nasHead('nasMap') + cards + log + '</section></main>';
+  }
+
+  function nasCommandsScreen() {
+    const status = state.nasStatus;
+    const rows = status ? status.commands.map(item => [item.date, item.status, item.hi, item.en]) : [];
+    return '<main class="content section-page theme-nasMap">' + sectionHeading('nasCommands') + '<section class="panel module-panel stack"><p class="muted">' + w('nasCommandsNote') + '</p>' + nasHead('nasCommands') + (status && status.connected ? commandBoard(rows, state.nasCmdFilter, 'nas-cmd-filter') : '') + '</section></main>';
   }
 
   function deliveriesScreen() {
@@ -3225,7 +3433,7 @@ window.printCareCommands = [
       '</aside><div class="workspace"><header class="topbar row spread"><div class="identity"><span class="avatar" aria-hidden="true">' + h(initials) + '</span><span class="identity-copy">' + nameText(state.user.name || state.user.username) +
       '<small class="role-tag">' + w(isAdmin() ? 'dashboardAdmin' : 'dashboardStaff') + '</small></span></div>' +
       '<div class="row topbar-actions">' + (today ? '<time class="date">' + pageIcon('date') + h(dateText(today, 'long')) + '</time>' : '') + language() +
-      '<button type="button" class="btn outline compact" data-action="logout">' + pageIcon('signout') + w('logout') + '</button></div></header>' + (workspaceScreen()) + '</div></div>';
+      '<button type="button" class="btn outline compact" data-action="logout">' + pageIcon('signout') + w('logout') + '</button></div></header>' + asOfBanner() + (workspaceScreen()) + '</div></div>';
     for (const element of app.querySelectorAll('[data-image-path]')) {
       const path = element.dataset.imagePath;
       const resolved = imagePath(path);
@@ -3237,6 +3445,8 @@ window.printCareCommands = [
     scanFilePanels(app);
     engine.drawn = engineSig();
     if (state.page === 'systemMap' && locationsAccess()) void loadDeskInfo();
+    if ((state.page === 'nasMap' || state.page === 'nasCommands') && isAdmin() && !state.nasStatus && !state.nasLoading) void loadNasStatus();
+    if (state.page === 'backup' && isAdmin() && !state.bk.days && !state.bk.loading) void loadBackups();
     if (state.page === 'locations' && locationsAccess()) {
       if (!state.locations && !state.locationsLoading && !state.locationsError) void loadLocations();
       void ensureNasDir();
@@ -3434,7 +3644,7 @@ window.printCareCommands = [
     if (state.page === 'locations') paintLocations();
   }
 
-  const MAP_UPDATED = '2-Dec-2026';
+  const MAP_UPDATED = '2-Dec-2026 (रात)';
   async function loadDeskInfo() {
     if (state.deskInfoLoaded) return;
     state.deskInfoLoaded = true;
@@ -3473,7 +3683,8 @@ window.printCareCommands = [
     const here = w('mapHere', { name: state.user?.name || state.user?.username || '', v: desk ? (state.deskVer?.v || dash) : t('mapWeb'), engine: t(desk && state.deskEngine ? 'engineOn' : 'engineOff') });
     return '<main class="content section-page theme-systemMap">' + sectionHeading('systemMap') + '<section class="panel module-panel stack"><p class="muted">' + here + '</p><div class="sysmap">' + systemMapSvg() +
       '</div><p class="muted">' + w('mapUpdated', { when: MAP_UPDATED }) + '</p></section>' +
-      '<section class="panel module-panel stack"><h2>' + w('mapFlowHeading') + '</h2><div class="sysmap">' + orderFlowSvg() + '</div></section></main>';
+      '<section class="panel module-panel stack"><h2>' + w('mapFlowHeading') + '</h2><div class="sysmap">' + orderFlowSvg() + '</div></section>' +
+      '<section class="panel module-panel stack"><h2>' + w('mapNextHeading') + '</h2><ul class="map-next"><li>' + w('mapNextPeer') + '</li><li>' + w('mapNextBackup') + '</li></ul></section></main>';
   }
 
   function locationsScreen() {
@@ -4803,6 +5014,22 @@ window.printCareCommands = [
       app.querySelector('[data-logo="' + selectedLogo + '"]')?.focus();
       return;
     }
+    if (action === 'nas-cmd-filter' && state.user && isAdmin()) {
+      state.nasCmdFilter = control.dataset.filter;
+      render();
+      return;
+    }
+    if (action === 'nas-refresh' && state.user && isAdmin()) {
+      state.nasStatus = null;
+      void loadNasStatus();
+      render();
+      return;
+    }
+    if (action === 'cmd-filter' && state.user && isAdmin()) {
+      state.cmdFilter = control.dataset.filter;
+      render();
+      return;
+    }
     if (action === 'navigate' && state.user && visiblePages().includes(control.dataset.page)) {
       if (state.page !== control.dataset.page || 'registerCurrent' in control.dataset) pushView();
       state.menuOpen = false;
@@ -5158,6 +5385,77 @@ window.printCareCommands = [
           if (!desk || !rel || rel.split('/')[0] !== root) return;
           await desk.zbShow(rel);
           break;
+        }
+        case 'asof-enter': {
+          if (!isAdmin()) return;
+          storage.set('pc_asof', control.dataset.source);
+          location.reload();
+          return;
+        }
+        case 'asof-exit': {
+          storage.set('pc_asof', '');
+          location.reload();
+          return;
+        }
+        case 'bk-refresh': {
+          if (!isAdmin()) return;
+          state.bk.days = null;
+          state.bk.laters = null;
+          void loadBackups();
+          render();
+          return;
+        }
+        case 'bk-restore': {
+          if (!isAdmin()) return;
+          const source = control.dataset.source;
+          const plan = await api('apiBackupRestorePlan', state.token, source);
+          if (!plan || !plan.ok) throw new Error(t('genericError'));
+          const tabsHtml = '<div class="scroll"><table><thead><tr><th>' + w('bkTab') + '</th><th>' + w('bkNow') + '</th><th>' + w('bkThen') + '</th></tr></thead><tbody>' + (plan.tabs || []).map(item => '<tr><td>' + h(item.tab) + '</td><td>' + h(item.now) + '</td><td>' + h(item.then) + '</td></tr>').join('') + '</tbody></table></div>';
+          const extra = '<p>' + w('bkRestoreHow', { when: bkSrcLabel(source), later: plan.laterNamePreview || '' }) + '</p>' + tabsHtml + '<p class="muted">' + w('bkRestoreNumbers') + '</p>';
+          const typed = await askInput(t('bkRestoreTitle'), t('bkRestoreWarn'), { label: t('resetTypeLabel', { phrase: 'RESTORE' }), phrase: 'RESTORE', confirmKey: 'bkRestoreDo', danger: true, extra });
+          if (typed === null) return;
+          const result = await api('apiBackupRestore', state.token, source, 'RESTORE');
+          if (!result || !result.ok) throw new Error(t('genericError'));
+          storage.set('pc_asof', '');
+          await tell(t('bkRestoreTitle'), '<p><strong>' + w('bkRestoreDone') + '</strong></p><p>' + w('bkLaterSaved', { name: result.later?.name || '' }) + '</p>' + (result.later?.url ? linkButton(result.later.url, 'openLink') : ''));
+          location.reload();
+          return;
+        }
+        case 'bk-entry': {
+          if (!isAdmin()) return;
+          const tabs = await api('apiBackupEntryTabs', state.token);
+          state.bk.entry = { source: control.dataset.source, tabs: Array.isArray(tabs) ? tabs : (tabs?.items || []), tab: '', plan: null, loading: false };
+          render();
+          return;
+        }
+        case 'bk-entry-tab': {
+          const entry = state.bk.entry;
+          if (!isAdmin() || !entry) return;
+          entry.tab = control.dataset.tab;
+          entry.plan = null;
+          entry.loading = true;
+          render();
+          try {
+            const plan = await api('apiBackupEntryPlan', state.token, entry.source, entry.tab);
+            if (!plan || !plan.ok) throw new Error(t('genericError'));
+            entry.plan = plan;
+          } finally { entry.loading = false; render(); }
+          return;
+        }
+        case 'bk-entry-do': {
+          const entry = state.bk.entry;
+          if (!isAdmin() || !entry || !entry.plan) return;
+          const keys = [...document.querySelectorAll('[data-bk-key]:checked')].map(box => box.dataset.bkKey);
+          if (!keys.length) throw new Error(t('bkPickEntries'));
+          if (!await ask(w('bkEntryHeading'), t('bkEntryConfirm', { n: keys.length }))) return;
+          const result = await api('apiBackupEntryRestore', state.token, entry.source, entry.tab, keys);
+          if (!result || !result.ok) throw new Error(t('genericError'));
+          notify(t('bkEntryDone', { n: (result.restored || []).length }));
+          entry.plan = null;
+          entry.loading = true;
+          render();
+          try { entry.plan = await api('apiBackupEntryPlan', state.token, entry.source, entry.tab); } finally { entry.loading = false; render(); }
+          return;
         }
         case 'reset-open': {
           if (!isAdmin()) return;
