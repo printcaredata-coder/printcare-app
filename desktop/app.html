@@ -2254,6 +2254,154 @@ window.PC_BUILD = {"channel":"main","release":160};
 <script>
 'use strict';
 window.printCareWords = {
+  qkTitle: ["कोटेशन", "Quotation"],
+  qkJobHead: ["काम की जानकारी", "Job details"],
+  qkIntro: ["बस सामान्य बातें भरो — बाकी हिसाब (कौन-सी मशीन, कितना कागज़) कैलकुलेटर खुद निकालेगा।", "Enter the basics — the calculator works out the machine and paper itself."],
+  qkType: ["काम का प्रकार", "Job type"],
+  qkName: ["काम का नाम", "Job name"],
+  qkW: ["चौड़ाई (इंच)", "Width (inch)"],
+  qkH: ["ऊँचाई (इंच)", "Height (inch)"],
+  qkL: ["लंबाई (इंच)", "Length (inch)"],
+  qkBoxW: ["चौड़ाई (इंच)", "Width (inch)"],
+  qkBoxH: ["ऊँचाई (इंच)", "Height (inch)"],
+  qkQty: ["कितने", "How many"],
+  qkQtySets: ["कितने सेट", "How many sets"],
+  qkQtyPcs: ["कितने पीस", "How many pieces"],
+  qkQtyBooks: ["कितनी किताबें", "How many books"],
+  qkQtyBooklets: ["कितनी बुकलेट", "How many booklets"],
+  qkQtyBoxes: ["कितने डिब्बे", "How many boxes"],
+  qkQtyTrays: ["कितनी ट्रे", "How many trays"],
+  qkPer: ["एक सेट में कितनी शीट", "Sheets in one set"],
+  qkPages: ["अंदर के कुल पन्ने", "Total inside pages"],
+  qkSides: ["छपाई", "Printing"],
+  qkOneSide: ["एक तरफ़", "Single side"],
+  qkTwoSides: ["दोनों तरफ़", "Both sides"],
+  qkColours: ["कलर", "Colours"],
+  qkCol1: ["1 कलर", "1 colour"],
+  qkCol2: ["2 कलर", "2 colours"],
+  qkCol4: ["4 कलर", "4 colours"],
+  qkCol5: ["5 कलर", "5 colours"],
+  qkPaper: ["कागज़", "Paper"],
+  qkGsm: ["जीएसएम", "GSM"],
+  qkGsmOpt: ["{n} जीएसएम", "{n} GSM"],
+  qkPaperDuplex: ["डुप्लेक्स बोर्ड", "Duplex board"],
+  qkPaperArt: ["आर्ट पेपर", "Art paper"],
+  qkPaperArtcard: ["आर्ट कार्ड", "Art card"],
+  qkPaperMaplitho: ["मैपलिथो", "Maplitho"],
+  qkLam: ["लैमिनेशन", "Lamination"],
+  qkLamNone: ["नहीं", "None"],
+  qkLamGloss: ["ग्लॉस", "Gloss"],
+  qkLamMatt: ["मैट", "Matt"],
+  qkLamBy: ["लैमिनेशन कौन करेगा", "Lamination done by"],
+  qkIn: ["इन-हाउस (खुद)", "In-house"],
+  qkOut: ["आउटसोर्स (बाहर)", "Outsource"],
+  qkInCol: ["अंदर की छपाई", "Inside printing"],
+  qkBw: ["ब्लैक-व्हाइट", "Black and white"],
+  qkColour: ["4 कलर", "4 colour"],
+  qkInPaper: ["अंदर का कागज़", "Inside paper"],
+  qkInGsm: ["अंदर का जीएसएम", "Inside GSM"],
+  qkCoverGsm: ["कवर का जीएसएम", "Cover GSM"],
+  qkCoverLam: ["कवर पर लैमिनेशन", "Cover lamination"],
+  qkMethod: ["छपाई कहाँ", "Printing on"],
+  qkAuto: ["अपने-आप सबसे सस्ता", "Auto — cheapest"],
+  qkOffset: ["ऑफ़सेट मशीन", "Offset machine"],
+  qkDigital: ["डिजिटल मशीन", "Digital machine"],
+  qkOutPrint: ["बाहर से छपाई", "Outsourced printing"],
+  qkProfit: ["मुनाफ़ा %", "Profit %"],
+  qkGst: ["जीएसटी %", "GST %"],
+  qkFull: ["विस्तृत कैलकुलेटर", "Detailed calculator"],
+  qkQuick: ["सरल कैलकुलेटर", "Simple calculator"],
+  qkTypeSheet: ["शीट / सेट", "Sheet / set"],
+  qkTypePamphlet: ["पैम्फ़लेट", "Pamphlet"],
+  qkTypeBrochure: ["ब्रोशर", "Brochure"],
+  qkTypeBooklet: ["बुकलेट", "Booklet"],
+  qkTypeBook: ["किताब", "Book"],
+  qkTypeBox: ["बॉक्स (डिब्बा)", "Box"],
+  qkTypeTray: ["ट्रे", "Tray"],
+  qkTypeNew: ["➕ नया प्रकार बनाओ…", "➕ Make a new type…"],
+  qkBlank: ["खुला साइज़ (डाई का)", "Flat (die) size"],
+  qkBlankNote: ["{w} × {h} इंच", "{w} × {h} inch"],
+  qkStepsHead: ["बाकी कदम (हर कदम का इन-हाउस और बाहर का रेट)", "Other steps (in-house and outsource rate for each)"],
+  qkStepName: ["कदम का नाम", "Step name"],
+  qkStepBasis: ["हिसाब", "Basis"],
+  qkBasisPiece: ["प्रति पीस", "Per piece"],
+  qkBasisThousand: ["प्रति 1000", "Per 1000"],
+  qkBasisFlat: ["एकमुश्त", "Flat"],
+  qkStepIn: ["इन-हाउस रेट ₹", "In-house rate ₹"],
+  qkStepOut: ["आउटसोर्स रेट ₹", "Outsource rate ₹"],
+  qkStepBy: ["कौन करेगा", "Done by"],
+  qkStepAdd: ["➕ नया कदम", "➕ Add step"],
+  qkStepDel: ["हटाओ", "Remove"],
+  qkStBind: ["बाइंडिंग", "Binding"],
+  qkStPin: ["पिनिंग", "Stitching"],
+  qkStTrim: ["कटिंग / ट्रिमिंग", "Cutting / trimming"],
+  qkStFold: ["फोल्डिंग", "Folding"],
+  qkStDie: ["डाई कटिंग", "Die cutting"],
+  qkStPaste: ["पेस्टिंग", "Pasting"],
+  qkStDieMake: ["डाई बनवाई", "Die making"],
+  qkStPack: ["पैकिंग", "Packing"],
+  qkSaveType: ["इस सेटिंग को अपने नए प्रकार के रूप में सेव करो", "Save this setup as my own type"],
+  qkSaveName: ["नए प्रकार का नाम", "Name of the new type"],
+  qkSaveBtn: ["सेव करो", "Save"],
+  qkSaved: ["प्रकार सेव हो गया।", "Type saved."],
+  qkDelType: ["यह प्रकार हटाओ", "Delete this type"],
+  qkRatesHead: ["रेट सूची (अपने रेट यहाँ भरो)", "Rate list (enter your own rates)"],
+  qkRatesNote: ["नीचे के रेट अनुमान के लिए भरे हैं — अपने असली रेट डालो, फिर सब सही आएगा।", "The rates below are estimates — enter your real rates for correct results."],
+  qkRDuplex: ["डुप्लेक्स ₹/किलो", "Duplex ₹/kg"],
+  qkRArt: ["आर्ट पेपर ₹/किलो", "Art paper ₹/kg"],
+  qkRArtcard: ["आर्ट कार्ड ₹/किलो", "Art card ₹/kg"],
+  qkRMaplitho: ["मैपलिथो ₹/किलो", "Maplitho ₹/kg"],
+  qkRPlate: ["प्लेट ₹ (एक)", "Plate ₹ (each)"],
+  qkROffPrint: ["ऑफ़सेट छपाई ₹/1000", "Offset printing ₹/1000"],
+  qkRDigCol: ["डिजिटल कलर ₹/साइड", "Digital colour ₹/side"],
+  qkRDigBw: ["डिजिटल ब्लैक-व्हाइट ₹/साइड", "Digital B&W ₹/side"],
+  qkROutPrint: ["बाहर की छपाई ₹/शीट-साइड", "Outsourced print ₹/sheet-side"],
+  qkRLamGloss: ["ग्लॉस खुद ₹/वर्ग फ़ीट", "Gloss in-house ₹/sq ft"],
+  qkRLamMatt: ["मैट खुद ₹/वर्ग फ़ीट", "Matt in-house ₹/sq ft"],
+  qkRLamGlossOut: ["ग्लॉस बाहर ₹/वर्ग फ़ीट", "Gloss outsource ₹/sq ft"],
+  qkRLamMattOut: ["मैट बाहर ₹/वर्ग फ़ीट", "Matt outsource ₹/sq ft"],
+  qkRWastePct: ["वेस्ट %", "Waste %"],
+  qkROffWaste: ["ऑफ़सेट वेस्ट शीट/फ़ॉर्म", "Offset waste sheets/form"],
+  qkRDigWaste: ["डिजिटल वेस्ट शीट", "Digital waste sheets"],
+  qkROffMax: ["ऑफ़सेट मशीन अधिकतम (चौ×ऊँ)", "Offset max sheet (w×h)"],
+  qkRDigMax: ["डिजिटल मशीन अधिकतम (चौ×ऊँ)", "Digital max sheet (w×h)"],
+  qkRParents: ["कागज़ की बाज़ार साइज़ (कॉमा से)", "Market paper sizes (comma separated)"],
+  qkNeed: ["साइज़, गिनती और बाकी जानकारी भरते ही रेट यहाँ आ जाएगा।", "Enter size, quantity and the rest — the rate appears here."],
+  qkNoFit: ["इस साइज़ का काम किसी मशीन के कागज़ में नहीं आता — रेट सूची में मशीन की अधिकतम साइज़ या कागज़ की साइज़ बदलो।", "This size does not fit any machine sheet — change machine max size or paper sizes in the rate list."],
+  qkRateOne: ["एक {unit} का रेट", "Rate per {unit}"],
+  qkTotalFor: ["पूरे {n} {unit} का", "For all {n} {unit}"],
+  qkWithGst: ["जीएसटी जोड़कर", "With GST"],
+  qkSuggest: ["सुझाव: {m} (सबसे सस्ता)", "Suggested: {m} (cheapest)"],
+  qkEachPiece: ["एक पीस {v}", "One piece {v}"],
+  qkUnitSet: ["सेट", "set"],
+  qkUnitPc: ["पीस", "piece"],
+  qkUnitBook: ["किताब", "book"],
+  qkUnitBooklet: ["बुकलेट", "booklet"],
+  qkUnitBox: ["डिब्बा", "box"],
+  qkUnitTray: ["ट्रे", "tray"],
+  qkPartWork: ["काम", "Job"],
+  qkPartInside: ["अंदर के पन्ने", "Inside pages"],
+  qkPartCover: ["कवर", "Cover"],
+  qkPaperRow: ["कागज़", "Paper"],
+  qkUpsRow: ["एक शीट पर", "Per sheet"],
+  qkPcs: ["{n} पीस", "{n} pcs"],
+  qkMachSheets: ["मशीन की शीट", "Machine sheets"],
+  qkWaste: ["{n} वेस्ट", "{n} waste"],
+  qkBuy: ["खरीदनी है", "To buy"],
+  qkBuyVal: ["{n} शीट ({r} रिम, {k} किलो)", "{n} sheets ({r} reams, {k} kg)"],
+  qkSheetSize: ["{s} इंच, {c}", "{s} inch, {c}"],
+  qkCutFull: ["पूरी शीट", "full sheet"],
+  qkCutN: ["1/{n} काट", "1/{n} cut"],
+  qkPaperCost: ["कागज़ का खर्च", "Paper cost"],
+  qkPlates: ["प्लेट ({n})", "Plates ({n})"],
+  qkPrintCost: ["छपाई", "Printing"],
+  qkLamCost: ["लैमिनेशन ({m})", "Lamination ({m})"],
+  qkLamBoth: ["खुद {a} / बाहर {b}", "In-house {a} / outsource {b}"],
+  qkTotalCost: ["कुल लागत", "Total cost"],
+  qkProfitRow: ["मुनाफ़ा ({p}%)", "Profit ({p}%)"],
+  qkStepRow: ["{name} ({who})", "{name} ({who})"],
+  qkWhoIn: ["खुद", "in-house"],
+  qkWhoOut: ["बाहर", "outsource"],
   ledger: ['लेजर', 'Ledger'], subtitle: ['क्लाइंट, ऑर्डर और डिलीवरी', 'Clients, orders and deliveries'],
   login: ['साइन इन', 'Sign In'], logout: ['लॉगआउट', 'Sign out'], user: ['यूज़रनेम', 'Username'],
   password: ['पासवर्ड', 'Password'], repeat: ['पासवर्ड फिर से लिखें', 'Confirm password'],
@@ -2268,6 +2416,7 @@ window.printCareWords = {
   nb: ['+ रकम लेनी है। − रकम एडवांस है।', '+ Receivable. − Advance.'],
   clients: ['क्लाइंट', 'Clients'], client: ['क्लाइंट', 'Client'], search: ['क्लाइंट खोजें', 'Search clients'],
   opening: ['ओपनिंग बैलेंस', 'Opening balance'], balance: ['लेजर बैलेंस', 'Ledger balance'],
+  pendSplit: ['प्रोडक्शन {p} · रेडी {r}', 'Production {p} · Ready {r}'], pendSplitTip: ['बाकी काम में: प्रोडक्शन में {p}, रेडी स्टॉक में {r}', 'Pending work: {p} in production, {r} in ready stock'],
   pending: ['काम बाकी', 'Pending work'], grandTotal: ['कुल बैलेंस (बचा + बाकी काम)', 'Total (balance left + pending work)'], lgOpen: ['शुरू का बैलेंस (ओपनिंग, 30 नव॰)', 'Opening balance (30 Nov)'], lgDone: ['हुआ काम (डिलीवर बिल + बिना बिल)', 'Work done (delivered, billed + unbilled)'], lgPaid: ['आई पेमेंट (कुल)', 'Payments received (total)'], lgLeft: ['बचा बैलेंस (आज)', 'Balance left (today)'], lgPend: ['बाकी काम (अभी डिलीवर नहीं)', 'Pending work (not delivered yet)'],
   lgMonthDone: ['इस महीने हुआ काम', 'Work done this month'], lgMonthPaid: ['इस महीने आई पेमेंट', 'Payments this month'],
   lgThisMonth: ['इस महीने {a}', 'this month {a}'],
@@ -2586,6 +2735,9 @@ window.printCareWords = {
   'billState-cancelled': ["रद्द", "Cancelled"],
   billCancel: ['🗑 बिल रद्द', '🗑 Cancel bill'],
   billCancelWarn: ['बिल {no} रद्द करें? बिल का माल वापस रेडी स्टॉक में आ जाएगा। बिल मिटेगा नहीं, रद्द दिखेगा।', 'Cancel bill {no}? Its goods return to ready stock. The bill stays, shown as cancelled.'],
+  billBackReady: ['↩ रेडी स्टॉक में वापस', '↩ Back to ready stock'], billBackProd: ['↩ प्रोडक्शन में वापस', '↩ Back to production'],
+  billBackProdWarn: ['बिल {no} रद्द होगा और उसका माल रेडी स्टॉक से भी हटकर प्रोडक्शन में वापस जाएगा। बिल मिटेगा नहीं, रद्द दिखेगा।', 'Bill {no} will be cancelled and its goods leave ready stock and go back to production. The bill stays visible as cancelled.'],
+  billBackProdDone: ['बिल रद्द; माल प्रोडक्शन में वापस।', 'Bill cancelled; goods back in production.'],
   billCancelDone: ['बिल रद्द हो गया; माल रेडी स्टॉक में वापस।', 'Bill cancelled; goods back in ready stock.'],
   editPencil: ["✏ बदलो", "✏ Edit"],
   directRate: ["सीधे रेट बदलें", "Override Rate"],
@@ -3714,12 +3866,12 @@ window.printCareWords = {
   twReopenTitle: ['काम वापस खोलें', 'Reopen work'], twReopenText: ['{item} का "काम पूरा" हटेगा और इसमें फिर भराई हो सकेगी।', 'The "complete" mark on {item} will be removed so entries can be added again.'],
   twReopen: ['वापस खोलें', 'Reopen'], twReopenDo: ['काम वापस खोलें', 'Reopen work'], twReopened: ['काम वापस खुल गया।', 'Work reopened.'],
   readyFix: ['सुधारें', 'Correct'],
-  readyCancel: ['रद्द करें', 'Cancel'],
-  readyCancelDo: ['एंट्री रद्द करें', 'Cancel entry'],
+  readyCancel: ['प्रोडक्शन में वापस', 'Back to production'],
+  readyCancelDo: ['प्रोडक्शन में वापस भेजो', 'Send back to production'],
   readyFixTitle: ['रेडी एंट्री सुधारें', 'Correct ready entry'],
-  readyCancelTitle: ['रेडी एंट्री रद्द करें', 'Cancel ready entry'],
+  readyCancelTitle: ['माल प्रोडक्शन में वापस', 'Send goods back to production'],
   readyFixText: ['एंट्री {id} में अभी {qty} दर्ज है। नई मात्रा और सुधार का कारण लिखें। पुरानी मात्रा रिकॉर्ड में रहेगी।', 'Entry {id} currently shows {qty}. Enter the new quantity and the reason. The old quantity stays on record.'],
-  readyCancelText: ['एंट्री {id} ({qty}) रद्द होगी और रेडी की गिनती में नहीं रहेगी। रिकॉर्ड में कारण के साथ दिखेगी।', 'Entry {id} ({qty}) will be cancelled and no longer counted as ready. It stays visible with the reason.'],
+  readyCancelText: ['एंट्री {id} ({qty}) रेडी स्टॉक से हटकर प्रोडक्शन में वापस जाएगी (प्रोडक्शन पन्ने पर बाकी में गिनी जाएगी)। रिकॉर्ड में कारण के साथ दिखेगी।', 'Entry {id} ({qty}) leaves ready stock and goes back to production (counted as remaining on the Production page). It stays visible with the reason.'],
   readyNewQty: ['नई मात्रा', 'New quantity'],
   readyReasonLabel: ['कारण', 'Reason'],
   readyHistory: ['सुधार', 'Correction'],
@@ -5344,7 +5496,7 @@ window.printCareRuleLog = [["9-Dec-2026","होम: लेजर पट्ट�
         '</td><td class="money" data-label="' + w('lgDone') + '">+ ' + h(money(shownBilled)) + (row.mDone ? '<br><small class="muted">' + w('lgThisMonth', { a: money(row.mDone) }) + '</small>' : '') + '</td><td class="money money-in" data-label="' + w('lgPaid') + '">− ' + h(money(row.paid ?? 0)) + (row.mPaid ? '<br><small class="muted">' + w('lgThisMonth', { a: money(row.mPaid) }) + '</small>' : '') + '</td><td data-label="' + w('lgLeft') + '"><div class="balance-details"><strong class="money">' + h(hasBalance ? money(total) : dash) + '</strong>' +
         (hasBalance ? '<small>' + w('breakdownPaid', { a: money(row.bal), b: money(shownBilled), c: money(row.paid ?? 0) }) + '</small>' : '') +
         (hasBalance && total < 0 ? '<span class="tag done">' + w('advance') + '</span>' : '') +
-        (pending ? '<span class="tag warn">' + h(money(row.pend)) + ' · ' + w('pending') + '</span>' : activeOrders(orders).length ? '<span class="tag">' + w('allDone') + '</span>' : '') +
+        (pending ? '<span class="tag warn" title="' + h(t('pendSplitTip', { p: money(row.pendProd ?? 0), r: money(row.pendReady ?? 0) })) + '">' + h(money(row.pend)) + ' · ' + w('pending') + '</span>' + ((row.pendProd || row.pendReady) ? '<small class="muted">' + h(t('pendSplit', { p: money(row.pendProd ?? 0), r: money(row.pendReady ?? 0) })) + '</small>' : '') : activeOrders(orders).length ? '<span class="tag">' + w('allDone') + '</span>' : '') +
         '</div></td><td class="money" data-label="' + w('lgPend') + '">+ ' + h(money(row.pend ?? 0)) + '</td><td class="ledger-grand" data-label="' + w('grandTotal') + '"><strong class="money">= ' + h(money(total + (row.pend ?? 0))) + '</strong></td><td>' + nasButton(row.name, null, index) + '</td><td class="row-controls"><div class="row">' + disclosure('items', items.length, expanded, attr) + disclosure('orders', orders.length, expanded, attr) + (hasPage('payments') ? button('viewPayments', 'client-payments', 'outline compact', attr) : '') + button('removeClient', 'remove-client', 'danger outline compact', attr) +
         '</div></td></tr>' +
         (expanded ? '<tr class="detail-row"><td colspan="9">' + orderPanel(items, orders, index) + '</td></tr>' : '');
@@ -12283,7 +12435,7 @@ window.printCareRuleLog = [["9-Dec-2026","होम: लेजर पट्ट�
       '<p>' + w('billState-' + billState(bill)) + (bill.deliveredOn ? ' · ' + h(dateText(bill.deliveredOn)) : '') + '</p><div class="row">' +
       button('printBill', 'print-bill', 'outline') + (lines.length ? button('onlyPrint', 'only-print', 'outline', 'data-bill="' + h(billId(bill)) + '"') : '') + '</div>' +
       (lines.length && bill.status !== 'delivered' && bill.status !== 'cancelled' ? deliverForm(bill, true) : '') +
-      (lines.length && bill.status !== 'delivered' && bill.status !== 'cancelled' && undoBoss() ? '<div class="row">' + button('billCancel', 'bill-cancel', 'outline danger', 'data-bill="' + h(billId(bill)) + '"') + '</div>' : '') +
+      (lines.length && bill.status !== 'delivered' && bill.status !== 'cancelled' && undoBoss() ? '<div class="row">' + button('billBackReady', 'bill-cancel', 'outline danger', 'data-bill="' + h(billId(bill)) + '"') + button('billBackProd', 'bill-to-production', 'outline danger', 'data-bill="' + h(billId(bill)) + '"') + '</div>' : '') +
       lines.map((line, index) =>
         '<details><summary>' + w('billCorrection') + ' · ' + nameText(line.code) + '</summary><form class="stack" data-form="bill-adjust" data-bill="' + h(billId(bill)) + '" data-line="' + index + '">' +
         billLineFields(line, true) + '<div>' + submit('save') + '</div></form></details>').join('') +
@@ -14128,7 +14280,7 @@ window.printCareRuleLog = [["9-Dec-2026","होम: लेजर पट्ट�
     const q = calcState();
     const f = (label, field, extra) => calcInput(label, field, q[field], '', '', extra);
     const sizeNames = { a4: 'A4 (8.5 × 11)', a5: 'A5 (5.5 × 8.5)', a3: 'A3 (11 × 17)', b5: '7 × 9.5', a6: 'A6 (4.25 × 5.5)', card: t('cqCard') + ' (3.5 × 2)', custom: t('cqCustom') };
-    return '<main class="content section-page theme-calculator calc-page">' + sectionHeading('calculator', '<button type="button" class="btn outline compact" data-qk-act="quick">सरल कैलकुलेटर</button>') +
+    return '<main class="content section-page theme-calculator calc-page">' + sectionHeading('calculator', '<button type="button" class="btn outline compact" data-qk-act="quick">' + w('qkQuick') + '</button>') +
       '<div class="calc-layout"><div class="stack calc-form">' +
       '<section class="panel module-panel stack calc-panel"><header><h2>' + w('cqJobDetails') + '</h2><p class="muted">' + w('cqIntro') + '</p></header><div class="grid-form">' + f('cqTitle', 'title', 'data-title-case') + f('cqQty', 'qty', 'inputmode="numeric"') +
       calcSelect('cqSize', 'size', q.size, Object.entries(sizeNames), '', '') + (q.size === 'custom' ? f('cqWidth', 'sizeW') + f('cqHeight', 'sizeH') : '') + '</div></section>' +
@@ -14209,16 +14361,23 @@ window.printCareRuleLog = [["9-Dec-2026","होम: लेजर पट्ट�
     calcRepaint();
   });
 
-  const QK_PAPERS = {
-    duplex: ['डुप्लेक्स बोर्ड', [230, 250, 270, 300, 330, 350]],
-    art: ['आर्ट पेपर', [90, 100, 115, 130, 170, 210, 250, 300]],
-    artcard: ['आर्ट कार्ड', [250, 300, 350]],
-    maplitho: ['मैपलिथो', [60, 70, 80, 90, 100]]
+  const QK_PAPERS = { duplex: [230, 250, 270, 300, 330, 350], art: [90, 100, 115, 130, 170, 210, 250, 300], artcard: [250, 300, 350], maplitho: [60, 70, 80, 90, 100] };
+  const qkPaperName = key => t('qkPaper' + key.charAt(0).toUpperCase() + key.slice(1));
+  const QK_TYPES = {
+    sheet: { beh: 'sheet', unit: 'Set', qty: 'qkQtySets', per: true, sides: '1', steps: [] },
+    pamphlet: { beh: 'sheet', unit: 'Pc', qty: 'qkQtyPcs', per: false, sides: '1', steps: [] },
+    brochure: { beh: 'sheet', unit: 'Pc', qty: 'qkQtyPcs', per: false, sides: '2', steps: [{ name: 'qkStFold', basis: 'piece', inR: '0.6', outR: '1', by: 'in' }] },
+    booklet: { beh: 'book', unit: 'Booklet', qty: 'qkQtyBooklets', pages: '16', inCol: 'col', inPaper: 'art', inGsm: '130', coverGsm: '250', steps: [{ name: 'qkStPin', basis: 'piece', inR: '3', outR: '4', by: 'in' }, { name: 'qkStTrim', basis: 'piece', inR: '0.5', outR: '0.8', by: 'in' }] },
+    book: { beh: 'book', unit: 'Book', qty: 'qkQtyBooks', pages: '', inCol: 'bw', inPaper: 'maplitho', inGsm: '70', coverGsm: '300', steps: [{ name: 'qkStBind', basis: 'piece', inR: '12', outR: '15', by: 'in' }] },
+    box: { beh: 'box', unit: 'Box', qty: 'qkQtyBoxes', steps: [{ name: 'qkStDie', basis: 'piece', inR: '2', outR: '3', by: 'out' }, { name: 'qkStPaste', basis: 'piece', inR: '1.5', outR: '2', by: 'in' }, { name: 'qkStDieMake', basis: 'flat', inR: '1500', outR: '1800', by: 'out' }] },
+    tray: { beh: 'box', unit: 'Tray', qty: 'qkQtyTrays', tray: true, steps: [{ name: 'qkStDie', basis: 'piece', inR: '2', outR: '3', by: 'out' }, { name: 'qkStPaste', basis: 'piece', inR: '1.5', outR: '2', by: 'in' }, { name: 'qkStDieMake', basis: 'flat', inR: '1500', outR: '1800', by: 'out' }] }
   };
-  const QK_RATES_NOTE = 'नीचे के रेट अनुमान के लिए भरे हैं — अपने असली रेट डालो, फिर सब सही आएगा।';
-  const qkRateDefaults = () => ({ duplex: '75', art: '95', artcard: '90', maplitho: '80', plate: '450', offPrint: '250', offMin: '1000', digCol: '6', digBw: '1', lamGloss: '1.5', lamMatt: '1.8', bindPerfect: '12', bindPin: '3', wastePct: '2', offWaste: '25', digWaste: '5', offMax: '18x25', digMax: '13x19', parents: '23x36,25x36,18x23,20x30,22x28,12x18' });
-  const qkNew = () => ({ kind: 'sheet', title: '', w: '', h: '', qty: '', per: '4', sides: '1', colours: '4', paper: 'duplex', gsm: '300', lam: 'none', pages: '', inCol: 'bw', inPaper: 'maplitho', inGsm: '70', coverGsm: '300', coverLam: 'gloss', bind: 'perfect', profit: '15', gst: '' });
-  const qkKey = () => 'pc_qk_v1_' + (state.user?.username || ''), qkRatesKey = () => 'pc_qk_rates_v1_' + (state.user?.username || '');
+  const qkRateDefaults = () => ({ duplex: '75', art: '95', artcard: '90', maplitho: '80', plate: '450', offPrint: '250', offMin: '1000', digCol: '6', digBw: '1', outPrint: '2.5', lamGloss: '1.5', lamMatt: '1.8', lamGlossOut: '2', lamMattOut: '2.4', wastePct: '2', offWaste: '25', digWaste: '5', offMax: '18x25', digMax: '13x19', parents: '23x36,25x36,18x23,20x30,22x28,12x18' });
+  const qkNew = () => ({ kind: 'sheet', title: '', w: '', h: '', l: '', qty: '', per: '4', sides: '1', colours: '4', paper: 'duplex', gsm: '300', lam: 'none', lamBy: 'in', method: 'auto', pages: '', inCol: 'bw', inPaper: 'maplitho', inGsm: '70', coverGsm: '300', coverLam: 'gloss', profit: '15', gst: '', steps: {}, customs: [] });
+  const qkKey = () => 'pc_qk_v2_' + (state.user?.username || ''), qkRatesKey = () => 'pc_qk_rates_v2_' + (state.user?.username || '');
+  const qkCustom = q => (q.customs || []).find(item => 'c:' + item.id === q.kind) || null;
+  const qkBase = q => { const c = qkCustom(q); return QK_TYPES[c ? c.base : q.kind] ? (c ? c.base : q.kind) : 'sheet'; };
+  const qkSteps = q => { if (!q.steps[q.kind]) { const c = qkCustom(q); q.steps[q.kind] = JSON.parse(JSON.stringify(c ? c.steps : QK_TYPES[qkBase(q)].steps)); } return q.steps[q.kind]; };
   function qkState() {
     if (state.qk && state.qkFor === qkKey()) return state.qk;
     let saved = null, rates = null;
@@ -14227,110 +14386,164 @@ window.printCareRuleLog = [["9-Dec-2026","होम: लेजर पट्ट�
     return state.qk;
   }
   const qkSave = () => { storage.set(qkKey(), JSON.stringify(state.qk)); storage.set(qkRatesKey(), JSON.stringify(state.qkRates)); };
+  const qkWords = text => (window.printCareWords && window.printCareWords[text]) ? t(text) : text;
   const qkFits = (size, max) => { const [mx, my] = String(max).split('x').map(Number); return (size[0] <= mx && size[1] <= my) || (size[0] <= my && size[1] <= mx); };
+  function qkDims(q) {
+    const n = quoteCore.num, type = QK_TYPES[qkBase(q)];
+    if (type.beh !== 'box') return [n(q.w), n(q.h)];
+    const l = n(q.l), w1 = n(q.w), h1 = n(q.h);
+    return type.tray ? [l + 2 * h1 + 0.5, w1 + 2 * h1 + 0.5] : [2 * (l + w1) + 0.75, h1 + 2 * w1];
+  }
   function qkPartCost(q, r, cfg, method) {
-    const n = quoteCore.num;
-    const quote = { qty: q.qty, size: 'custom', sizeW: q.w, sizeH: q.h };
-    const digital = method === 'digital', maxSize = digital ? r.digMax : r.offMax;
+    const n = quoteCore.num, dims = qkDims(q);
+    const quote = { qty: q.qty, size: 'custom', sizeW: dims[0], sizeH: dims[1] };
+    const digital = method === 'digital', outsource = method === 'out', maxSize = digital ? r.digMax : r.offMax;
+    const lamRate = cfg.lam === 'gloss' ? n(cfg.lamBy === 'out' ? r.lamGlossOut : r.lamGloss) : cfg.lam === 'matt' ? n(cfg.lamBy === 'out' ? r.lamMattOut : r.lamMatt) : 0;
     let best = null;
     for (const parent of String(r.parents).split(',').map(x => x.trim()).filter(Boolean)) {
       for (const cut of [1, 2, 4, 8]) {
-        const p = { pages: cfg.pages, sides: cfg.sides, method, front: cfg.colours, back: '', gsm: cfg.gsm, parent, cut: String(cut), ups: '', wastePct: r.wastePct, wasteSheets: digital ? r.digWaste : r.offWaste,
-          paperMode: 'kg', paperRate: r[cfg.paper], plateMode: 'each', plateRate: r.plate, printMode: digital ? 'side' : 'thousand', printRate: digital ? (cfg.colours === '1' ? r.digBw : r.digCol) : r.offPrint, minImp: r.offMin };
+        const p = { pages: cfg.pages, sides: cfg.sides, method: digital ? 'digital' : 'offset', front: cfg.colours, back: '', gsm: cfg.gsm, parent, cut: String(cut), ups: '', wastePct: r.wastePct, wasteSheets: digital ? r.digWaste : r.offWaste,
+          paperMode: 'kg', paperRate: r[cfg.paper], plateMode: 'each', plateRate: outsource ? '0' : r.plate, printMode: digital ? 'side' : 'thousand', printRate: digital ? (cfg.colours === '1' ? r.digBw : r.digCol) : r.offPrint, minImp: r.offMin };
         const mach = quoteCore.machineSize(p);
         if (!qkFits(mach, maxSize)) continue;
         const res = quoteCore.part(quote, p);
         if (!res.ups) continue;
-        const lamRate = cfg.lam === 'gloss' ? n(r.lamGloss) : cfg.lam === 'matt' ? n(r.lamMatt) : 0;
+        if (outsource) { res.plateCost = 0; res.printing = (res.machineSheets + res.wasteSheets) * (cfg.sides === '1' ? 1 : 2) * n(r.outPrint); }
         const lam = lamRate * (mach[0] * mach[1] / 144) * (res.machineSheets + res.wasteSheets) * (cfg.lamSides || 1);
         const total = res.paper + res.plateCost + res.printing + lam;
-        if (!best || total < best.total) best = { res, parent, cut, mach, lam, total, digital };
+        if (!best || total < best.total) best = { res, parent, cut, mach, lam, total, method };
       }
     }
     return best;
   }
   function qkCompute(q, r, method) {
-    const n = quoteCore.num, qty = n(q.qty);
-    const parts = [];
-    if (q.kind === 'book') {
-      parts.push({ name: 'अंदर के पन्ने', cfg: { pages: q.pages, sides: '2', colours: q.inCol === 'bw' ? '1' : '4', gsm: q.inGsm, paper: q.inPaper, lam: 'none' } });
-      parts.push({ name: 'कवर', cfg: { pages: '4', sides: '2', colours: '4', gsm: q.coverGsm, paper: 'artcard', lam: q.coverLam, lamSides: 1 } });
-    } else parts.push({ name: 'काम', cfg: { pages: q.per, sides: q.sides, colours: q.colours, gsm: q.gsm, paper: q.paper, lam: q.lam, lamSides: q.sides === '1' ? 1 : 2 } });
+    const n = quoteCore.num, qty = n(q.qty), beh = QK_TYPES[qkBase(q)].beh, parts = [];
+    if (beh === 'book') {
+      parts.push({ name: 'qkPartInside', cfg: { pages: q.pages, sides: '2', colours: q.inCol === 'bw' ? '1' : '4', gsm: q.inGsm, paper: q.inPaper, lam: 'none' } });
+      parts.push({ name: 'qkPartCover', cfg: { pages: '4', sides: '2', colours: '4', gsm: q.coverGsm, paper: 'artcard', lam: q.coverLam, lamBy: q.lamBy, lamSides: 1 } });
+    } else if (beh === 'box') parts.push({ name: 'qkPartWork', cfg: { pages: '1', sides: '1', colours: q.colours, gsm: q.gsm, paper: q.paper, lam: q.lam, lamBy: q.lamBy, lamSides: 1 } });
+    else parts.push({ name: 'qkPartWork', cfg: { pages: q.per || '1', sides: q.sides, colours: q.colours, gsm: q.gsm, paper: q.paper, lam: q.lam, lamBy: q.lamBy, lamSides: q.sides === '1' ? 1 : 2 } });
     const done = parts.map(part => Object.assign(part, { best: qkPartCost(q, r, part.cfg, method) }));
     if (done.some(part => !part.best)) return { ok: false, method, parts: done };
-    const bind = q.kind === 'book' ? qty * n(q.bind === 'perfect' ? r.bindPerfect : r.bindPin) : 0;
-    const cost = done.reduce((s, part) => s + part.best.total, 0) + bind;
+    const steps = qkSteps(q).map(step => { const rate = n(step.by === 'out' ? step.outR : step.inR); return { name: step.name, by: step.by, value: rate * (step.basis === 'flat' ? 1 : step.basis === 'thousand' ? qty / 1000 : qty) }; });
+    const stepSum = steps.reduce((s, x) => s + x.value, 0), cost = done.reduce((s, part) => s + part.best.total, 0) + stepSum;
     const sale = cost * (1 + n(q.profit) / 100), tax = sale * n(q.gst) / 100;
-    return { ok: true, method, parts: done, bind, cost, sale, tax, grand: sale + tax, ratePer: qty ? sale / qty : 0, ratePerTax: qty ? (sale + tax) / qty : 0 };
+    return { ok: true, method, parts: done, steps, cost, sale, tax, grand: sale + tax, ratePer: qty ? sale / qty : 0 };
   }
   function qkResultHtml() {
-    const q = qkState(), r = state.qkRates, n = quoteCore.num, qty = n(q.qty);
-    if (!qty || !n(q.w) || !n(q.h) || (q.kind === 'book' ? !n(q.pages) : !n(q.per))) return '<p class="muted">साइज़, गिनती और बाकी जानकारी भरते ही रेट यहाँ आ जाएगा।</p>';
+    const q = qkState(), r = state.qkRates, n = quoteCore.num, qty = n(q.qty), base = qkBase(q), type = QK_TYPES[base], dims = qkDims(q);
+    if (!qty || !dims[0] || !dims[1] || (type.beh === 'book' && !n(q.pages)) || (type.per && !n(q.per))) return '<p class="muted">' + w('qkNeed') + '</p>';
     const fmt = (v, d) => h(money(v, d)), cnt = v => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(v);
-    const names = { offset: 'ऑफ़सेट मशीन', digital: 'डिजिटल मशीन' };
-    const list = ['offset', 'digital'].map(m => qkCompute(q, r, m));
-    const okList = list.filter(x => x.ok).sort((a, b) => a.cost - b.cost), pick = okList[0];
-    const unit = q.kind === 'book' ? 'किताब' : 'सेट';
-    const perPiece = q.kind === 'sheet' && n(q.per) > 1 ? ' · एक पीस ' + fmt(pick ? pick.ratePer / n(q.per) : 0, 4) : '';
-    if (!pick) return '<div class="banner calc-incomplete">इस साइज़ का काम किसी मशीन के कागज़ में नहीं आता — मशीन की अधिकतम साइज़ रेट सूची में बदलो।</div>';
-    const rows = x => x.parts.map(part => { const b = part.best, p = b.res; return '<table class="calc-table"><caption>' + h(part.name) + ' · ' + h(names[x.method]) + '</caption><tbody>' +
-      '<tr><th>कागज़</th><td>' + h(QK_PAPERS[part.cfg.paper][0]) + ' ' + h(part.cfg.gsm) + ' जीएसएम · ' + h(b.parent.replace('x', ' × ')) + ' इंच की शीट, ' + (b.cut > 1 ? '1/' + b.cut + ' काट' : 'पूरी शीट') + '</td></tr>' +
-      '<tr><th>एक शीट पर</th><td>' + cnt(p.ups) + ' पीस</td></tr><tr><th>मशीन की शीट</th><td>' + cnt(p.machineSheets) + ' + ' + cnt(p.wasteSheets) + ' वेस्ट</td></tr>' +
-      '<tr><th>खरीदनी है</th><td><b>' + cnt(p.parentSheets) + ' शीट</b> (' + quantity(Number((p.parentSheets / 500).toFixed(2))) + ' रिम' + (p.weight ? ', ' + quantity(Number(p.weight.toFixed(1))) + ' किलो' : '') + ')</td></tr>' +
-      '<tr><th>कागज़ का खर्च</th><td>' + fmt(p.paper) + '</td></tr>' + (x.method === 'offset' ? '<tr><th>प्लेट (' + cnt(p.plates) + ')</th><td>' + fmt(p.plateCost) + '</td></tr>' : '') +
-      '<tr><th>छपाई</th><td>' + fmt(p.printing) + '</td></tr>' + (b.lam ? '<tr><th>लैमिनेशन</th><td>' + fmt(b.lam) + '</td></tr>' : '') + '</tbody></table>'; }).join('');
-    const compare = okList.length > 1 ? '<p class="muted">' + okList.map(x => names[x.method] + ': ' + h(money(x.sale))).join(' · ') + '</p>' : '';
-    return '<div class="calc-answer"><div><span>एक ' + unit + ' का रेट</span><strong>' + fmt(pick.ratePer, 4) + '</strong><small>' + perPiece.replace(' · ', '') + '</small></div>' +
-      '<div><span>पूरे ' + cnt(qty) + ' ' + unit + ' का</span><strong>' + fmt(pick.sale) + '</strong></div>' + (pick.tax ? '<div><span>जीएसटी जोड़कर</span><strong>' + fmt(pick.grand) + '</strong></div>' : '') + '</div>' +
-      '<p><b>सुझाव: ' + h(names[pick.method]) + '</b> (सबसे सस्ता)</p>' + compare + '<table class="calc-table"><tbody><tr><th>कुल लागत</th><td>' + fmt(pick.cost) + '</td></tr>' +
-      (pick.bind ? '<tr><th>बाइंडिंग</th><td>' + fmt(pick.bind) + '</td></tr>' : '') + '<tr><th>मुनाफ़ा (' + h(q.profit || '0') + '%)</th><td>' + fmt(pick.sale - pick.cost) + '</td></tr></tbody></table>' + rows(pick);
+    const nameOf = m => t(m === 'offset' ? 'qkOffset' : m === 'digital' ? 'qkDigital' : 'qkOutPrint');
+    const order = q.method && q.method !== 'auto' ? [q.method] : ['offset', 'digital', 'out'];
+    const list = order.map(m => qkCompute(q, r, m)), okList = list.filter(x => x.ok).sort((a, b) => a.cost - b.cost), pick = okList[0];
+    if (!pick) return '<div class="banner calc-incomplete">' + w('qkNoFit') + '</div>';
+    const unit = { Set: t('qkUnitSet'), Pc: t('qkUnitPc'), Book: t('qkUnitBook'), Booklet: t('qkUnitBooklet'), Box: t('qkUnitBox'), Tray: t('qkUnitTray') }[type.unit];
+    const row = (label, value) => '<tr><th>' + h(label) + '</th><td>' + value + '</td></tr>';
+    const parts = pick.parts.map(part => {
+      const b = part.best, p = b.res, cfg = part.cfg, lamName = cfg.lam === 'none' ? '' : t(cfg.lam === 'gloss' ? 'qkLamGloss' : 'qkLamMatt');
+      const lamBoth = cfg.lam === 'none' ? '' : (() => { const other = qkPartCost(q, r, Object.assign({}, cfg, { lamBy: cfg.lamBy === 'out' ? 'in' : 'out' }), pick.method); return other ? ' <small class="muted">' + t('qkLamBoth', { a: money(cfg.lamBy === 'out' ? other.lam : b.lam), b: money(cfg.lamBy === 'out' ? b.lam : other.lam) }) + '</small>' : ''; })();
+      return '<table class="calc-table"><caption>' + w(part.name) + ' · ' + h(nameOf(pick.method)) + '</caption><tbody>' +
+        row(t('qkPaperRow'), h(qkPaperName(cfg.paper) + ' ' + t('qkGsmOpt', { n: cfg.gsm }) + ' · ' + t('qkSheetSize', { s: b.parent.replace('x', ' × '), c: b.cut > 1 ? t('qkCutN', { n: b.cut }) : t('qkCutFull') }))) +
+        row(t('qkUpsRow'), h(t('qkPcs', { n: cnt(p.ups) }))) + row(t('qkMachSheets'), cnt(p.machineSheets) + ' + ' + h(t('qkWaste', { n: cnt(p.wasteSheets) }))) +
+        row(t('qkBuy'), '<b>' + h(t('qkBuyVal', { n: cnt(p.parentSheets), r: quantity(Number((p.parentSheets / 500).toFixed(2))), k: p.weight ? quantity(Number(p.weight.toFixed(1))) : '0' })) + '</b>') +
+        row(t('qkPaperCost'), fmt(p.paper)) + (pick.method === 'offset' ? row(t('qkPlates', { n: cnt(p.plates) }), fmt(p.plateCost)) : '') + row(t('qkPrintCost'), fmt(p.printing)) +
+        (b.lam ? row(t('qkLamCost', { m: lamName + ', ' + t(cfg.lamBy === 'out' ? 'qkWhoOut' : 'qkWhoIn') }), fmt(b.lam) + lamBoth) : '') + '</tbody></table>';
+    }).join('');
+    const stepRows = pick.steps.filter(x => x.value).map(x => row(t('qkStepRow', { name: qkWords(x.name), who: t(x.by === 'out' ? 'qkWhoOut' : 'qkWhoIn') }), fmt(x.value))).join('');
+    const compare = okList.length > 1 ? '<p class="muted">' + okList.map(x => h(nameOf(x.method) + ': ' + money(x.sale))).join(' · ') + '</p>' : '';
+    const perPiece = type.per && n(q.per) > 1 ? '<small>' + h(t('qkEachPiece', { v: money(pick.ratePer / n(q.per), 4) })) + '</small>' : '';
+    return '<div class="calc-answer"><div><span>' + h(t('qkRateOne', { unit })) + '</span><strong>' + fmt(pick.ratePer, 4) + '</strong>' + perPiece + '</div>' +
+      '<div><span>' + h(t('qkTotalFor', { n: cnt(qty), unit })) + '</span><strong>' + fmt(pick.sale) + '</strong></div>' + (pick.tax ? '<div><span>' + w('qkWithGst') + '</span><strong>' + fmt(pick.grand) + '</strong></div>' : '') + '</div>' +
+      '<p><b>' + h(t('qkSuggest', { m: nameOf(pick.method) })) + '</b></p>' + compare +
+      '<table class="calc-table"><tbody>' + stepRows + row(t('qkTotalCost'), fmt(pick.cost)) + row(t('qkProfitRow', { p: q.profit || '0' }), fmt(pick.sale - pick.cost)) + '</tbody></table>' + parts;
   }
-  function qkField(label, field, value, attrs = 'inputmode="decimal"') { return '<label>' + h(label) + '<input data-qk="' + field + '" value="' + h(value) + '" autocomplete="off" ' + attrs + '></label>'; }
-  function qkSelect(label, field, value, options) { return '<label>' + h(label) + '<select data-qk="' + field + '">' + options.map(([key, text]) => '<option value="' + h(key) + '"' + (String(value) === String(key) ? ' selected' : '') + '>' + h(text) + '</option>').join('') + '</select></label>'; }
-  const qkPaperOpts = () => Object.entries(QK_PAPERS).map(([key, v]) => [key, v[0]]);
-  const qkGsmOpts = paper => QK_PAPERS[paper][1].map(x => [String(x), x + ' जीएसएम']);
+  const qkField = (label, field, value, attrs = 'inputmode="decimal"') => '<label>' + h(label) + '<input data-qk="' + field + '" value="' + h(value) + '" autocomplete="off" ' + attrs + '></label>';
+  const qkSelect = (label, field, value, options) => '<label>' + h(label) + '<select data-qk="' + field + '">' + options.map(([key, text]) => '<option value="' + h(key) + '"' + (String(value) === String(key) ? ' selected' : '') + '>' + h(text) + '</option>').join('') + '</select></label>';
+  const qkPaperOpts = () => Object.keys(QK_PAPERS).map(key => [key, qkPaperName(key)]);
+  const qkGsmOpts = paper => QK_PAPERS[paper].map(x => [String(x), t('qkGsmOpt', { n: x })]);
+  const qkLamOpts = () => [['none', t('qkLamNone')], ['gloss', t('qkLamGloss')], ['matt', t('qkLamMatt')]];
+  const qkByOpts = () => [['in', t('qkIn')], ['out', t('qkOut')]];
+  function qkStepsHtml(q) {
+    return '<div class="stack"><h3 class="calc-group-heading">' + w('qkStepsHead') + '</h3>' + qkSteps(q).map((step, i) => '<div class="grid-form calc-cost-row">' +
+      '<label>' + w('qkStepName') + '<input data-qkstep="' + i + ':name" value="' + h(qkWords(step.name)) + '" autocomplete="off"></label>' +
+      '<label>' + w('qkStepBasis') + '<select data-qkstep="' + i + ':basis">' + [['piece', 'qkBasisPiece'], ['thousand', 'qkBasisThousand'], ['flat', 'qkBasisFlat']].map(([key, text]) => '<option value="' + key + '"' + (step.basis === key ? ' selected' : '') + '>' + w(text) + '</option>').join('') + '</select></label>' +
+      '<label>' + w('qkStepIn') + '<input data-qkstep="' + i + ':inR" value="' + h(step.inR) + '" inputmode="decimal"></label><label>' + w('qkStepOut') + '<input data-qkstep="' + i + ':outR" value="' + h(step.outR) + '" inputmode="decimal"></label>' +
+      '<label>' + w('qkStepBy') + '<select data-qkstep="' + i + ':by">' + qkByOpts().map(([key, text]) => '<option value="' + key + '"' + (step.by === key ? ' selected' : '') + '>' + h(text) + '</option>').join('') + '</select></label>' +
+      '<button type="button" class="btn compact outline danger" data-qk-act="step-del" data-index="' + i + '">' + w('qkStepDel') + '</button></div>').join('') +
+      '<div><button type="button" class="btn outline compact" data-qk-act="step-add">' + w('qkStepAdd') + '</button></div></div>';
+  }
   function quickScreen() {
-    const q = qkState(), r = state.qkRates, book = q.kind === 'book';
+    const q = qkState(), r = state.qkRates, base = qkBase(q), type = QK_TYPES[base], beh = type.beh;
     if (!QK_PAPERS[q.paper]) q.paper = 'duplex';
     if (!qkGsmOpts(q.paper).some(o => o[0] === String(q.gsm))) q.gsm = qkGsmOpts(q.paper)[0][0];
     if (!qkGsmOpts(q.inPaper).some(o => o[0] === String(q.inGsm))) q.inGsm = qkGsmOpts(q.inPaper)[0][0];
-    const rf = (label, field) => qkField(label, 'r:' + field, r[field], 'inputmode="decimal"');
-    const form = '<section class="panel module-panel stack calc-panel"><header><h2>काम की जानकारी</h2><p class="muted">बस सामान्य बातें भरो — बाकी हिसाब (कौन-सी मशीन, कितना कागज़) कैलकुलेटर खुद निकालेगा।</p></header><div class="grid-form">' +
-      qkSelect('काम किसका है', 'kind', q.kind, [['sheet', 'शीट / सेट का काम (पोस्टर, कार्ड, पर्चा, फ़ाइल)'], ['book', 'किताब']]) + qkField('काम का नाम', 'title', q.title, 'data-title-case') +
-      qkField('चौड़ाई (इंच)', 'w', q.w) + qkField('ऊँचाई (इंच)', 'h', q.h) + qkField(book ? 'कितनी किताबें' : 'कितने सेट', 'qty', q.qty, 'inputmode="numeric"') +
-      (book ? qkField('अंदर के कुल पन्ने', 'pages', q.pages, 'inputmode="numeric"') + qkSelect('अंदर की छपाई', 'inCol', q.inCol, [['bw', 'ब्लैक एंड व्हाइट'], ['col', '4 कलर']]) +
-        qkSelect('अंदर का कागज़', 'inPaper', q.inPaper, qkPaperOpts()) + qkSelect('अंदर का जीएसएम', 'inGsm', q.inGsm, qkGsmOpts(q.inPaper)) + qkSelect('कवर का जीएसएम', 'coverGsm', q.coverGsm, qkGsmOpts('artcard')) +
-        qkSelect('कवर पर लैमिनेशन', 'coverLam', q.coverLam, [['none', 'नहीं'], ['gloss', 'ग्लॉस'], ['matt', 'मैट']]) + qkSelect('बाइंडिंग', 'bind', q.bind, [['perfect', 'परफ़ेक्ट (गोंद)'], ['pin', 'पिन']])
-      : qkField('एक सेट में कितनी शीट', 'per', q.per, 'inputmode="numeric"') + qkSelect('छपाई', 'sides', q.sides, [['1', 'एक तरफ़'], ['2', 'दोनों तरफ़']]) + qkSelect('कलर', 'colours', q.colours, [['1', '1 कलर'], ['2', '2 कलर'], ['4', '4 कलर'], ['5', '5 कलर']]) +
-        qkSelect('कागज़', 'paper', q.paper, qkPaperOpts()) + qkSelect('जीएसएम', 'gsm', q.gsm, qkGsmOpts(q.paper)) + qkSelect('लैमिनेशन', 'lam', q.lam, [['none', 'नहीं'], ['gloss', 'ग्लॉस'], ['matt', 'मैट']])) +
-      qkField('मुनाफ़ा %', 'profit', q.profit) + qkField('जीएसटी %', 'gst', q.gst) + '</div></section>';
-    const rates = '<details class="panel module-panel calc-panel"><summary><b>रेट सूची (अपने रेट यहाँ भरो)</b></summary><p class="muted">' + QK_RATES_NOTE + '</p><div class="grid-form">' +
-      rf('डुप्लेक्स ₹/किलो', 'duplex') + rf('आर्ट पेपर ₹/किलो', 'art') + rf('आर्ट कार्ड ₹/किलो', 'artcard') + rf('मैपलिथो ₹/किलो', 'maplitho') + rf('प्लेट ₹ (एक)', 'plate') + rf('ऑफ़सेट छपाई ₹/1000', 'offPrint') +
-      rf('डिजिटल कलर ₹/साइड', 'digCol') + rf('डिजिटल ब्लैक-व्हाइट ₹/साइड', 'digBw') + rf('ग्लॉस ₹/वर्ग फ़ीट', 'lamGloss') + rf('मैट ₹/वर्ग फ़ीट', 'lamMatt') + rf('परफ़ेक्ट बाइंडिंग ₹/किताब', 'bindPerfect') + rf('पिन बाइंडिंग ₹/किताब', 'bindPin') +
-      rf('वेस्ट %', 'wastePct') + rf('ऑफ़सेट वेस्ट शीट/फ़ॉर्म', 'offWaste') + rf('डिजिटल वेस्ट शीट', 'digWaste') + rf('ऑफ़सेट मशीन अधिकतम (चौ×ऊँ)', 'offMax') + rf('डिजिटल मशीन अधिकतम (चौ×ऊँ)', 'digMax') + rf('कागज़ की साइज़ (कॉमा से)', 'parents') + '</div></details>';
-    return '<main class="content section-page theme-calculator calc-page">' + sectionHeading('calculator', '<button type="button" class="btn outline compact" data-qk-act="full">विस्तृत कैलकुलेटर</button>') +
-      '<div class="calc-layout"><div class="stack calc-form">' + form + rates + '</div><section class="panel module-panel stack calc-panel calc-result"><header class="stack calc-result-head"><h2>कोटेशन</h2></header><div class="stack calc-result-body" data-qk-result>' + qkResultHtml() + '</div></section></div></main>';
+    const kinds = Object.keys(QK_TYPES).map(key => [key, t('qkType' + key.charAt(0).toUpperCase() + key.slice(1))]).concat((q.customs || []).map(item => ['c:' + item.id, item.name]), [['new', t('qkTypeNew')]]);
+    const dims = qkDims(q);
+    const fields = (beh === 'box'
+      ? qkField(w2('qkL'), 'l', q.l) + qkField(w2('qkBoxW'), 'w', q.w) + qkField(w2('qkBoxH'), 'h', q.h) + '<label>' + w('qkBlank') + '<output>' + h(t('qkBlankNote', { w: Number(dims[0].toFixed(2)), h: Number(dims[1].toFixed(2)) })) + '</output></label>'
+      : qkField(w2('qkW'), 'w', q.w) + qkField(w2('qkH'), 'h', q.h)) + qkField(w2(type.qty), 'qty', q.qty, 'inputmode="numeric"') +
+      (beh === 'book' ? qkField(w2('qkPages'), 'pages', q.pages, 'inputmode="numeric"') + qkSelect(w2('qkInCol'), 'inCol', q.inCol, [['bw', t('qkBw')], ['col', t('qkColour')]]) + qkSelect(w2('qkInPaper'), 'inPaper', q.inPaper, qkPaperOpts()) + qkSelect(w2('qkInGsm'), 'inGsm', q.inGsm, qkGsmOpts(q.inPaper)) +
+          qkSelect(w2('qkCoverGsm'), 'coverGsm', q.coverGsm, qkGsmOpts('artcard')) + qkSelect(w2('qkCoverLam'), 'coverLam', q.coverLam, qkLamOpts())
+        : (type.per ? qkField(w2('qkPer'), 'per', q.per, 'inputmode="numeric"') : '') + (beh === 'box' ? '' : qkSelect(w2('qkSides'), 'sides', q.sides, [['1', t('qkOneSide')], ['2', t('qkTwoSides')]])) +
+          qkSelect(w2('qkColours'), 'colours', q.colours, [['1', t('qkCol1')], ['2', t('qkCol2')], ['4', t('qkCol4')], ['5', t('qkCol5')]]) + qkSelect(w2('qkPaper'), 'paper', q.paper, qkPaperOpts()) + qkSelect(w2('qkGsm'), 'gsm', q.gsm, qkGsmOpts(q.paper)) + qkSelect(w2('qkLam'), 'lam', q.lam, qkLamOpts())) +
+      qkSelect(w2('qkLamBy'), 'lamBy', q.lamBy, qkByOpts()) + qkSelect(w2('qkMethod'), 'method', q.method, [['auto', t('qkAuto')], ['offset', t('qkOffset')], ['digital', t('qkDigital')], ['out', t('qkOutPrint')]]) + qkField(w2('qkProfit'), 'profit', q.profit) + qkField(w2('qkGst'), 'gst', q.gst);
+    const saveBox = '<div class="grid-form"><label>' + w('qkSaveName') + '<input data-qk-newname autocomplete="off"></label><div><button type="button" class="btn outline compact" data-qk-act="save-type">' + w('qkSaveBtn') + '</button>' + (qkCustom(q) ? ' <button type="button" class="btn outline compact danger" data-qk-act="del-type">' + w('qkDelType') + '</button>' : '') + '</div></div>';
+    const form = '<section class="panel module-panel stack calc-panel"><header><h2>' + w('qkJobHead') + '</h2><p class="muted">' + w('qkIntro') + '</p></header><div class="grid-form">' + qkSelect(w2('qkType'), 'kind', q.kind, kinds) + qkField(w2('qkName'), 'title', q.title, 'data-title-case') + fields + '</div></section>' +
+      '<section class="panel module-panel stack calc-panel">' + qkStepsHtml(q) + '<h3 class="calc-group-heading">' + w('qkSaveType') + '</h3>' + saveBox + '</section>';
+    const rf = (key, field) => qkField(w2(key), 'r:' + field, r[field], 'inputmode="decimal"');
+    const rates = '<details class="panel module-panel calc-panel"><summary><b>' + w('qkRatesHead') + '</b></summary><p class="muted">' + w('qkRatesNote') + '</p><div class="grid-form">' +
+      rf('qkRDuplex', 'duplex') + rf('qkRArt', 'art') + rf('qkRArtcard', 'artcard') + rf('qkRMaplitho', 'maplitho') + rf('qkRPlate', 'plate') + rf('qkROffPrint', 'offPrint') + rf('qkRDigCol', 'digCol') + rf('qkRDigBw', 'digBw') + rf('qkROutPrint', 'outPrint') +
+      rf('qkRLamGloss', 'lamGloss') + rf('qkRLamMatt', 'lamMatt') + rf('qkRLamGlossOut', 'lamGlossOut') + rf('qkRLamMattOut', 'lamMattOut') + rf('qkRWastePct', 'wastePct') + rf('qkROffWaste', 'offWaste') + rf('qkRDigWaste', 'digWaste') + rf('qkROffMax', 'offMax') + rf('qkRDigMax', 'digMax') + rf('qkRParents', 'parents') + '</div></details>';
+    return '<main class="content section-page theme-calculator calc-page">' + sectionHeading('calculator', '<button type="button" class="btn outline compact" data-qk-act="full">' + w('qkFull') + '</button>') +
+      '<div class="calc-layout"><div class="stack calc-form">' + form + rates + '</div><section class="panel module-panel stack calc-panel calc-result"><header class="stack calc-result-head"><h2>' + w('qkTitle') + '</h2></header><div class="stack calc-result-body" data-qk-result>' + qkResultHtml() + '</div></section></div></main>';
+  }
+  const w2 = key => t(key);
+  function qkApplyKind(q) {
+    const c = qkCustom(q), type = QK_TYPES[qkBase(q)], src = c ? c.fields : type;
+    for (const key of ['pages', 'inCol', 'inPaper', 'inGsm', 'coverGsm', 'sides']) if (src[key] !== undefined) q[key] = src[key];
   }
   function qkTake(control) {
-    const q = qkState(), field = control.dataset.qk;
-    if (field.startsWith('r:')) state.qkRates[field.slice(2)] = control.value; else q[field] = control.value;
+    const q = qkState();
+    if (control.dataset.qkstep !== undefined) {
+      const [index, field] = control.dataset.qkstep.split(':'), step = qkSteps(q)[Number(index)];
+      if (step) step[field] = control.value;
+    } else {
+      const field = control.dataset.qk;
+      if (field.startsWith('r:')) state.qkRates[field.slice(2)] = control.value; else q[field] = control.value;
+    }
     qkSave();
   }
+  const qkRepaint = () => { const box = app.querySelector('[data-qk-result]'); if (box) box.innerHTML = qkResultHtml(); };
   app.addEventListener('input', event => {
-    if (!event.target?.dataset?.qk || state.page !== 'calculator') return;
-    qkTake(event.target);
-    const box = app.querySelector('[data-qk-result]'); if (box) box.innerHTML = qkResultHtml();
+    const el = event.target;
+    if ((!el?.dataset?.qk && el?.dataset?.qkstep === undefined) || state.page !== 'calculator') return;
+    qkTake(el); qkRepaint();
   });
   app.addEventListener('change', event => {
-    if (!event.target?.dataset?.qk || state.page !== 'calculator') return;
-    qkTake(event.target);
-    if (['kind', 'paper', 'inPaper'].includes(event.target.dataset.qk)) render();
-    else { const box = app.querySelector('[data-qk-result]'); if (box) box.innerHTML = qkResultHtml(); }
+    const el = event.target;
+    if ((!el?.dataset?.qk && el?.dataset?.qkstep === undefined) || state.page !== 'calculator') return;
+    if (el.dataset.qk === 'kind' && el.value === 'new') { state.qk.kind = state.qk.kind; render(); const box = app.querySelector('[data-qk-newname]'); if (box) box.focus(); return; }
+    qkTake(el);
+    if (el.dataset.qk === 'kind') { qkApplyKind(state.qk); qkSave(); render(); return; }
+    if (['paper', 'inPaper'].includes(el.dataset.qk) || el.dataset.qkstep !== undefined) render(); else qkRepaint();
   });
   app.addEventListener('click', event => {
     const control = event.target.closest?.('[data-qk-act]');
     if (!control || state.page !== 'calculator') return;
-    state.calcTab = control.dataset.qkAct === 'quick' ? 'quick' : 'full'; render();
+    const q = qkState(), act = control.dataset.qkAct, index = Number(control.dataset.index);
+    if (act === 'full' || act === 'quick') { state.calcTab = act === 'quick' ? 'quick' : 'full'; render(); return; }
+    if (act === 'step-add') qkSteps(q).push({ name: '', basis: 'piece', inR: '', outR: '', by: 'in' });
+    else if (act === 'step-del') qkSteps(q).splice(index, 1);
+    else if (act === 'save-type') {
+      const name = String(app.querySelector('[data-qk-newname]')?.value || '').trim().slice(0, 40);
+      if (!name) return;
+      const fields = {}; for (const key of ['pages', 'inCol', 'inPaper', 'inGsm', 'coverGsm', 'sides']) fields[key] = q[key];
+      const item = { id: String(Date.now()), name, base: qkBase(q), steps: JSON.parse(JSON.stringify(qkSteps(q))), fields };
+      q.customs = (q.customs || []).concat([item]); q.kind = 'c:' + item.id; q.steps[q.kind] = JSON.parse(JSON.stringify(item.steps));
+      qkSave(); render(); notify(t('qkSaved')); return;
+    } else if (act === 'del-type') { const c = qkCustom(q); if (c) { q.customs = q.customs.filter(item => item !== c); delete q.steps[q.kind]; q.kind = c.base; } }
+    qkSave(); render();
   });
 
   function systemMapSvg() {
@@ -16909,6 +17122,18 @@ window.printCareRuleLog = [["9-Dec-2026","होम: लेजर पट्ट�
           await syncAfterSave();
           render();
           notify(t('billCancelDone'));
+          return;
+        }
+        case 'bill-to-production': {
+          if (!undoBoss()) return;
+          const typed = await askInput(w('billBackProd'), t('billBackProdWarn', { no: control.dataset.bill }), { label: t('editReason'), multiline: true, confirmKey: 'billBackProd', danger: true });
+          if (typed === null) return;
+          const result = await api('apiBillToProduction', state.token, control.dataset.bill, typed);
+          if (!result || !result.ok) throw new Error(t('genericError'));
+          state.delivered = null;
+          await syncAfterSave();
+          render();
+          notify(t('billBackProdDone'));
           return;
         }
         case 'bill-undeliver': {
