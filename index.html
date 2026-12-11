@@ -45,7 +45,15 @@
   var f = document.getElementById('app'), ld = document.getElementById('ld');
   f.addEventListener('load', function () { setTimeout(function () { ld.className = 'hide'; }, 600); });
   setTimeout(function () { ld.className = 'hide'; }, 15000);
-  f.src = src;
+  /* 📱 फ़ोन की ऐप (Android): पूरा ऐप-पन्ना फ़ोन में रखा रहता है (sw.js), इसलिए तुरंत खुलता है; सर्वर से बात पीछे। लॉगिन पहले इसी पन्ने से गुज़र चुका हो (टोकन आईने में आ चुका हो), दो बार खुल न पाए तो पुराना रास्ता (classic=1) */
+  function ls(k) { try { return localStorage.getItem(k) || ''; } catch (x) { return ''; } }
+  var tries = Number(ls('pc_m_try') || 0), phoneApp = /PrintCareApp/.test(navigator.userAgent) && ls('up_token') && !ls('pc_m_block') && !code && !/[?&]classic=1/.test(location.search) && tries < 2;
+  if (phoneApp) { try { localStorage.setItem('pc_m_try', String(tries + 1)); } catch (x) {} location.replace('/desktop/app.html'); } else f.src = src;
+  window.addEventListener('message', function (e) {
+    var m = e.data || {};
+    if (m.pc !== 'store' || !/\.googleusercontent\.com$/.test(String(e.origin || '')) || !/^(up_token|up_rem|up_lang2|pc_lastU|pc_m_block)$/.test(String(m.k))) return;
+    try { if (m.v) localStorage.setItem(m.k, String(m.v)); else localStorage.removeItem(m.k); } catch (x) {}
+  });
   if (code && history.replaceState) history.replaceState(null, '', location.pathname);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
