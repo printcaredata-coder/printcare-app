@@ -17324,7 +17324,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
   function apkWatch() {
     if (child || !window.pcAndroid) return;
     const mine = parseFloat(String(navigator.userAgent).split('PrintCareApp/')[1]) || 0;
-    fetch('/android/version.json?t=' + Date.now(), { cache: 'no-store' }).then(reply => reply.json()).then(latest => {
+    fetch('https:' + String.fromCharCode(47, 47) + 'app.priniva.in/android/version.json?t=' + Date.now(), { cache: 'no-store' }).then(reply => reply.json()).then(latest => {
       apkLatest = parseFloat(latest.version) > mine ? latest : null;
       apkMark();
     }).catch(() => {});
