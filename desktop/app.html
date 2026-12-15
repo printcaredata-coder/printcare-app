@@ -3840,7 +3840,7 @@ window.printCareWords = {
   pcDeliveredQty: ['डिलीवर मात्रा', 'Delivered quantity'],
   pcOrderTotal: ['ऑर्डर का मूल्य', 'Order value'],
   pcDeliveredTotal: ['डिलीवर काम का मूल्य', 'Delivered work value'],
-  sbGst: ['GST', 'GST'], sbExtra: ['फ्रेट / राउंड-ऑफ', 'Freight / round-off'],
+  sbGst: ['GST', 'GST'], sbFreight: ['फ्रेट','Freight'], sbFreightGst: ['फ्रेट पर GST','GST on freight'], sbRound: ['राउंड-ऑफ','Round-off'], sbExtra: ['फ्रेट / राउंड-ऑफ', 'Freight / round-off'],
   pcOrderBalance: ['ऑर्डर मूल्य से पेमेंट घटाकर', 'Order value less payments'],
   pcRawPages: ['असली पेज', 'Actual pages'],
   pcChargePages: ['चार्ज वाले पेज', 'Chargeable pages'],
@@ -11663,7 +11663,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const notes = (bill.notes || []).map(entry => '<li><span><strong>' + h(entry.no) + '</strong> · ' + h(dateText(entry.date)) + (entry.accNo ? ' · ' + nameText(entry.accNo) : '') + ' · ' + nameText(entry.reason) + (entry.newBill ? ' → ' + h(entry.newBill) : '') + '</span><strong>' + h(money(entry.total)) + '</strong></li>').join('');
     const freightOk = !bill.pakka || !bill.at || (Date.now() - new Date(String(bill.at).replace(' ', 'T')).getTime()) <= 24 * 3600 * 1000;
     const buttons = dead ? '' : bill.pakka ? (freightOk ? orOpenBtn('orFreightEdit', 'freight', orAttr('bill', no), 'primary') : '') + orOpenBtn('orCreditNote', 'credit', orAttr('bill', no)) + orOpenBtn('orDebitNote', 'debit', orAttr('bill', no)) + ((bill.notes || []).length ? '' : orOpenBtn('orReplaceTitle', 'replace', orAttr('bill', no)))
-      : bill.gstBill ? orOpenBtn('orMakePakka', 'pakka', orAttr('bill', no), 'primary') : '<span class="muted">' + w('orNoGstBill') + '</span>';
+      : orOpenBtn('orFreightEdit', 'freight', orAttr('bill', no), 'primary') + (bill.gstBill ? orOpenBtn('orMakePakka', 'pakka', orAttr('bill', no), 'primary') : '<span class="muted">' + w('orNoGstBill') + '</span>');
     return '<section class="subpanel stack" data-or-bill><div class="row spread"><h3>' + w('orBillKind') + '</h3>' + chip + '</div>' + (bill.pakka ? '<p class="muted">' + w('orLockedNote') + '</p>' : '') + numbers + link('orReplaces', bill.replaces) + link('orReplacedBy', bill.replacedBy) +
       (notes ? '<ul class="ov-list">' + notes + '</ul>' : '') + '<div class="row">' + buttons + '</div></section>';
   }
@@ -18654,9 +18654,12 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
       const date = b.deliveredOn || b.date, iso = isoOfDate(date);
       if (!inRange(iso)) continue;
       const tax = Number(b.tax) || 0, sub = Number(b.subtotal) || 0, rest = Math.round(((Number(b.total) || 0) - sub - tax) * 100) / 100;
-      const rate = sub ? Math.round(tax / sub * 1000) / 10 : 0;
-      if (tax) out.push({ iso, kind: 'gst', date, name: w('sbGst') + ' ' + rate + '% · ' + w('billNumber') + ' ' + b.no, total: tax });
-      if (rest) out.push({ iso, kind: 'gst', date, name: w('sbExtra') + ' · ' + w('billNumber') + ' ' + b.no, total: rest });
+      const freight = Number(b.freight) || 0, fRate = Number((b.info || {}).freightGst) || 0, fTax = Math.round(freight * fRate) / 100, itemTax = Math.round((tax - fTax) * 100) / 100, round = Math.round((rest - freight) * 100) / 100;
+      const rate = sub ? Math.round(itemTax / sub * 1000) / 10 : 0, tail = ' · ' + w('billNumber') + ' ' + b.no;
+      if (itemTax) out.push({ iso, kind: 'gst', date, name: w('sbGst') + ' ' + rate + '%' + tail, total: itemTax });
+      if (freight) out.push({ iso, kind: 'gst', date, name: w('sbFreight') + tail, total: freight });
+      if (fTax) out.push({ iso, kind: 'gst', date, name: w('sbFreightGst') + ' ' + fRate + '%' + tail, total: fTax });
+      if (round) out.push({ iso, kind: 'gst', date, name: w('sbRound') + tail, total: round });
     }
     return out;
   }
