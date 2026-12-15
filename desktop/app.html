@@ -3701,6 +3701,7 @@ window.printCareWords = {
   "orFreightNote": ["पक्का बिल बनने के 24 घंटे के अंदर ही फ्रेट बदल सकते हैं; उसके बाद बिल रिप्लेस करना होगा। फ्रेट पर GST लगाना है या नहीं, यहाँ चुनें।","A final bill can be edited for freight only within 24 hours; after that, replace the bill. Choose here whether GST applies on freight."],
   "freightGstAsk": ["⚠ फ्रेट पर GST","⚠ GST on freight"],
   "freightGstNo": ["GST नहीं","No GST"],
+  "freightNoteLbl": ["कूरियर / फ्रेट का ब्योरा (जैसे 80*20KG=1600)","Courier note (e.g. 80*20KG=1600)"],
   "orDebitNote": ["डेबिट नोट","Debit note"],
   "orBillLine": ["बिल की पंक्ति","Bill line"],
   "orNoteAmount": ["रकम (GST से पहले)","Amount before GST"],
@@ -11640,8 +11641,8 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
   }
   const freightGstSelect = (on, hot) => '<label' + (hot ? ' class="freight-gst-hot" style="outline:2px solid #d97706;border-radius:6px;padding:2px 6px"' : '') + '>' + w('freightGstAsk') + '<select name="freightGst">' + [[0, t('freightGstNo')], [5, '5%'], [12, '12%'], [18, '18%'], [28, '28%']].map(o => orOption(o[0], h(o[1]), Number(on) === o[0])).join('') + '</select></label>';
   function orFreightDialog(bill) {
-    orBox(t('orFreightEdit'), '<p class="muted">' + w('orFreightNote') + '</p><div class="grid-form">' + orNum('freight', 'freight', bill.freight) + freightGstSelect(Number((bill.info || {}).freightGst) || 0, true) + orText('editReason', 'reason', '', 'maxlength="300" required') + '</div><div class="row">' + orActBtn('save', 'ok') + '</div>', async (act, box) => {
-      const result = await orCall('apiBillFreightEdit', billId(bill), { freight: orVal(box, 'freight'), gst: orVal(box, 'freightGst'), reason: orVal(box, 'reason') });
+    orBox(t('orFreightEdit'), '<p class="muted">' + w('orFreightNote') + '</p><div class="grid-form">' + orNum('freight', 'freight', bill.freight) + freightGstSelect(Number((bill.info || {}).freightGst) || 0, true) + orText('freightNoteLbl', 'note', (bill.info || {}).freightNote || '', 'maxlength="80"') + orText('editReason', 'reason', '', 'maxlength="300" required') + '</div><div class="row">' + orActBtn('save', 'ok') + '</div>', async (act, box) => {
+      const result = await orCall('apiBillFreightEdit', billId(bill), { freight: orVal(box, 'freight'), gst: orVal(box, 'freightGst'), note: orVal(box, 'note'), reason: orVal(box, 'reason') });
       await orSaved(box, billId(bill) + ' · ' + money(result.bill.total));
     });
   }
@@ -15950,7 +15951,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const noBill = r2(co.work - co.workBilled - co.pending);
     const tl = cpState.view.tally.totals;
     return '<div class="cp-strip">' +
-      (farid ? group('tally', 'tlHead', cpState.view.tally.has ? tile('tlOpen', tl.opening) + op('+') + tile('tlDebit', tl.debit) + op('−') + tile('tlCredit', tl.credit) + op('=') + tile('tlDue', tl.closing, 'total') : '<small>' + w('tlNone') + '</small>') : '') +
+      (farid && cpState.view.tally.has ? group('tally', 'tlHead', cpState.view.tally.has ? tile('tlOpen', tl.opening) + op('+') + tile('tlDebit', tl.debit) + op('−') + tile('tlCredit', tl.credit) + op('=') + tile('tlDue', tl.closing, 'total') : '<small>' + w('tlNone') + '</small>') : '') +
       group('cash', 'cdgMoney', tile('cdsOld', co.opening) + op('+') + billsTile + op('−') + tile('cpPaidNow', co.paid) + op('=') + tile('cpBalNow', co.balance, 'sum')) +
       (farid ? group('paper', 'cdgPaper', tile('cpTook', st.book.took) + op('−') + tile('cpDone', st.book.done) + op('=') + tile('cdsPaperLeft', paperLeft, 'sum', list([['cpOfPaper', st.hints.amount]]))) : '') +
       group('work', 'cdgWork', tile('cdsWork', co.work, '', list([['cpMonthWork', co.monthWork]])) + op('−') + tile('cdsWorkBilled', co.workBilled) + (noBill > 0.5 ? op('−') + tile('cdsNoBill', noBill) : '') + op('=') +
@@ -16183,7 +16184,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const stockForm = '<form class="grid-form" data-form="cp-stock">' + field('colDate', 'date', 'type="date" required value="' + today + '"') + field('cpBillNo', 'billNo', 'list="cp-bills" maxlength="60"') + field('cpItem', 'item', 'required maxlength="120"') + field('cpSize', 'size', 'maxlength="40"') + field('cpGsm', 'gsm', 'maxlength="20"') + field('cpQty', 'qty', 'required ' + decimal(3)) + field('cpUnit', 'unit', 'maxlength="20"') + field('cpNote', 'note', 'maxlength="300"') + billList + '<button type="submit" class="btn primary">' + w('cpAddStock') + '</button></form>';
     const coNow = view.settle.companies.find(c => c.key === cpState.co);
     if (!coNow) return '';
-    const isFaridNow = coNow.key === 'farid', tabKeys = isFaridNow ? ['money', 'bills', 'settle', 'work', 'final', 'tally'] : ['money', 'work', 'final'];
+    const isFaridNow = coNow.key === 'farid', tabKeys = isFaridNow ? ['money', 'bills', 'settle', 'work', 'final'].concat(cpState.view.tally.has ? ['tally'] : []) : ['money', 'work', 'final'];
     const tab = tabKeys.includes(cpState.tab) ? cpState.tab : 'money';
     const subTabs = tab === 'tally' ? tlSubs() : tab === 'bills' || tab === 'settle' ? [['bills', 'cpTabBills'], ['settle', 'cpTabSettleBook']].map(([key, word]) => '<button type="button" role="tab" class="btn ' + (tab === key ? 'primary' : 'outline') + '" aria-selected="' + (tab === key) + '" data-cp-tab="' + key + '">' + w(word) + '</button>').join('') : '';
     const bulk = '<div class="cp-bulk"><label class="btn outline compact">' + w('cpBulk') + '<input type="file" accept=".csv" data-cp-file hidden></label><small class="muted">' + w('cpBulkHint') + '</small></div>';
@@ -18288,7 +18289,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     return '<section class="panel module-panel"><h2>' + w('billPreview') + ' · ' + nameText(draft.client) + '</h2><p>' + w('freightNoTax') + '</p><p>' + w('itemTaxUpdate') + '</p>' +
       '<form class="stack" data-form="bill-create"><div class="grid-form"><label>' + w('address') + '<textarea name="address">' + h(draft.address) + '</textarea></label>' +
       inputValue('gstin', 'gstin', draft.gstin) + inputValue('vehicleNo', 'vehicle', draft.vehicle || '', 'maxlength="20" autocomplete="off"') + inputValue('billDate', 'date', draft.date, 'required type="date" max="' + deliveryToday() + '"') + (orRules() ? '</div>' + orPakkaFields() : '<label>' + w('pi_invoiceNo') + '<input data-info="invoiceNo" maxlength="40" autocomplete="off"></label><label>' + w('pi_eway') + '<input data-info="eway" maxlength="40" autocomplete="off"></label></div>') +
-      draft.lines.map(line => billLineFields(line) + cpActualField(draft.client)).join('') + '<details class="bill-print-info"><summary>' + w('piHead') + '</summary><div class="stack">' + billInfoFields(draft) + '</div></details><div class="grid-form">' + inputValue('freight', 'freight', draft.freight || '', decimal(2)) + freightGstSelect(0, true) + '</div>' +
+      draft.lines.map(line => billLineFields(line) + cpActualField(draft.client)).join('') + '<details class="bill-print-info"><summary>' + w('piHead') + '</summary><div class="stack">' + billInfoFields(draft) + '</div></details><div class="grid-form">' + inputValue('freight', 'freight', draft.freight || '', decimal(2)) + freightGstSelect(0, true) + '<label>' + w('freightNoteLbl') + '<input data-info="freightNote" maxlength="80" autocomplete="off"></label></div>' +
       '<p><output data-bill-totals></output></p><div class="row">' + submit('createBill') + button('cancel', 'cancel-bill', 'outline') + '</div></form></section>';
   }
 
@@ -18384,7 +18385,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
         groups.set(key, group);
       }
       if (freightTax) groups.set('freight|' + freightRate, { hsn: '9965', rate: freightRate, value: freight, tax: freightTax });
-      return { buyerCode, buyerState: states[buyerCode] || '', kind, gross, discount, tax, freight, total, roundOff, taxes, groups: [...groups.values()] };
+      return { buyerCode, buyerState: states[buyerCode] || '', kind, gross, discount, tax, freight, freightRate, freightNote: String((bill.info || {}).freightNote || ''), total, roundOff, taxes, groups: [...groups.values()] };
     };
     const wraps = text => String(text || '').split('\n').reduce((t, part) => t + Math.max(1, Math.ceil(part.length / 34)), 0);
     const weight = line => 5.5 + 4.2 * ((line.desc ? 1 : 0) + (line.narration ? wraps(line.narration) : 0) + (line.extra ? Math.ceil(line.extra.length / 34) : 0));
@@ -18489,8 +18490,10 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const units = new Set(rows.map(row => row.unit));
     const totalQty = units.size === 1 ? quantity(rows.reduce((t, row) => t + row.line.qty, 0)) + ' ' + rows[0].unit : '';
     const signed = value => value < 0 ? '(-)' + T.num(-value) : T.num(value);
-    const closing = extraRow('', T.num(s.gross), 'inv-sub') + (s.discount ? extraRow('Less : DISCOUNT', '(-)' + T.num(s.discount)) : '') + s.taxes.map(([name, value]) => extraRow(name, T.num(value))).join('') +
-      (s.freight ? extraRow('FREIGHT', T.num(s.freight)) : '') + (s.roundOff ? extraRow('ROUND OFF', signed(s.roundOff)) : '');
+    const courier = '<tr class="inv-extra"><td></td><td class="inv-r"><strong><em>COURIER CHARGE</em></strong>' + (s.freightNote ? '<em class="inv-narration">' + h(s.freightNote) + '</em>' : '') + '</td><td>' + (s.freightRate ? '9965' : '') + '</td><td></td><td></td><td></td><td class="inv-r"><strong>' + h(T.num(s.freight)) + '</strong></td></tr>';
+    const taxedFreight = s.freight && s.freightRate;
+    const closing = (taxedFreight ? courier + extraRow('', T.num(s.gross - s.discount + s.freight), 'inv-sub') : extraRow('', T.num(s.gross), 'inv-sub')) + (s.discount ? extraRow('Less : DISCOUNT', '(-)' + T.num(s.discount)) : '') + s.taxes.map(([name, value]) => extraRow(name, T.num(value))).join('') +
+      (s.freight && !taxedFreight ? courier : '') + (s.roundOff ? extraRow('ROUND OFF', signed(s.roundOff)) : '');
     const split = s.kind === 'SPLIT', taxNames = split ? ['CGST', 'SGST'] : [s.kind];
     const taxParts = group => { if (!split) return [[group.rate, group.tax]]; const half = Math.round((group.tax / 2 + Number.EPSILON) * 100) / 100; return [[group.rate / 2, half], [group.rate / 2, Math.round((group.tax - half + Number.EPSILON) * 100) / 100]]; };
     const columnTotal = index => s.groups.reduce((t, group) => t + taxParts(group)[index][1], 0);
@@ -24933,7 +24936,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
           const billed = await latestData('apiLedger', state.ledger);
           const shape = list => list.map(line => line.job + ':' + Number(line.qty)).sort().join('|');
           if (!await confirmRepeat(billed.bills, date.value, old => sameText(old.client, state.billDraft.client) && shape(old.lines || []) === shape(lines), old => old.no + ' · ' + money(old.total))) return;
-          const { bill } = await api('apiBillCreate', state.token, { client: state.billDraft.client, address: address.value, gstin: gstin.value, vehicle: vehicle.value, date: date.value, freight: Number(freight.value), freightGst: Number(form.elements.freightGst?.value) || 0, lines, info: readBillInfo(form), ...(orRules() ? { pakka: orPakkaValues(form) } : {}) });
+          const { bill } = await api('apiBillCreate', state.token, { client: state.billDraft.client, address: address.value, gstin: gstin.value, vehicle: vehicle.value, date: date.value, freight: Number(freight.value), freightGst: Number(form.elements.freightGst?.value) || 0, freightNote: form.querySelector('[data-info="freightNote"]')?.value || '', lines, info: readBillInfo(form), ...(orRules() ? { pakka: orPakkaValues(form) } : {}) });
           views[viewIndex - 1] = { ...captureView(), values: viewKeys.map(key => key === 'billDraft' ? null : key === 'billNo' ? '' : state[key]), forms: [] };
           state.billDraft = null;
           state.billNo = bill.no;
