@@ -3345,6 +3345,20 @@ dialog.pb-dlg[open] { display: flex; flex-direction: column; gap: 8px; }
 #staff-panel.as-own-pc [data-panel-close] { opacity: 0.55; min-height: 28px; padding: 2px 8px; }
 #staff-panel.as-own-pc [data-panel-close]:hover, #staff-panel.as-own-pc [data-panel-close]:focus { opacity: 1; }
 
+/* 📒 क्लैपजॉय अकाउंटेंट लेजर */
+.cp-strip .cp-eq.tally { grid-column: 1 / -1; }
+.cp-strip .cp-eq.tally h3 { background: #0f5f73; }
+.tl-gstbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.tl-rate { width: 5.2em; text-align: right; padding: 2px 4px; }
+.tl-rate.own { background: #fff4cf; border-color: #c9a227; }
+.tl-fy th, .tl-yh { background: #e8f0f3; color: #0f5f73; text-align: left; }
+.tl-yh { margin: 12px 0 4px; padding: 4px 8px; border-radius: 6px; }
+.tl-open td { font-weight: 700; background: #f6f6f6; }
+.tl-top { margin: 0 0 6px; }
+.tl-gstbar label { white-space: nowrap; }
+/* पूरा-देखो खुली हो तो आधी-आधी स्क्रीन की दूसरी कंपनी का हिस्सा ऊपर न झाँके */
+body.tbl-full-on .cp-split > .cp-half:not(:has(.tbl-full)) { visibility: hidden; }
+
 
 .pc-boot-hide { visibility: hidden; }
 </style>
@@ -4670,6 +4684,46 @@ window.printCareWords = {
   cpFullScreen: ['पूरी स्क्रीन', 'Full screen'], cpHalfScreen: ['आधी-आधी (दोनों कंपनी)', 'Both side by side'],
   cpPrintTab: ['सिर्फ़ यह टैब छापें', 'Print only this tab'], cpPrintTabShort: ['प्रिंट', 'Print'], cdSettleHead: ['पेपर एडजस्टमेंट खाता', 'Paper adjustment ledger'], cdChallan: ['चालान', 'Challan'], cdSettleLeft: ['बची एडजस्टमेंट', 'Balance to be adjusted'], cdRate: ['रेट', 'Rate'], cdBillRate: ['बिल रेट', 'Billed rate'], cdOrdersHead: ['ऑर्डर, बिल और पेमेंट', 'Orders, bills and payments'], cdJobsHead: ['ऑर्डर', 'Orders'],
   cpGrpOld: ['पुराना बैलेंस (30 नवंबर तक)', 'Old balance (up to 30 Nov)'],
+  tlHead: ['अकाउंटेंट की लेजर', 'Accountant ledger'],
+  tlNone: ['अकाउंटेंट की लेजर अभी चढ़ी नहीं है।', 'The accountant ledger is not loaded yet.'],
+  tlOpen: ['ओपनिंग (1 अप्रैल 2025)', 'Opening (1 Apr 2025)'],
+  tlDebit: ['बिल (डेबिट)', 'Bills (debit)'],
+  tlColDebit: ['डेबिट', 'Debit'],
+  tlColCredit: ['क्रेडिट', 'Credit'],
+  tlCredit: ['पेमेंट और कटौती (क्रेडिट)', 'Payments and set-offs (credit)'],
+  tlDue: ['आज का बकाया', 'Balance due'],
+  tlTabBills: ['बिल सूची', 'Bill list'],
+  tlTabPays: ['पेमेंट और कटौती', 'Payments and set-offs'],
+  tlTabBook: ['पूरी लेजर', 'Full ledger'],
+  tlYear: ['वित्त वर्ष', 'Financial year'],
+  tlBillsWord: ['बिल', 'bills'],
+  tlBillNo: ['बिल नंबर', 'Bill no.'],
+  tlTotal: ['कुल रकम (GST सहित)', 'Total (with GST)'],
+  tlRate: ['GST दर %', 'GST rate %'],
+  tlBase: ['बेस रकम', 'Base amount'],
+  tlGstAmt: ['GST रकम', 'GST amount'],
+  tlFile: ['असली बिल', 'Original bill'],
+  tlSee: ['देखो', 'View'],
+  tlAttach: ['बिल लगाओ', 'Attach bill'],
+  tlFilesDone: ['बिल लगे', 'bills attached'],
+  tlGstAll: ['सब बिलों की चलती GST दर', 'GST rate for all bills'],
+  tlGstSave: ['सेव', 'Save'],
+  tlGstHint: ['जिस बिल की दर अलग हो, उसी बिल की दर बदलो; असली बिल आने पर सही करो।', 'Change the rate on a single bill if it differs; correct it when the real bill arrives.'],
+  tlAccount: ['विवरण', 'Particulars'],
+  tlType: ['किस्म', 'Vch type'],
+  tlVch: ['वाउचर नंबर', 'Vch no.'],
+  tlBal: ['बाकी', 'Balance'],
+  tlOpenRow: ['ओपनिंग बैलेंस', 'Opening balance'],
+  tlCloseRow: ['क्लोज़िंग बैलेंस (हमें लेना)', 'Closing balance (receivable)'],
+  tlAsOn: ['आख़िरी एंट्री', 'last entry'],
+  tlSourceNote: ['अकाउंटेंट की Tally लेजर से', 'from the accountant Tally ledger'],
+  tlKSale: ['बिक्री बिल', 'Sales'],
+  tlKReceipt: ['पेमेंट आया', 'Receipt'],
+  tlKNote: ['क्रेडिट नोट', 'Credit note'],
+  tlKJournal: ['जर्नल', 'Journal'],
+  tlKPurchase: ['खरीद', 'Purchase'],
+  tlSheetTitle: ['लेजर खाता', 'Ledger Account'],
+  tlSheetPeriod: ['{from} से {to}', '{from} to {to}'],
   cdsOld: ['पुराना बैलेंस (30 नवंबर)', 'Old balance (30 Nov)'], cdsPaperLeft: ['पेपर बचा', 'Paper left'], cdsWork: ['कुल आया काम', 'Total work'], cdsWorkBilled: ['बिल बन चुका', 'Billed'], cdsBillsOnly: ['नए बिल', 'New bills'], cdsBase: ['बेस रकम', 'Base'], cdsGst: ['GST', 'GST'], cdsRest: ['बाकी बिलिंग', 'Balance billing'], cdsGstLater: ['+ GST 5% बिल बनने पर लगेगा', '+ 5% GST when billed'], cdsBills: ['नए बिल (GST सहित)', 'New bills (with GST)'], cdsDue: ['कुल लेना (GST सहित)', 'Total due (with GST)'], cdsPend: ['बिल बाकी काम', 'Yet to bill'], cdsNoBill: ['बिना बिल पूरा', 'Done without bill'], cdgMoney: ['पैसे का हिसाब', 'Money'], cdgPaper: ['पेपर का हिसाब', 'Paper'], cdgWork: ['काम का हिसाब (बिना GST)', 'Work (without GST)'], cdgDue: ['आख़िरी हिसाब', 'Final'],
   cpTapToSee: ['दबाकर सूची देखें', 'Click to see the list'],
   cdsGst5: ['GST 5%', 'GST 5%'], cdsRestNet: ['पेपर के बाद', 'After paper'], cdsDueHint: ['लेजर बैलेंस + बाकी बिलिंग (GST 5% सहित)', 'Ledger balance + balance billing with 5% GST'], cdRestBill: ['बाकी बिलिंग', 'Balance billing'], cdGst5: ['जोड़ें: बाकी बिलिंग पर GST 5%', 'Add: GST @5% on balance billing'], cdWhyGst: ['आज का बकाया {bal} + बाकी बिलिंग {rest} + GST 5% {gst}', 'Balance due today {bal} + balance billing {rest} + GST @5% {gst}'],
@@ -4709,6 +4763,8 @@ window.printCareWords = {
   cpLoose: ['बिना चालान वाले पेपर बिल: {n}, बेस {sum}', 'Paper bills without a challan: {n}, base {sum}'], cpAssignHint: ['ख़ाली छोड़ने पर बिल चालान से हट जाता है।', 'Leave blank to remove from the challan.'], cpPickBills: ['इस चालान में जोड़ने वाले बिलों पर निशान लगाओ।', 'Tick the bills to add to this challan.'], cpPicked: ['चुने {n} बिल, बेस {sum}', '{n} bills picked, base {sum}'], cpNoLoose: ['कोई बिल बिना चालान के नहीं बचा।', 'No bill is left without a challan.'],
   cpDeleteAsk: ['यह एंट्री हटानी है? (सिर्फ़ इसी पन्ने से हटेगी)', 'Delete this entry? (only from this page)'],
   ruleClapPaperTitle: ['क्लैपजॉय पेपर', 'Clapjoy paper'],
+  ruleClapTallyTitle: ['क्लैपजॉय की अकाउंटेंट लेजर', 'Clapjoy accountant ledger'],
+  ruleClapTally: ['क्लैपजॉय फ़रीदाबाद पन्ने पर "अकाउंटेंट की लेजर": अकाउंटेंट की Tally लेजर के बिल, पेमेंट, क्रेडिट नोट और बाकी एंट्री, तारीख वार और साल वार, आज के बकाये के साथ। यह ऐप के आम लेजर, पेमेंट और बिलिंग से अलग है; उनमें इससे कुछ नहीं जुड़ता या बदलता। बिल की डिटेल (माल) नहीं है, इसलिए GST रकम पक्की नहीं: सब बिलों पर चलती दर (शुरू में 5%) मानकर बिल का बेस और GST अलग दिखते हैं। चलती दर ऊपर से बदलो; किसी बिल की दर अलग हो तो उसी बिल की दर बदलो (पीला निशान); ख़ाली करने पर बिल फिर चलती दर पर। हर बिल पर असली बिल (PDF या फ़ोटो) लगाओ। नई लेजर आने पर वही एंट्री दोबारा नहीं चढ़ती, सिर्फ़ नई चढ़ती हैं।', 'Clapjoy Faridabad page, Accountant ledger: bills, payments, credit notes and other entries from the accountant Tally ledger, by date and year, with the balance due. Separate from the normal ledger, payments and billing: nothing is added to or changed in them. Bill details are not available, so GST is an estimate: one running rate (5% to start) is assumed to show base and GST. Change the running rate on top; if one bill differs, change that bill (yellow mark); clear it to return to the running rate. Attach the real bill (PDF or photo) to each bill. Importing a newer ledger skips entries already there.'],
   ruleCardPersonalTitle: ['साझा कार्ड और पर्सनल ख़र्च', 'Shared card and personal expenses'],
   ruleCardPersonal: ['साझा कार्ड (जैसे ICICI 8001) सुमित और नितिन दोनों चलाते हैं। जो ख़र्च "नितिन पर्सनल" या "सुमित पर्सनल" है, वह सिर्फ़ उसी को दिखता है जिसका है; दूसरे की सूची, कुल और बैलेंस में वह रकम नहीं जुड़ती। गलत हो तो मालिक या भावना पंक्ति पर "🛠 ठीक करें" से किसके हाथ से और किसके लिए बदल सकते हैं (रकम नहीं); कारण लिखना ज़रूरी है और इतिहास में दर्ज होता है।', 'The shared card is used by Sumit and Nitin. A personal expense is seen only by its owner and is not added to others\' lists, totals or balances. The owner or Bhavna can correct holder and purpose with "Fix"; a reason is required and is recorded in history.'],
   rulePayAccountsTitle: ['पार्टी से पेमेंट: किस खाते में आई', 'Party payment: which account received it'],
@@ -7685,7 +7741,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
   const homeImages = { readyStock: 'hero-printing', calculator: 'billing' };
   const ruleKeys = ['ruleRound', 'ruleObOrder', 'ruleObComplete', 'ruleObBill', 'ruleObLedger', 'ruleObDelete', 'rulePhoneHome', 'ruleSearch', 'ruleSearchAuto', 'ruleSearchSteps', 'ruleSearchKnow', 'ruleSearchMiss', 'ruleSearchLearn', 'ruleDocRead', 'ruleProd', 'ruleFlow', 'ruleDelivered', 'ruleFresh', 'ruleOutbox', 'ruleDup', 'ruleNotif', 'ruleDigest', 'ruleTitleCase', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders', 'ruleFolderWindow',
     'ruleBooking', 'ruleBack', 'ruleStaffPages', 'ruleJobId', 'ruleWorkflow', 'ruleEditing', 'ruleRates', 'ruleReady', 'ruleBilling', 'ruleNarration', 'ruleDelivery', 'ruleLedger', 'ruleFiles', 'ruleFileName', 'ruleTransferBank', 'ruleOrderFlow', 'ruleClientFolders', 'ruleFileCost', 'ruleCancelRepeat', 'ruleRateFrom', 'ruleTaraCount', 'ruleChallanWindow', 'ruleMulti', 'ruleTaraFiles', 'rulePrintSet', 'ruleTaraVersions', 'ruleTaraRemote', 'ruleSendLink',
-    'ruleFileReg', 'ruleFileSwap', 'ruleCoverMix', 'ruleCardPersonal', 'rulePayAccounts', 'ruleClapPaper', 'ruleBillUpload', 'ruleDayBook', 'ruleLateEntry', 'ruleVendorsPage', 'ruleVendorPay', 'rulePurchase', 'rulePayments', 'ruleExpenses', 'ruleHolderMoney', 'ruleDrive', 'ruleExport', 'ruleBillOutputs', 'ruleLocations', 'ruleClientFiles', 'ruleDialogLang', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleResetRestore', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleOffice', 'ruleTables', 'ruleCompactLists', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleKit', 'ruleGuards', 'ruleNavigation', 'ruleHomeLive', 'ruleDevices', 'ruleHomeOrder', 'ruleUsers', 'ruleMaintenance', 'ruleTrial', 'ruleCalculator', 'ruleNeelam', 'ruleRepeat', 'ruleShare', 'ruleApk', 'ruleComplaint', 'ruleHealth'];
+    'ruleFileReg', 'ruleFileSwap', 'ruleCoverMix', 'ruleCardPersonal', 'rulePayAccounts', 'ruleClapPaper', 'ruleClapTally', 'ruleBillUpload', 'ruleDayBook', 'ruleLateEntry', 'ruleVendorsPage', 'ruleVendorPay', 'rulePurchase', 'rulePayments', 'ruleExpenses', 'ruleHolderMoney', 'ruleDrive', 'ruleExport', 'ruleBillOutputs', 'ruleLocations', 'ruleClientFiles', 'ruleDialogLang', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleResetRestore', 'ruleExtra', 'ruleReset', 'ruleSpeed', 'ruleOffice', 'ruleTables', 'ruleCompactLists', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleKit', 'ruleGuards', 'ruleNavigation', 'ruleHomeLive', 'ruleDevices', 'ruleHomeOrder', 'ruleUsers', 'ruleMaintenance', 'ruleTrial', 'ruleCalculator', 'ruleNeelam', 'ruleRepeat', 'ruleShare', 'ruleApk', 'ruleComplaint', 'ruleHealth'];
   const pageIcons = {
     complaints: '<path d="M4 4h16v12H9l-5 4z"/><path d="M12 7v4m0 2v.5"/>',
     vendors: '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',
@@ -13111,7 +13167,10 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const box = app.querySelector('[data-live]');
     if (!box || !liveOn()) return;
     for (const body of box.querySelectorAll('[data-lv-box]')) liveState.top[body.dataset.lvBox + (body.classList.contains('lv-full') ? '+' : '')] = body.querySelector('.lv-card-body')?.scrollTop || 0;
-    box.innerHTML = liveInnerHtml();
+    const fresh = liveInnerHtml();
+    if (box.lvHtml === fresh && box.firstElementChild) return;
+    box.lvHtml = fresh;
+    box.innerHTML = fresh;
     for (const body of box.querySelectorAll('[data-lv-box]')) { const inner = body.querySelector('.lv-card-body'), top = liveState.top[body.dataset.lvBox + (body.classList.contains('lv-full') ? '+' : '')]; if (inner && top) inner.scrollTop = top; }
   }
 
@@ -15872,9 +15931,11 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const billsTile = stack('cdsBillsOnly', [['', 'cdsBase', r2(co.billed - co.billedGst)], ['+', 'cdsGst', co.billedGst]], co.billed);
     const restTile = stack('cdsRest', (farid ? [['', 'cdsPend', co.pending], ['−', 'cdsPaperLeft', paperLeft], ['=', 'cdsRestNet', rest]] : [['', 'cdsPend', co.pending]]).concat([['+', 'cdsGst5', restGst]]), restAll);
     const list = pairs => pairs.map(([word, value]) => t(word) + ': ' + money(value)).join('\n');
-    const group = (kind, head, body) => { const key = { cash: 'money', paper: 'bills', work: 'work', due: 'final' }[kind], on = key === tab || (kind === 'paper' && tab === 'settle'); return '<section class="cp-eq ' + kind + (on ? ' on' : '') + '" role="tab" tabindex="0" aria-selected="' + on + '" data-cp-tab="' + key + '"><h3>' + w(head) + '<span>' + (on ? '▼' : w('cpTapToSee')) + '</span></h3><div>' + body + '</div></section>'; };
+    const group = (kind, head, body) => { const key = { cash: 'money', paper: 'bills', work: 'work', due: 'final', tally: 'tally' }[kind], on = key === tab || (kind === 'paper' && tab === 'settle'); return '<section class="cp-eq ' + kind + (on ? ' on' : '') + '" role="tab" tabindex="0" aria-selected="' + on + '" data-cp-tab="' + key + '"><h3>' + w(head) + '<span>' + (on ? '▼' : w('cpTapToSee')) + '</span></h3><div>' + body + '</div></section>'; };
     const noBill = r2(co.work - co.workBilled - co.pending);
+    const tl = cpState.view.tally.totals;
     return '<div class="cp-strip">' +
+      (farid ? group('tally', 'tlHead', cpState.view.tally.has ? tile('tlOpen', tl.opening) + op('+') + tile('tlDebit', tl.debit) + op('−') + tile('tlCredit', tl.credit) + op('=') + tile('tlDue', tl.closing, 'total') : '<small>' + w('tlNone') + '</small>') : '') +
       group('cash', 'cdgMoney', tile('cdsOld', co.opening) + op('+') + billsTile + op('−') + tile('cpPaidNow', co.paid) + op('=') + tile('cpBalNow', co.balance, 'sum')) +
       (farid ? group('paper', 'cdgPaper', tile('cpTook', st.book.took) + op('−') + tile('cpDone', st.book.done) + op('=') + tile('cdsPaperLeft', paperLeft, 'sum', list([['cpOfPaper', st.hints.amount]]))) : '') +
       group('work', 'cdgWork', tile('cdsWork', co.work, '', list([['cpMonthWork', co.monthWork]])) + op('−') + tile('cdsWorkBilled', co.workBilled) + (noBill > 0.5 ? op('−') + tile('cdsNoBill', noBill) : '') + op('=') +
@@ -16107,9 +16168,9 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const stockForm = '<form class="grid-form" data-form="cp-stock">' + field('colDate', 'date', 'type="date" required value="' + today + '"') + field('cpBillNo', 'billNo', 'list="cp-bills" maxlength="60"') + field('cpItem', 'item', 'required maxlength="120"') + field('cpSize', 'size', 'maxlength="40"') + field('cpGsm', 'gsm', 'maxlength="20"') + field('cpQty', 'qty', 'required ' + decimal(3)) + field('cpUnit', 'unit', 'maxlength="20"') + field('cpNote', 'note', 'maxlength="300"') + billList + '<button type="submit" class="btn primary">' + w('cpAddStock') + '</button></form>';
     const coNow = view.settle.companies.find(c => c.key === cpState.co);
     if (!coNow) return '';
-    const isFaridNow = coNow.key === 'farid', tabKeys = isFaridNow ? ['money', 'bills', 'settle', 'work', 'final'] : ['money', 'work', 'final'];
+    const isFaridNow = coNow.key === 'farid', tabKeys = isFaridNow ? ['money', 'bills', 'settle', 'work', 'final', 'tally'] : ['money', 'work', 'final'];
     const tab = tabKeys.includes(cpState.tab) ? cpState.tab : 'money';
-    const subTabs = tab === 'bills' || tab === 'settle' ? [['bills', 'cpTabBills'], ['settle', 'cpTabSettleBook']].map(([key, word]) => '<button type="button" role="tab" class="btn ' + (tab === key ? 'primary' : 'outline') + '" aria-selected="' + (tab === key) + '" data-cp-tab="' + key + '">' + w(word) + '</button>').join('') : '';
+    const subTabs = tab === 'tally' ? tlSubs() : tab === 'bills' || tab === 'settle' ? [['bills', 'cpTabBills'], ['settle', 'cpTabSettleBook']].map(([key, word]) => '<button type="button" role="tab" class="btn ' + (tab === key ? 'primary' : 'outline') + '" aria-selected="' + (tab === key) + '" data-cp-tab="' + key + '">' + w(word) + '</button>').join('') : '';
     const bulk = '<div class="cp-bulk"><label class="btn outline compact">' + w('cpBulk') + '<input type="file" accept=".csv" data-cp-file hidden></label><small class="muted">' + w('cpBulkHint') + '</small></div>';
     const cutRows = view.cuts.map(row => '<tr>' + dateCell(row.date) + '<td>' + h(row.challan || '') + '</td><td>' + h(row.book) + '</td><td class="num">' + quantity(row.qty) + '</td><td class="num">' + money(row.cutPer) + '</td><td class="num">' + money(row.amount) + '</td><td>' + h(row.note || '') + '</td>' + del('cut', row.id) + '</tr>').join('');
     const head = keys => '<thead><tr>' + keys.map(key => '<th>' + (key ? w(key) : '') + '</th>').join('') + '</tr></thead>';
@@ -16179,7 +16240,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const moneyBody = '<section class="panel"><h2>' + w('cpMoneyTitle') + '</h2>' + table(['colDate', 'cpEntry', 'cpPlus', 'cpMinus', 'cpBal'], moneyRows, 5, '') + '</section>';
     let finalBody = '';
     if (tab === 'final') { cpSheet = cpSheetData('*report:' + co.key); finalBody = '<div class="cp-sheet cp-final"><p><button type="button" class="btn primary compact" data-cp-print>🖨 ' + w('cpPrint') + '</button> <button type="button" class="btn outline compact" data-cp-excel>⬇ ' + w('cpExcel') + '</button></p>' + cpSheetHtml(cpSheet) + '</div>'; }
-    const body = tab === 'money' ? moneyBody : tab === 'work' ? workBody : tab === 'final' ? finalBody : tab === 'settle' ? settleBody : tab === 'bills' ? '<section class="panel">' + title('cpPaperTitle') + hideable(paperForm + bulk) + table(['colDate', 'cpParty', 'cpBillNo', 'cpChallan', 'cpBillAmount', 'cpGstLess', 'cpBase', 'cpNoteHead', 'cpFileHead', ''], paperRows, 10, foot) + '</section>'
+    const body = tab === 'tally' ? tlBody() : tab === 'money' ? moneyBody : tab === 'work' ? workBody : tab === 'final' ? finalBody : tab === 'settle' ? settleBody : tab === 'bills' ? '<section class="panel">' + title('cpPaperTitle') + hideable(paperForm + bulk) + table(['colDate', 'cpParty', 'cpBillNo', 'cpChallan', 'cpBillAmount', 'cpGstLess', 'cpBase', 'cpNoteHead', 'cpFileHead', ''], paperRows, 10, foot) + '</section>'
       : tab === 'challan' ? '<section class="panel">' + title('cpTabChallan') + hideable('<p class="muted">' + w('cpLoose', { n: quantity(loose.length), sum: money(looseBase) }) + '</p>' + cutForm) + table(['cpChallan', 'colDate', 'cpBooks', 'cpBillsCol', 'cpBase', 'cpAdj', 'cpState', 'cpNoteHead', 'cpChallanFile'], chRows, 9, chFoot) + '</section><section class="panel"><h2>' + w('cpCutTitle') + '</h2>' + table(['colDate', 'cpChallan', 'cpBook', 'cpQty', 'cpCutPer', 'cpAmount', 'cpNote', ''], cutRows, 8) + '</section>'
       : tab === 'stock' ? '<section class="panel">' + title('cpStockTitle') + hideable(stockForm) + table(['colDate', 'cpBillNo', 'cpItem', 'cpSize', 'cpGsm', 'cpQty', 'cpUnit', 'cpNote', ''], stockRows, 9) + '</section>'
       : '<section class="panel">' + title('cpPayTitle') + hideable('<p class="muted">' + w('cpIntro') + ' ' + w('cpBalNote') + '</p>' + payForm) + table(['colDate', 'cpPayAmount', 'cpMode', 'cpNote', ''], payRows, 5, payFoot) + '</section>';
@@ -16289,9 +16350,89 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
   const cpW = (key, values) => h(cpEn(key, values));
   const cpDate = value => { const date = new Date(value); return !value || Number.isNaN(date.valueOf()) ? String(value || '') : new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(date); };
   let cpSheet = null;
+  const tlKind = { sale: 'tlKSale', receipt: 'tlKReceipt', creditnote: 'tlKNote', journal: 'tlKJournal', purchase: 'tlKPurchase' };
+  const tlYears = () => cpState.view.tally.years;
+  const tlFind = id => { for (const year of tlYears()) { const row = year.rows.find(r => r.id === id); if (row) return row; } return null; };
+  function tlSubs() {
+    const now = cpState.tt || 'bills';
+    return [['bills', 'tlTabBills'], ['pays', 'tlTabPays'], ['book', 'tlTabBook']].map(([key, word]) => '<button type="button" role="tab" class="btn ' + (now === key ? 'primary' : 'outline') + '" aria-selected="' + (now === key) + '" data-tl-view="' + key + '">' + w(word) + '</button>').join('');
+  }
+  function tlBody() {
+    const T = cpState.view.tally, now = cpState.tt || 'bills';
+    if (!T.has) return '<section class="panel"><p class="muted">' + w('tlNone') + '</p></section>';
+    const r2 = n => Math.round(n * 100) / 100, sum = (list, key) => r2(list.reduce((a, r) => a + (Number(r[key]) || 0), 0));
+    const head = keys => '<thead><tr>' + keys.map(key => '<th>' + (key ? w(key) : '') + '</th>').join('') + '</tr></thead>';
+    const fyRow = (year, span, extra) => '<tr class="tl-fy"><th colspan="' + span + '">' + w('tlYear') + ' ' + h(year.fy) + (extra || '') + '</th></tr>';
+    let body = '';
+    if (now === 'bills') {
+      const bar = '<form class="tl-gstbar" data-tl-gst><label>' + w('tlGstAll') + ' <input class="tl-rate" name="rate" type="number" step="0.01" min="0" max="28" value="' + T.gst + '" required> %</label> <button type="submit" class="btn compact primary">' + w('tlGstSave') + '</button> <small class="muted">' + w('tlGstHint') + '</small></form>';
+      const rows = T.years.map(year => {
+        const sales = year.rows.filter(r => r.kind === 'sale');
+        return fyRow(year, 7, ' · ' + quantity(sales.length) + ' ' + w('tlBillsWord')) + sales.map(r => '<tr>' + dateCell(r.date) + '<td>' + h(r.voucher) + '</td><td class="num">' + money(r.debit) + '</td><td class="num"><input class="tl-rate' + (r.own ? ' own' : '') + '" type="number" step="0.01" min="0" max="28" value="' + r.rate + '" data-tl-rate="' + r.id + '" aria-label="' + w('tlRate') + '"></td><td class="num">' + money(r.base) + '</td><td class="num">' + money(r.gst) + '</td><td>' +
+          (r.file ? '<button type="button" class="btn outline compact" data-tl-see="' + r.id + '">📎 ' + w('tlSee') + '</button> ' : '') + '<button type="button" class="btn outline compact" data-tl-attach="' + r.id + '">' + (r.file ? '↻' : '⬆ ' + w('tlAttach')) + '</button></td></tr>').join('');
+      }).join('');
+      body = bar + '<div class="scroll"><table class="ready-table tl-table">' + head(['colDate', 'tlBillNo', 'tlTotal', 'tlRate', 'tlBase', 'tlGstAmt', 'tlFile']) + '<tbody>' + rows + '</tbody><tfoot><tr><th colspan="2">' + w('cpTotal') + ' (' + quantity(T.totals.bills) + ')</th><th class="num">' + money(T.totals.billTotal) + '</th><th></th><th class="num">' + money(T.totals.billBase) + '</th><th class="num">' + money(T.totals.billGst) + '</th><th>' + quantity(T.totals.withFile) + ' / ' + quantity(T.totals.bills) + ' ' + w('tlFilesDone') + '</th></tr></tfoot></table></div>';
+    } else if (now === 'pays') {
+      const rows = T.years.map(year => {
+        const list = year.rows.filter(r => r.kind !== 'sale');
+        return fyRow(year, 6, '') + list.map(r => '<tr>' + dateCell(r.date) + '<td>' + h(r.account) + '</td><td>' + w(tlKind[r.kind]) + '</td><td>' + h(r.voucher) + '</td><td class="num">' + (r.debit ? money(r.debit) : '') + '</td><td class="num">' + (r.credit ? money(r.credit) : '') + '</td></tr>').join('');
+      }).join('');
+      const all = T.years.flatMap(year => year.rows.filter(r => r.kind !== 'sale'));
+      body = '<div class="scroll"><table class="ready-table tl-table">' + head(['colDate', 'tlAccount', 'tlType', 'tlVch', 'tlColDebit', 'tlColCredit']) + '<tbody>' + rows + '</tbody><tfoot><tr><th colspan="4">' + w('cpTotal') + '</th><th class="num">' + money(sum(all, 'debit')) + '</th><th class="num">' + money(sum(all, 'credit')) + '</th></tr></tfoot></table></div>';
+    } else {
+      body = T.years.map(year => '<h3 class="tl-yh">' + w('tlYear') + ' ' + h(year.fy) + '</h3><div class="scroll"><table class="ready-table tl-table">' + head(['colDate', 'tlAccount', 'tlType', 'tlVch', 'tlColDebit', 'tlColCredit', 'tlBal']) + '<tbody><tr class="tl-open"><td colspan="6">' + w('tlOpenRow') + '</td><td class="num">' + money(year.opening) + '</td></tr>' +
+        year.rows.map(r => '<tr>' + dateCell(r.date) + '<td>' + h(r.account) + '</td><td>' + w(tlKind[r.kind]) + '</td><td>' + h(r.voucher) + '</td><td class="num">' + (r.debit ? money(r.debit) : '') + '</td><td class="num">' + (r.credit ? money(r.credit) : '') + '</td><td class="num">' + money(r.run) + '</td></tr>').join('') +
+        '</tbody><tfoot><tr><th colspan="4">' + w('cpTotal') + '</th><th class="num">' + money(year.debit) + '</th><th class="num">' + money(year.credit) + '</th><th></th></tr><tr><th colspan="6">' + w('tlCloseRow') + '</th><th class="num">' + money(year.closing) + '</th></tr></tfoot></table></div>').join('');
+    }
+    return '<section class="panel tl-panel"><p class="muted tl-top">' + h(T.party.name) + ' · ' + w('tlAsOn') + ' ' + h(dateText(T.asOn)) + ' · ' + w('tlSourceNote') + '</p>' + body + '</section>';
+  }
+  function tlSheet(co) {
+    const T = cpState.view.tally, cols = keys => keys.map(k => cpEn(k)), r2 = n => Math.round(n * 100) / 100;
+    const parts = T.years.map(year => ({ title: cpEn('tlYear') + ' ' + year.fy, cols: cols(['colDate', 'tlAccount', 'tlType', 'tlVch', 'tlColDebit', 'tlColCredit', 'tlBal']),
+      rows: [['', cpEn('tlOpenRow'), '', '', '', '', money(year.opening)]].concat(year.rows.map(r => [cpDate(r.date), r.account, cpEn(tlKind[r.kind]), r.voucher, r.debit ? money(r.debit) : '', r.credit ? money(r.credit) : '', money(r.run)]), [[cpEn('cpTotal'), '', '', '', money(year.debit), money(year.credit), ''], ['', cpEn('tlCloseRow'), '', '', '', '', money(year.closing)]]) }));
+    return { name: 'clapjoy-ledger-' + co.key, title: cpEn('tlSheetTitle'), wide: true, party: { name: T.party.name || co.title, address: T.party.address || co.address, gstin: co.gstin }, period: cpEn('tlSheetPeriod', { from: cpDate(T.years.length ? T.years[0].rows[0].date.slice(0, 4) + '-04-01' : ''), to: cpDate(T.asOn) }), head: '', parts: parts,
+      sum: [[cpEn('tlDue'), money(T.totals.closing)]], note: '' };
+  }
+  document.addEventListener('click', event => {
+    const view = event.target.closest?.('[data-tl-view]');
+    if (view) { cpState.tt = view.dataset.tlView; render(); return; }
+    const see = event.target.closest?.('[data-tl-see]'), put = event.target.closest?.('[data-tl-attach]'), button = see || put;
+    if (!button) return;
+    const id = Number(button.dataset.tlSee || button.dataset.tlAttach), row = tlFind(id);
+    if (!row) return;
+    if (see) {
+      void act(button, async () => {
+        const url = String((await api('apiClapTallyFile', state.token, id)).dataUrl || ''), pdf = url.startsWith('data:application/pdf');
+        const shown = pdf ? URL.createObjectURL(await (await fetch(url)).blob()) : url;
+        editDialog(nameText(row.voucher), filePreview(shown, pdf));
+      });
+      return;
+    }
+    const pick = document.createElement('input');
+    pick.type = 'file';
+    pick.accept = '.pdf,.jpg,.jpeg,.png,.webp';
+    pick.addEventListener('change', () => {
+      const file = pick.files[0];
+      if (!file) return;
+      void act(button, async () => { const got = await api('apiClapTallyFileSave', state.token, id, await photoData(file)); cpState.view = got.view; render(); notify(t('saved')); });
+    });
+    pick.click();
+  });
+  document.addEventListener('submit', event => {
+    const form = event.target;
+    if (!form.matches?.('[data-tl-gst]')) return;
+    event.preventDefault();
+    void act(event.submitter, async () => { const got = await api('apiClapTallyGst', state.token, 'all', form.elements.rate.value); cpState.view = got.view; render(); notify(t('saved')); });
+  });
+  document.addEventListener('change', event => {
+    const input = event.target.closest?.('[data-tl-rate]');
+    if (!input) return;
+    void act(input, async () => { const got = await api('apiClapTallyGst', state.token, Number(input.dataset.tlRate), input.value); cpState.view = got.view; render(); notify(t('saved')); });
+  });
   function cpTabData(tab) {
     const view = cpState.view, st = view.settle, co = st.companies.find(c => c.key === cpState.co);
     if (tab === 'final') return cpSheetData('*report:' + co.key);
+    if (tab === 'tally') return tlSheet(co);
     const cols = keys => keys.map(k => cpEn(k)), sum = (list, k) => Math.round(list.reduce((a, r) => a + (Number(r[k]) || 0), 0) * 100) / 100;
     const show = (v, make) => v === '' || v == null ? '' : make(v), qty = v => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 3 }).format(v);
     const parts = [];
@@ -16926,7 +17067,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     ['rgGeneral', ['rulePhoneHome', 'ruleSearch', 'ruleSearchAuto', 'ruleSearchSteps', 'ruleSearchKnow', 'ruleSearchMiss', 'ruleSearchLearn', 'ruleDocRead', 'ruleCompactLists', 'ruleRepeat', 'ruleTitleCase', 'ruleBack', 'ruleNavigation', 'ruleHomeLive', 'ruleHomeOrder', 'ruleStaffPages', 'ruleUsers', 'ruleMaintenance', 'ruleDigest', 'ruleApk', 'ruleDevices', 'ruleBillOutputs']],
     ['rgOrders', ['rulePrintSet', 'ruleNeelam', 'ruleProd', 'ruleFlow', 'ruleClients', 'ruleRegister', 'ruleTypes', 'rulePrinting', 'ruleFolders', 'ruleFolderWindow', 'ruleBooking', 'ruleJobId', 'ruleWorkflow', 'ruleObOrder', 'ruleObComplete', 'ruleObBill', 'ruleObLedger', 'ruleObDelete', 'ruleEditing', 'ruleRates', 'ruleRound', 'ruleCancel', 'ruleComplete', 'ruleRemoval', 'ruleResetRestore', 'ruleExtra']],
     ['rgBilling', ['ruleReady', 'ruleBilling', 'ruleNarration', 'ruleDelivery', 'ruleDelivered', 'ruleLedger', 'ruleCalculator']],
-    ['rgMoney', ['ruleCardPersonal', 'rulePayAccounts', 'ruleClapPaper', 'ruleBillUpload', 'ruleDayBook', 'ruleVendorsPage', 'ruleShare','ruleTransferBank', 'ruleLateEntry', 'ruleVendorPay', 'rulePurchase', 'rulePayments', 'ruleExpenses', 'ruleHolderMoney']],
+    ['rgMoney', ['ruleCardPersonal', 'rulePayAccounts', 'ruleClapPaper', 'ruleClapTally', 'ruleBillUpload', 'ruleDayBook', 'ruleVendorsPage', 'ruleShare','ruleTransferBank', 'ruleLateEntry', 'ruleVendorPay', 'rulePurchase', 'rulePayments', 'ruleExpenses', 'ruleHolderMoney']],
     ['rgFiles', ['ruleFileReg', 'ruleFileSwap', 'ruleCoverMix', 'ruleFiles', 'ruleFileName', 'ruleOrderFlow', 'ruleClientFolders', 'ruleFileCost', 'ruleCancelRepeat', 'ruleRateFrom', 'ruleTaraCount', 'ruleChallanWindow', 'ruleMulti', 'ruleTaraFiles', 'ruleTaraVersions', 'ruleTaraRemote', 'ruleSendLink', 'ruleDrive', 'ruleExport', 'ruleLocations']],
     ['rgSystem', ['ruleFresh', 'ruleOutbox', 'ruleDup', 'ruleClientFiles', 'ruleDialogLang', 'ruleSpeed', 'ruleOffice', 'ruleTables', 'ruleSystemMap', 'ruleCommands', 'ruleNas', 'ruleBackup', 'ruleKit', 'ruleGuards', 'ruleNotif', 'ruleTrial', 'ruleComplaint', 'ruleHealth']],
     ['rgReset', ['ruleReset']]
