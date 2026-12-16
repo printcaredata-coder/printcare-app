@@ -9917,7 +9917,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
   }
   function fillItemEdit(form, item) {
     form.dataset.editCode = item.code;
-    const pricing = item.pricing || {};
+    const pricing = (p => { const c = p.charges && p.charges.length === 1 ? p.charges[0] : null, r = Number(item.rate); return c && Number(c.quantity) === 1 && item.rate !== null && item.rate !== '' && isFinite(r) && Number(c.rate) !== r ? Object.assign({}, p, { charges: [Object.assign({}, c, { rate: r })] }) : p; })(item.pricing || {});
     const category = item.categoryPreset ? 'custom:preset:' + item.categoryPreset : item.categoryName ? 'custom:name:' + item.categoryName : item.category;
     const cvSel = form.elements.coverSize, cvWant = pricing.cover?.size;
     if (cvSel && cvWant && ![...cvSel.options].some(o => o.value === cvWant)) cvSel.add(new Option(cvWant, cvWant));
