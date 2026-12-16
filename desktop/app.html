@@ -7367,7 +7367,7 @@ function pcItemCost_(item) {
   return cost !== null && cost >= 0 ? { cost: cost, reason: '' } : { cost: null, reason: 'costMissing' };
 }
 function pcOrderCost_(order, item) {
-  const cost = pcItemCost_(item), off = String(order.status || '').toLowerCase() === 'cancelled';
+  const booked = pcNumber_(order.rate), cost = booked !== null ? { cost: booked, reason: '' } : pcItemCost_(item), off = String(order.status || '').toLowerCase() === 'cancelled';
   const qty = pcNumber_(order.bookedQty == null ? order.qty : order.bookedQty), delivered = pcNumber_(order.delivered);
   const total = n => off ? 0 : cost.cost === null || n === null ? null : Math.round((n * cost.cost + 1e-9) * 100) / 100;
   return { cost: cost.cost, reason: off ? '' : cost.reason || (qty === null ? 'quantityMissing' : ''), orderQty: qty, deliveredQty: delivered === null ? 0 : delivered, orderTotal: total(qty), deliveredTotal: total(delivered === null ? 0 : delivered), cancelled: off };
