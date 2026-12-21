@@ -39340,11 +39340,13 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     const RE = /^api(BillCancel|BillToProduction|BillFreightEdit|OrderCancel|OrderDelete|OrderEdit|OrderRateSet|ItemRemove|ItemEdit|ItemRateChange|ItemRateFrom|ReadyCancel|DeliverNoBillCancel|ClientRemove|PaymentCancel|ExpenseCancel|TransferCancel|PurchaseCancel|VendorPayCancel|PaymentEdit|ExpenseEdit|TransferEdit|PurchaseEdit|VendorPayEdit)$/;
     const sheet = html => {
-      const box = document.createElement('div');
+      const box = document.createElement('dialog');
       box.setAttribute('translate', 'no');
-      box.style.cssText = 'position:fixed;inset:0;z-index:2147483200;background:rgba(15,25,50,.45);display:flex;align-items:center;justify-content:center;padding:14px';
+      box.style.cssText = 'width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;position:fixed;inset:0;z-index:2147483200;background:rgba(15,25,50,.45);display:flex;align-items:center;justify-content:center;padding:14px';
       box.innerHTML = '<div style="background:#fff;color:#14213d;border-radius:22px;width:100%;max-width:460px;max-height:88%;overflow:auto;padding:20px;box-shadow:0 14px 40px rgba(10,20,50,.3);font-family:system-ui,Nirmala UI,sans-serif;text-align:left">' + html + '</div>';
       document.body.appendChild(box);
+      box.addEventListener('cancel', e => e.preventDefault());
+      try { box.showModal(); } catch (e) { box.setAttribute('open', ''); }
       return box;
     };
     const btn = 'border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;flex:1;';
@@ -39365,6 +39367,7 @@ window.printCareWorkGuide = [{"id":"safe","title":"काम शुरू कर
             const b = e.target.closest('button'); if (!b) return;
             box.remove(); done(b.hasAttribute('data-yes'));
           });
+          box.addEventListener('close', () => { box.remove(); done(false); });
         });
         if (!yes) throw new Error('आपने मना किया। कुछ नहीं बदला।');
         return go();
